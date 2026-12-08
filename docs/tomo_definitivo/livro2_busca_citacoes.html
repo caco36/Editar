@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>LIVRO 2: A Busca pelo Verbo</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; background-color: #f1f5f9; padding: 5px 5px 5px 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .highlight-box { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .comment { color: #64748b; font-style: italic; }
+        ul, ol { margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        .dual-view { display: flex; gap: 20px; margin-bottom: 20px; }
+        .dual-view > div { flex: 1; padding: 15px; border-radius: 5px; }
+        .user-view { background-color: #eff6ff; border: 1px solid #bfdbfe; }
+        .machine-view { background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+        .view-title { font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Voltar ao Índice</a> |
+            <a href="livro1_genese_sumario.html">Anterior: Livro 1</a> |
+            <a href="livro3_redacao_texto.html">Próximo: Livro 3</a>
+        </div>
+
+        <h1>LIVRO 2: A BUSCA PELO VERBO</h1>
+        <p style="text-align: center; font-style: italic; color: #64748b; margin-bottom: 30px;">O Bypass do Paywall, a entrada do Orquestrador e o RAG Simulado.</p>
+
+        <h2>1. INTRODUÇÃO À FASE DE CONTEÚDO</h2>
+        <p>O Livro 1 terminou com o aluno aprovando o sumário. Agora, o sistema precisa transformar aquele esqueleto vazio em um trabalho acadêmico denso. Esta fase é inteiramente focada na busca por literatura (Citações) para embasar o texto que será escrito no Livro 3.</p>
+
+        <h2>2. O PAYWALL E O BYPASS</h2>
+        
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>Após clicar em "Aprovar Estrutura", o aluno é bloqueado por uma tela de pagamento (Paywall). O sistema informa que a geração do texto final requer a compra do serviço. Atualmente, o aluno clica em um botão "Bypass" para pular o pagamento.</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>O estado <code>isPaid</code> no <code>index.tsx</code> é falso por padrão. O botão "Bypass" é um <em>mock</em> (simulação) que chama <code>this.setState({ isPaid: true })</code>, liberando o acesso à função <code>generateFullContent()</code>.</p>
+            </div>
+        </div>
+
+        <h2>3. O DESPERTAR DO ORQUESTRADOR (GIC-010)</h2>
+        <p>Com o pagamento "aprovado", o <code>index.tsx</code> delega o controle total para o <code>Orchestrator.ts</code>. O Orquestrador é o maestro do sistema. Ele não escreve nada, ele apenas coordena os outros agentes.</p>
+        <p>O Orquestrador pega o array de capítulos gerado pelo <code>AcademicEngine</code> (ex: <code>[ { title: "1 INTRODUÇÃO" }, { title: "2 DESENVOLVIMENTO" } ]</code>) e inicia um laço de repetição (Loop).</p>
+
+        <h2>4. O SEARCH AGENT (O BIBLIOTECÁRIO)</h2>
+        <p>Para cada capítulo no loop, o Orquestrador chama o <code>SearchAgent.ts</code>. Este agente tem uma única missão: encontrar uma citação real (O "Verbo") que sirva de base para aquele capítulo específico.</p>
+
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno vê apenas uma tela de carregamento (Loading) ou uma barra de progresso indicando "Buscando referências para o Capítulo 2...".</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>A função <code>findTheVerbe(topic, course)</code> é executada. Ela envia um prompt estrito para o Gemini (Temperatura 0.1) exigindo um JSON com uma citação direta e a referência do autor.</p>
+            </div>
+        </div>
+
+        <h3>4.1 O RAG Simulado e a Alucinação</h3>
+        <p>Em sistemas corporativos reais, o SearchAgent faria uma busca em um banco de dados vetorial (VectorDB) contendo milhares de PDFs reais (isso se chama RAG - Retrieval-Augmented Generation). No Editor Alfa atual, <strong>não há banco de dados</strong>.</p>
+        <div class="highlight-box">
+            <strong>A Restrição e o Risco:</strong>
+            <p>O prompt instrui a IA: <em>"Localize uma CITAÇÃO REAL... Não invente."</em>. No entanto, como a IA não tem acesso à internet, ela busca em seus próprios "pesos neurais" (memória de treinamento). Isso gera um alto risco de <strong>Alucinação</strong>: a IA pode inventar um livro que não existe ou atribuir uma frase real ao autor errado.</p>
+        </div>
+
+        <h3>4.2 O Mapeamento de Nós (Injeção no TSAC)</h3>
+        <p>Quando o <code>SearchAgent</code> retorna o JSON com a citação (ex: <code>{ "citation": "A educação é...", "author_year": "(FREIRE, 1996)" }</code>), o Orquestrador salva esse dado em um "Nó" específico da memória temporária. Ele atrela a citação exatamente ao ID do capítulo correspondente.</p>
+        <p>Neste ponto, o sistema tem o "Osso" (a citação). O próximo passo é passar esse osso para o Redator colocar a "Carne" (o texto ao redor), o que veremos no Livro 3.</p>
+
+    </div>
+</body>
+</html>

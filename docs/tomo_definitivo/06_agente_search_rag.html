@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 6</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="05_agente_genesis_estrutura.html">Anterior: Cap. 5</a> |
+            <a href="07_agente_writing_redacao.html">Próximo: Cap. 7</a>
+        </div>
+
+        <h1>CAPÍTULO 6: SEARCH AGENT - O BIBLIOTECÁRIO E O RAG</h1>
+
+        <h2>6.1 O PAPEL DO SEARCH AGENT</h2>
+        <p>O arquivo <code>src/services/SearchAgent.ts</code> é o componente mais complexo em termos de simulação de infraestrutura. Ele atua como um Bibliotecário Acadêmico. Seu objetivo é garantir que o texto gerado não seja apenas uma "conversa de IA", mas sim um texto embasado em literatura existente. Ele busca o que o código chama de <strong>"O Verbo"</strong> (A Citação).</p>
+
+        <h2>6.2 A ILUSÃO DO RAG (RETRIEVAL-AUGMENTED GENERATION)</h2>
+        <p>O sistema atual <strong>não possui</strong> um banco de dados vetorial real (VectorDB) nem acesso à internet em tempo real. O "RAG" mencionado no código é, na verdade, uma simulação baseada no conhecimento interno do modelo Gemini.</p>
+        <p>A função <code>findTheVerbe(topic, course)</code> utiliza um prompt altamente restritivo (<code>SEARCH_PROMPT_TEMPLATE</code>) para forçar a IA a "lembrar" de um livro real:</p>
+        <div class="code-block">
+REGRAS RÍGIDAS:
+1. A citação deve ser de um livro ou artigo científico real e existente.
+2. Forneça a CITAÇÃO DIRETA (entre 3 a 5 linhas).
+3. Forneça a REFERÊNCIA completa seguindo a NBR 6023.
+4. Forneça um LINK de validação (Google Books, SciELO...).
+        </div>
+        <p><strong>Vulnerabilidade Crítica (Alucinação):</strong> Como a IA não está consultando uma base de dados externa real, há um risco altíssimo de ela inventar o nome de um livro, um autor e um link falso para satisfazer o prompt, destruindo a validade acadêmica do trabalho.</p>
+
+        <h2>6.3 MAPEAMENTO DE CITAÇÕES (SKELETON)</h2>
+        <p>A função <code>generateCitationMap(summary, course)</code> executa a "Etapa II" do processo. Ela pega o sumário aprovado, filtra apenas os capítulos de desenvolvimento (ignorando Introdução e Conclusão via <code>AcademicEngine.parseChapters</code>) e cria um mapa estrutural.</p>
+        <p>Para cada capítulo, ela realiza duas chamadas à API:</p>
+        <ol>
+            <li><strong>Extração de Palavras-chave:</strong> Pede à IA para resumir o título do capítulo em keywords.</li>
+            <li><strong>Busca do Nó (Map Node):</strong> Usa as keywords para buscar uma citação específica, atrelando um autor àquele capítulo antes mesmo do texto ser escrito.</li>
+        </ol>
+
+        <h2>6.4 ESCANEAMENTO BIBLIOGRÁFICO (GIC-010)</h2>
+        <p>A função <code>scanStructure</code> é uma etapa de validação prévia. Antes de gastar tokens escrevendo o trabalho inteiro, o sistema envia a lista de tópicos para a IA e pergunta: <em>"Existe literatura abundante sobre isso?"</em>.</p>
+        <p>A IA deve retornar um status de <code>PAREADO</code> ou <code>VAZIO</code> para cada tópico. O código inclui delays artificiais (<code>await new Promise(r => setTimeout(r, 800))</code>) para simular o tempo de resposta de um banco de dados real na interface do usuário (Telemetria).</p>
+    </div>
+</body>
+</html>

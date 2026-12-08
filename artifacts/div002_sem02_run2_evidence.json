@@ -1,0 +1,474 @@
+{
+  "schemaVersion": "div002-v4",
+  "metadados": {
+    "artifactPath": "artifacts/div002_sem02_run2_evidence.json",
+    "mode": "sem02",
+    "status": "passed",
+    "startedAt": "2026-10-29T16:25:36.280Z",
+    "finishedAt": "2026-10-29T16:30:29.353Z",
+    "realAiCallsTotal": 2,
+    "strictModelOnly": "gemini-3-flash-preview",
+    "maxProviderAttemptsBudget": 4,
+    "backendRequestsTotal": 2,
+    "providerAttemptsTotal": 2,
+    "providerAttemptsBreakdown": {
+      "success": 2,
+      "emptyResponse": 0,
+      "error": 0
+    },
+    "blockedRequestsDueToBudget": 0,
+    "error": null
+  },
+  "etapas": [
+    {
+      "stage": "SEM-02",
+      "status": "passed",
+      "startedAt": "2026-10-29T16:25:36.282Z",
+      "finishedAt": "2026-10-29T16:30:29.353Z",
+      "metadados": {
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "backendRequestsStage": 2,
+        "providerAttemptsStage": 2,
+        "titulosFinais": [
+          {
+            "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+            "enfoqueVariacao": "Ênfase na mediação como categoria central posicionada antes dos dois-pontos.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+            "enfoqueVariacao": "Foco inicial na problemática das dificuldades de leitura como ponto de partida.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+            "enfoqueVariacao": "Destaque para o processo de alfabetização como eixo temático principal do título.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+            "enfoqueVariacao": "Centralização do recorte da etapa escolar dos anos iniciais na abertura do título.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+            "enfoqueVariacao": "Estruturação da mediação frente ao contexto institucional explícito da escola pública.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+            "enfoqueVariacao": "Abordagem das dificuldades de leitura situada no ambiente físico da escola pública.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+            "enfoqueVariacao": "Inversão sintática priorizando a mediação dentro do processo específico de alfabetização.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+            "enfoqueVariacao": "Foco na mediação especificamente delimitada pela etapa escolar dos anos iniciais.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+            "enfoqueVariacao": "Coordenação entre leitura e alfabetização como base para a análise da mediação docente.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          },
+          {
+            "titulo": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+            "enfoqueVariacao": "Priorização do contexto institucional e da etapa escolar na abertura do título principal.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?"
+          }
+        ],
+        "approvedDetails": [
+          {
+            "slotFinal": 1,
+            "candidateId": 0,
+            "phase": "initial_semantic",
+            "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+            "tituloAuditado": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 2,
+            "candidateId": 1,
+            "phase": "initial_semantic",
+            "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+            "tituloAuditado": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 3,
+            "candidateId": 2,
+            "phase": "initial_semantic",
+            "titulo": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+            "tituloAuditado": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 4,
+            "candidateId": 3,
+            "phase": "initial_semantic",
+            "titulo": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+            "tituloAuditado": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 5,
+            "candidateId": 4,
+            "phase": "initial_semantic",
+            "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+            "tituloAuditado": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 6,
+            "candidateId": 5,
+            "phase": "initial_semantic",
+            "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+            "tituloAuditado": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 7,
+            "candidateId": 6,
+            "phase": "initial_semantic",
+            "titulo": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+            "tituloAuditado": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 8,
+            "candidateId": 7,
+            "phase": "initial_semantic",
+            "titulo": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+            "tituloAuditado": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 9,
+            "candidateId": 8,
+            "phase": "initial_semantic",
+            "titulo": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+            "tituloAuditado": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 10,
+            "candidateId": 9,
+            "phase": "initial_semantic",
+            "titulo": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+            "tituloAuditado": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+            "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+            "origin": "model"
+          }
+        ],
+        "rejectedDetails": [],
+        "totalAiCalls": 2,
+        "calls": [
+          {
+            "step": "generate_initial",
+            "model": "gemini-3-flash-preview",
+            "effectiveModel": "gemini-3-flash-preview",
+            "requestedCount": 10,
+            "returnedCount": 10
+          },
+          {
+            "step": "semantic_audit_initial",
+            "model": "gemini-3-flash-preview",
+            "effectiveModel": "gemini-3-flash-preview",
+            "requestedCount": 10,
+            "returnedCount": 10
+          }
+        ],
+        "approvedCount": 10,
+        "rejectedCount": 0
+      },
+      "error": null
+    }
+  ],
+  "registrosChamadas": [
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Especialista em Redação de Títulos Acadêmicos do Editor Alfa.\nA orientadora EDITHE consolidou e o aluno CONFIRMOU a seguinte BASE DE PESQUISA IMUTÁVEL:\n\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Proposta / Tema Base Confirmado: \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Confirmado: \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Confirmado: \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Confirmados: [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n- Registros Confirmados da Jornada: [{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]\n\nTAREFA ESTRITA:\nElabore EXATAMENTE 10 opções distintas de REDAÇÃO DE TÍTULO para ESTA MESMA PESQUISA CONFIRMADA.\nCada título será submetido primeiro à validação formal estrita (34 a 84 caracteres e presença de \":\") e depois à auditoria semântica rigorosa individual.\n\n1. PRESERVAÇÃO CUMULATIVA DOS DELIMITADORES E REFERENTE INSTITUCIONAL INEQUÍVOCO EM CADA UM DOS 10 TÍTULOS (OBRIGATÓRIO):\n   - CADA título individualmente DEVE preservar CUMULATIVAMENTE todos os delimitadores do Problema de Pesquisa e do Objetivo Geral confirmados necessários para identificar a mesma pesquisa:\n     (a) a ação ou fenômeno central investigado;\n     (b) o problema ou objeto específico enfrentado (sem apagá-lo nem reduzi-lo a termo genérico mais amplo);\n     (c) o processo pedagógico/técnico E, cumulativamente quando constar da base, o recorte exato de público ou etapa escolar: termos de processo como \"alfabetização\" NUNCA substituem automaticamente \"anos iniciais\" (pois alfabetização ocorre também em jovens e adultos/EJA); distinga rigorosamente ensino fundamental (\"anos iniciais\") de educação infantil e NÃO use \"ciclo inicial\", \"etapa infantil\", \"educação infantil\" ou expressões vagas como substitutos;\n     (d) o contexto institucional/espacial confirmado com SUBSTANTIVO INSTITUCIONAL EXPLÍCITO E REFERENTE INEQUÍVOCO (ex.: \"escola pública\", \"escolas públicas\", \"rede pública\"): é EXPRESSAMENTE PROIBIDO elidir o substantivo institucional ou acoplar \"público(a)(s)\" diretamente a etapa escolar, processo ou fenômeno (como \"anos iniciais públicos\", \"alfabetização pública\", \"leitura pública\" ou \"mediação pública\"). Essas construções deslocam o referente e serão REPROVADAS na auditoria.\n   - Não é exigida repetição literal palavra por palavra de todos os campos da base: admitem-se reorganizações sintáticas e SOMENTE paráfrases inequívocas dentro do contexto confirmado que mantenham redação clara e referente explícito.\n   - PROIBIDO acrescentar novas variáveis, objetos, acervos, gêneros (ex.: \"literatura infantil\", jogos, tecnologias), métodos empíricos incompatíveis com as condições confirmadas (estudo de caso, entrevistas) ou promessas causais não previstas na base confirmada.\n   - PROIBIDO reduzir o título a apenas um objetivo específico isolado.\n\n2. CLAREZA REDACIONAL E CONCISÃO NATURAL ENTRE 34 E 84 CARACTERES (SEM CORTES NEM PREENCHIMENTOS ARTIFICIAIS):\n   - ATENÇÃO CRÍTICA À FAIXA DE 34 A 84 CARACTERES: qualquer título abaixo de 34 ou acima de 84 caracteres (85 ou mais) é REJEITADO imediatamente, sem corte nem preenchimento automático.\n   - Escreva cada título com redação acadêmica clara, gramatical e fluida em língua portuguesa, sem truncamentos telegráficos, sem elisão artificial de substantivos nucleares e sem preenchimentos artificiais (\"um estudo sobre\", \"análise acerca de\", subtítulos genéricos).\n   - Para caber naturalmente em 34 a 84 caracteres preservando todos os delimitadores e o referente institucional explícito (como \"rede pública\" ou \"escola pública\"), posicione um dos delimitadores antes dos dois-pontos (\":\") e articule os demais no subtítulo com preposições e coordenação claras.\n   - Varie entre as 10 opções a distribuição sintática dos delimitadores antes e depois dos dois-pontos (\":\") e a construção redacional, garantindo zero duplicatas.\n\nREGRAS FORMAIS OBRIGATÓRIAS PARA CADA \"titulo\":\n1. Formato obrigatório com dois-pontos: \"TÍTULO PRINCIPAL: subtítulo delimitado\".\n2. Tudo ANTES dos dois-pontos (:) DEVE estar em LETRAS MAIÚSCULAS.\n3. Após os dois-pontos (:), use letras minúsculas para palavras comuns, PRESERVANDO maiúsculas em siglas (ex.: BNCC, SUS) e nomes próprios (ex.: Brasil).\n4. Comprimento total estrito (contando letras, espaços e pontuação) entre 34 e 84 caracteres.\n5. Em \"enfoqueVariacao\", descreva em 1 frase curta SOMENTE a construção redacional/sintática adotada no título (sem anunciar novo enfoque, recorte ou ampliação de escopo).\n",
+          "config": {
+            "temperature": 0.35,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "titulo": {
+                    "type": "STRING",
+                    "description": "TÍTULO EM MAIÚSCULO: subtítulo com siglas/nomes próprios preservados (estritamente de 34 a 84 caracteres, mantendo todos os delimitadores cumulativos)"
+                  },
+                  "enfoqueVariacao": {
+                    "type": "STRING",
+                    "description": "Descrição curta (1 frase) apenas do recurso de redação/estrutura sintática usado neste título, mantendo a mesma pesquisa"
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "enfoqueVariacao"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[\n  {\n    \"titulo\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública\",\n    \"enfoqueVariacao\": \"Ênfase na mediação como categoria central posicionada antes dos dois-pontos.\"\n  },\n  {\n    \"titulo\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública\",\n    \"enfoqueVariacao\": \"Foco inicial na problemática das dificuldades de leitura como ponto de partida.\"\n  },\n  {\n    \"titulo\": \"ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública\",\n    \"enfoqueVariacao\": \"Destaque para o processo de alfabetização como eixo temático principal do título.\"\n  },\n  {\n    \"titulo\": \"ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública\",\n    \"enfoqueVariacao\": \"Centralização do recorte da etapa escolar dos anos iniciais na abertura do título.\"\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública\",\n    \"enfoqueVariacao\": \"Estruturação da mediação frente ao contexto institucional explícito da escola pública.\"\n  },\n  {\n    \"titulo\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública\",\n    \"enfoqueVariacao\": \"Abordagem das dificuldades de leitura situada no ambiente físico da escola pública.\"\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública\",\n    \"enfoqueVariacao\": \"Inversão sintática priorizando a mediação dentro do processo específico de alfabetização.\"\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública\",\n    \"enfoqueVariacao\": \"Foco na mediação especificamente delimitada pela etapa escolar dos anos iniciais.\"\n  },\n  {\n    \"titulo\": \"LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública\",\n    \"enfoqueVariacao\": \"Coordenação entre leitura e alfabetização como base para a análise da mediação docente.\"\n  },\n  {\n    \"titulo\": \"ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização\",\n    \"enfoqueVariacao\": \"Priorização do contexto institucional e da etapa escolar na abertura do título principal.\"\n  }\n]",
+      "resultadoProcessado": [
+        {
+          "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+          "enfoqueVariacao": "Ênfase na mediação como categoria central posicionada antes dos dois-pontos."
+        },
+        {
+          "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+          "enfoqueVariacao": "Foco inicial na problemática das dificuldades de leitura como ponto de partida."
+        },
+        {
+          "titulo": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+          "enfoqueVariacao": "Destaque para o processo de alfabetização como eixo temático principal do título."
+        },
+        {
+          "titulo": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+          "enfoqueVariacao": "Centralização do recorte da etapa escolar dos anos iniciais na abertura do título."
+        },
+        {
+          "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+          "enfoqueVariacao": "Estruturação da mediação frente ao contexto institucional explícito da escola pública."
+        },
+        {
+          "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+          "enfoqueVariacao": "Abordagem das dificuldades de leitura situada no ambiente físico da escola pública."
+        },
+        {
+          "titulo": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+          "enfoqueVariacao": "Inversão sintática priorizando a mediação dentro do processo específico de alfabetização."
+        },
+        {
+          "titulo": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+          "enfoqueVariacao": "Foco na mediação especificamente delimitada pela etapa escolar dos anos iniciais."
+        },
+        {
+          "titulo": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+          "enfoqueVariacao": "Coordenação entre leitura e alfabetização como base para a análise da mediação docente."
+        },
+        {
+          "titulo": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+          "enfoqueVariacao": "Priorização do contexto institucional e da etapa escolar na abertura do título principal."
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 1,
+        "step": "generate_initial",
+        "timestamp": "2026-10-29T16:25:36.308Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 83323,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico Rigoroso de Equivalência de Pesquisa do Editor Alfa.\nSua função é avaliar se cada TÍTULO FINAL candidato representa ESTRITAMENTE A MESMA PESQUISA CONFIRMADA PELO ALUNO, variando apenas a redação/construção sintática ou empregando paráfrases inequívocas dentro do contexto confirmado.\n\nBASE DE PESQUISA CONFIRMADA PELO ALUNO (IMUTÁVEL):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema Base Confirmado: \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Confirmado: \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Confirmado: \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Confirmados: [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Metodológicas: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nTÍTULOS FINAIS CANDIDATOS (PÓS-HIGIENIZAÇÃO) PARA AUDITORIA:\n[\n  {\n    \"id\": 0,\n    \"titulo\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública\"\n  },\n  {\n    \"id\": 1,\n    \"titulo\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública\"\n  },\n  {\n    \"id\": 2,\n    \"titulo\": \"ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública\"\n  },\n  {\n    \"id\": 3,\n    \"titulo\": \"ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública\"\n  },\n  {\n    \"id\": 4,\n    \"titulo\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública\"\n  },\n  {\n    \"id\": 5,\n    \"titulo\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública\"\n  },\n  {\n    \"id\": 6,\n    \"titulo\": \"MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública\"\n  },\n  {\n    \"id\": 7,\n    \"titulo\": \"MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública\"\n  },\n  {\n    \"id\": 8,\n    \"titulo\": \"LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública\"\n  },\n  {\n    \"id\": 9,\n    \"titulo\": \"ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização\"\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 6 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. MESMA PERGUNTA E OBJETIVO GERAL: O título expressa a mesma investigação definida no Problema de Pesquisa e no Objetivo Geral confirmados. Não se exige repetição literal palavra por palavra de todos os campos da base: admitem-se inversões sintáticas entre título/subtítulo e somente paráfrases inequívocas dentro do contexto confirmado.\n2. ESCOPO INTEGRAL (VEDADA REDUÇÃO PARCIAL): O título representa a pesquisa como um todo, preserva o problema/fenômeno específico investigado e NÃO reduz o trabalho inteiro a apenas um único objetivo específico isolado.\n3. ZERO ACRÉSCIMO DE VARIÁVEIS, OBJETOS OU RECORTES ESTRANHOS À BASE: Mesmo que o título conserve todos os núcleos da base confirmada, REPROVE IMEDIATAMENTE (aprovado = false) se ele acrescentar qualquer nova variável, objeto, acervo, gênero textual/literário (ex.: \"literatura infantil\" quando não prevista na base), tecnologia, instrumento, política pública ou subtema que NÃO conste na base confirmada.\n4. VERIFICAÇÃO INDIVIDUAL E CUMULATIVA DOS DELIMITADORES E REFERENTE INSTITUCIONAL INEQUÍVOCO: Extraia do Problema de Pesquisa e do Objetivo Geral confirmados todos os delimitadores que identificam a pesquisa — (i) ação/fenômeno central, (ii) problema/objeto específico enfrentado, (iii) processo pedagógico/técnico, (iv) público-alvo ou etapa escolar, e (v) contexto institucional/espacial. CADA UM desses delimitadores presentes na base DEVE constar cumulativamente no título candidato com referente inequívoco:\n   - Se faltar QUALQUER UM deles, REPROVE (aprovado = false), mesmo que todos os demais estejam presentes!\n   - Termos de processo pedagógico ou técnico (como \"alfabetização\") NUNCA substituem o recorte de etapa/público (como \"anos iniciais\"), pois deixam o título aberto a outros públicos/modalidades (ex.: EJA / jovens e adultos). Se a base confirmar ambos, um título com \"alfabetização\" mas sem \"anos iniciais\" DEVE ter aprovado = false.\n   - Distinga rigorosamente ensino fundamental (\"anos iniciais\") de educação infantil: NÃO trate \"ciclo inicial\", \"etapa infantil\", \"educação infantil\" ou expressões ambíguas como equivalências autorizadas para \"anos iniciais\". Aceite somente paráfrases inequívocas dentro do contexto confirmado.\n   - REFERENTE INSTITUCIONAL EXPLÍCITO E INEQUÍVOCO: NÃO aceite a simples presença isolada de adjetivo institucional (como \"público\", \"pública\", \"públicos\", \"públicas\") acoplado a etapa escolar, processo ou fenômeno — tais como \"anos iniciais públicos\", \"alfabetização pública\", \"leitura pública\" ou \"mediação pública\" — como comprovação suficiente do contexto institucional. Tais construções deslocam o referente, elidem o substantivo institucional e DEVEM ter aprovado = false. O contexto institucional deve apresentar referente institucional explícito e inequívoco (ex.: \"escola pública\", \"escolas públicas\", \"rede pública\").\n5. FIDELIDADE AO DELINEAMENTO E CONDIÇÕES: O título deve respeitar integralmente o Tipo/Nível do Trabalho e as Condições e Restrições Metodológicas confirmadas, sem anunciar método empírico/de campo incompatível (ex.: estudo de caso, entrevistas, pesquisa-ação em pesquisa bibliográfica) nem prometer eficácia/impacto causal comprovado ausente da base.\n6. CLAREZA REDACIONAL SEM CORTES OU PREENCHIMENTOS ARTIFICIAIS: O título deve apresentar redação acadêmica clara, gramatical e natural em língua portuguesa, dentro da faixa de 34 a 84 caracteres. REPROVE (aprovado = false) construções truncadas, telegráficas sem nexo sintático claro, elisões artificiais de substantivos nucleares ou preenchimentos genéricos artificiais inseridos apenas para ajustar o número de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA:\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma estritamente isolada, examinando exclusivamente o seu próprio \"tituloAuditado\", sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", distinga rigorosamente entre (a) omissão de delimitador obrigatório da base confirmada e (b) presença de expressão inadequada ou estranha no candidato: só alegue que o candidato utiliza ou acrescenta determinada expressão entre aspas se esse trecho constar literalmente em \"tituloAuditado\".\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 6 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[\n  {\n    \"id\": 0,\n    \"tituloAuditado\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 1,\n    \"tituloAuditado\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 2,\n    \"tituloAuditado\": \"ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 3,\n    \"tituloAuditado\": \"ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 4,\n    \"tituloAuditado\": \"MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 5,\n    \"tituloAuditado\": \"DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 6,\n    \"tituloAuditado\": \"MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 7,\n    \"tituloAuditado\": \"MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 8,\n    \"tituloAuditado\": \"LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 9,\n    \"tituloAuditado\": \"ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização\",\n    \"motivo\": \"O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.\",\n    \"aprovado\": true\n  }\n]",
+      "resultadoProcessado": [
+        {
+          "id": 0,
+          "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+          "tituloAuditado": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 1,
+          "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+          "tituloAuditado": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 2,
+          "titulo": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+          "tituloAuditado": "ALFABETIZAÇÃO: mediação e dificuldades de leitura nos anos iniciais da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 3,
+          "titulo": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+          "tituloAuditado": "ANOS INICIAIS: mediação e dificuldades de leitura na alfabetização da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 4,
+          "titulo": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+          "tituloAuditado": "MEDIAÇÃO: dificuldades de leitura na alfabetização e anos iniciais da escola pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 5,
+          "titulo": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+          "tituloAuditado": "DIFICULDADES DE LEITURA: mediação na alfabetização e anos iniciais da escola pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de escola pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 6,
+          "titulo": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+          "tituloAuditado": "MEDIAÇÃO NA ALFABETIZAÇÃO: dificuldades de leitura nos anos iniciais da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 7,
+          "titulo": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+          "tituloAuditado": "MEDIAÇÃO NOS ANOS INICIAIS: dificuldades de leitura na alfabetização da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 8,
+          "titulo": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+          "tituloAuditado": "LEITURA NA ALFABETIZAÇÃO: mediação e dificuldades nos anos iniciais da rede pública",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        },
+        {
+          "id": 9,
+          "titulo": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+          "tituloAuditado": "ANOS INICIAIS DA REDE PÚBLICA: mediação e dificuldades de leitura na alfabetização",
+          "aprovado": true,
+          "motivo": "O título contempla todos os delimitadores obrigatórios da base confirmada (mediação docente, dificuldades de leitura, alfabetização, anos iniciais e contexto institucional de rede pública), mantendo o escopo integral e o delineamento bibliográfico sem acréscimo de variáveis externas.",
+          "origin": "model"
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 2,
+        "step": "semantic_audit_initial",
+        "timestamp": "2026-10-29T16:26:59.720Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 209620,
+          "finishReason": "STOP"
+        }
+      ]
+    }
+  ]
+}

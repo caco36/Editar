@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caderno de Erros e Correções · Editor Alfa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --ink: #0f172a;
+            --ink-muted: #475569;
+            --ink-soft: #64748b;
+            --accent: #1e3a8a;
+            --accent-hover: #1d4ed8;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --warn: #b45309;
+            --ok: #047857;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg-canvas);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tabular {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .page-shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 24px 24px 72px;
+        }
+
+        /* Header */
+        .topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .brand-block h1 {
+            margin: 0;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .brand-sub {
+            margin: 4px 0 0;
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+        }
+
+        .topbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Buttons & Controls */
+        button, .link-btn {
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            padding: 9px 14px;
+            min-height: 40px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--ink);
+            text-decoration: none;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        button:hover:not(:disabled), .link-btn:hover {
+            background: var(--bg-subtle);
+            border-color: #94a3b8;
+        }
+
+        button:focus-visible, .link-btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-danger-ghost {
+            color: var(--danger);
+            border-color: #fecaca;
+            background: var(--bg-surface);
+        }
+
+        .btn-danger-ghost:hover:not(:disabled) {
+            background: var(--danger-bg);
+            border-color: #fca5a5;
+        }
+
+        .btn-compact {
+            min-height: 34px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+        }
+
+        /* Segmented View & Filters */
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .segmented {
+            display: inline-flex;
+            background: var(--bg-subtle);
+            padding: 4px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            gap: 4px;
+        }
+
+        .segmented button {
+            min-height: 32px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+        }
+
+        .segmented button.active {
+            background: var(--bg-surface);
+            color: var(--ink);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+        }
+
+        .metrics-inline {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+        }
+
+        .metrics-inline strong {
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sep {
+            color: var(--border-strong);
+        }
+
+        /* Filters bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 22px;
+        }
+
+        .search-input {
+            flex: 1 1 240px;
+            min-height: 38px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink);
+            background: var(--bg-canvas);
+        }
+
+        /* Add form */
+        .composer-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .composer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .composer-head h2 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .composer-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .field label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+        }
+
+        .field input, .field select, .field textarea {
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink);
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+        }
+
+        .field input, .field select { min-height: 40px; }
+        .field textarea { min-height: 70px; resize: vertical; }
+
+        .col-3 { grid-column: span 3; }
+        .col-4 { grid-column: span 4; }
+        .col-5 { grid-column: span 5; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+
+        .composer-footer {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        /* Batch Bar */
+        .batch-bar {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+        }
+
+        .batch-bar.visible {
+            display: flex;
+        }
+
+        /* Category Table Blocks */
+        .category-block {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .category-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .category-title-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .category-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.87rem;
+        }
+
+        th {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-surface);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr.is-resolved td {
+            opacity: 0.62;
+        }
+
+        tr.is-resolved .err-title {
+            text-decoration: line-through;
+        }
+
+        .num-cell {
+            width: 48px;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        .code-cell {
+            width: 92px;
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .err-title {
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+
+        .err-desc {
+            color: var(--ink-muted);
+            font-size: 0.83rem;
+            white-space: pre-wrap;
+        }
+
+        .err-meta-line {
+            margin-top: 6px;
+            font-size: 0.78rem;
+            color: var(--ink-soft);
+        }
+
+        .err-discussion {
+            margin-top: 6px;
+            font-size: 0.8rem;
+            color: var(--warn);
+        }
+
+        .inline-select {
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 8px;
+            min-height: 32px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg-canvas);
+            color: var(--ink);
+        }
+
+        .urgency-critica { color: #b91c1c; border-color: #fca5a5; }
+        .urgency-alta { color: #c2410c; border-color: #fdba74; }
+        .urgency-media { color: #1d4ed8; border-color: #93c5fd; }
+        .urgency-baixa { color: #475569; }
+
+        .status-corrigido { color: var(--ok); border-color: #86efac; }
+        .status-em_discussao { color: var(--warn); border-color: #fcd34d; }
+
+        .row-actions {
+            display: flex;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .empty-table {
+            padding: 18px;
+            color: var(--ink-soft);
+            font-size: 0.84rem;
+        }
+
+        /* Consolidated List View */
+        .consolidated-wrap {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .consolidated-item {
+            display: grid;
+            grid-template-columns: 32px 54px 96px 1fr auto;
+            gap: 12px;
+            align-items: start;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .consolidated-item:last-child {
+            border-bottom: none;
+        }
+
+        .consolidated-item.is-resolved {
+            opacity: 0.62;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            max-width: 440px;
+        }
+
+        .toast.visible {
+            display: flex;
+        }
+
+        .toast button {
+            min-height: 30px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            background: #334155;
+            border-color: #475569;
+            color: #ffffff;
+        }
+
+        .toast button:hover {
+            background: #475569;
+        }
+
+        /* Modal Edit */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 80;
+        }
+
+        .modal-backdrop.visible {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 680px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-head h3 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 900px) {
+            .col-3, .col-4, .col-5, .col-6 { grid-column: span 12; }
+            .consolidated-item { grid-template-columns: 28px 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <h1>Caderno de Erros e Correções</h1>
+                <p class="brand-sub">Registro isolado do Editor Alfa · Zero consumo de tokens · Compartilhado entre você e o agente</p>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" id="btn-undo" disabled title="Desfazer última alteração (Ctrl+Z)">
+                    Desfazer
+                </button>
+                <button type="button" id="btn-redo" disabled title="Refazer última alteração desfeita (Ctrl+Y)">
+                    Refazer
+                </button>
+                <button type="button" id="btn-copy-batch" title="Copiar lista numerada dos erros abertos para corrigir em lote">
+                    Copiar Lista para Correção
+                </button>
+                <button type="button" id="btn-refresh" title="Recarregar registros salvos no servidor">
+                    Atualizar
+                </button>
+                <a href="/" class="link-btn">Voltar ao Editor Alfa</a>
+            </div>
+        </header>
+
+        <div class="toolbar-row">
+            <div class="segmented" role="tablist" aria-label="Modo de visualização">
+                <button type="button" id="tab-view-tables" class="active">Tabelas por Tipo</button>
+                <button type="button" id="tab-view-list">Lista Única (Correção em Lote)</button>
+            </div>
+
+            <div class="metrics-inline" id="metrics-summary">
+                <span>Abertos: <strong id="m-open">0</strong></span>
+                <span class="sep">/</span>
+                <span>Em discussão: <strong id="m-discuss">0</strong></span>
+                <span class="sep">/</span>
+                <span>Críticos: <strong id="m-crit">0</strong></span>
+                <span class="sep">/</span>
+                <span>Corrigidos: <strong id="m-done">0</strong></span>
+                <span class="sep">/</span>
+                <span>Total: <strong id="m-total">0</strong></span>
+            </div>
+        </div>
+
+        <section class="composer-panel" aria-label="Registrar novo erro">
+            <div class="composer-head">
+                <h2>Anotar Novo Erro</h2>
+                <span style="font-size:0.78rem; color:var(--ink-soft);">Cada registro recebe código sequencial automático e pode ser desfeito a qualquer momento.</span>
+            </div>
+            <form id="form-add-error">
+                <div class="composer-grid">
+                    <div class="field col-4">
+                        <label for="inp-category">Tipo de Erro</label>
+                        <select id="inp-category" required></select>
+                    </div>
+                    <div class="field col-3">
+                        <label for="inp-urgency">Urgência</label>
+                        <select id="inp-urgency">
+                            <option value="critica">Crítica (bloqueante)</option>
+                            <option value="alta">Alta</option>
+                            <option value="media" selected>Média</option>
+                            <option value="baixa">Baixa</option>
+                        </select>
+                    </div>
+                    <div class="field col-3">
+                        <label for="inp-location">Onde ocorreu (opcional)</label>
+                        <input type="text" id="inp-location" placeholder="Ex.: Fase 2 · Sumário ou Capa">
+                    </div>
+                    <div class="field col-2" style="grid-column: span 2;">
+                        <label for="inp-author">Registrado por</label>
+                        <select id="inp-author">
+                            <option value="usuario" selected>Você</option>
+                            <option value="agente">Agente</option>
+                        </select>
+                    </div>
+                    <div class="field col-6">
+                        <label for="inp-title">Título curto do erro</label>
+                        <input type="text" id="inp-title" required placeholder="Ex.: Quebra de linha incorreta na Folha de Rosto ao exportar PDF">
+                    </div>
+                    <div class="field col-6">
+                        <label for="inp-discussion">Nota de discussão / prioridade (opcional)</label>
+                        <input type="text" id="inp-discussion" placeholder="Ex.: Corrigir junto com ajuste da margem superior">
+                    </div>
+                    <div class="field col-12">
+                        <label for="inp-description">Descrição detalhada / passos para reproduzir (opcional)</label>
+                        <textarea id="inp-description" placeholder="Descreva o comportamento observado, o esperado e qualquer detalhe importante para corrigir sem gastar tokens explorando..."></textarea>
+                    </div>
+                </div>
+                <div class="composer-footer">
+                    <span style="font-size:0.78rem; color:var(--ink-soft);">Dica: pressione <span class="tabular">Ctrl+Z</span> fora dos campos para desfazer a última ação.</span>
+                    <button type="submit" class="btn-primary" id="btn-submit-error">+ Registrar Erro</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filter-bar" aria-label="Filtros">
+            <input type="search" id="inp-search" class="search-input" placeholder="Buscar por código (ERR-001), título, descrição ou local...">
+
+            <div class="segmented" aria-label="Filtro de Status">
+                <button type="button" data-filter-status="all" class="active">Todos Status</button>
+                <button type="button" data-filter-status="aberto">Abertos</button>
+                <button type="button" data-filter-status="em_discussao">Em discussão</button>
+                <button type="button" data-filter-status="corrigido">Corrigidos</button>
+            </div>
+
+            <div class="segmented" aria-label="Filtro de Urgência">
+                <button type="button" data-filter-urgency="all" class="active">Todas Urgências</button>
+                <button type="button" data-filter-urgency="critica">Crítica</button>
+                <button type="button" data-filter-urgency="alta">Alta</button>
+                <button type="button" data-filter-urgency="media">Média</button>
+                <button type="button" data-filter-urgency="baixa">Baixa</button>
+            </div>
+
+            <div class="segmented" aria-label="Filtro de Origem">
+                <button type="button" data-filter-author="all" class="active">Todos</button>
+                <button type="button" data-filter-author="usuario">Você</button>
+                <button type="button" data-filter-author="agente">Agente</button>
+            </div>
+
+            <button type="button" id="btn-clear-resolved" class="btn-compact">Limpar Corrigidos</button>
+        </section>
+
+        <div id="batch-bar" class="batch-bar">
+            <div style="font-size:0.86rem; font-weight:600;">
+                <span class="tabular" id="batch-count">0</span> item(ns) selecionado(s)
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" id="btn-batch-resolve" class="btn-compact">Marcar como Corrigido</button>
+                <button type="button" id="btn-batch-discuss" class="btn-compact">Marcar Em Discussão</button>
+                <button type="button" id="btn-batch-crit" class="btn-compact">Urgência Crítica</button>
+                <button type="button" id="btn-batch-copy" class="btn-compact">Copiar Selecionados</button>
+                <button type="button" id="btn-batch-delete" class="btn-compact btn-danger-ghost">Excluir Selecionados</button>
+                <button type="button" id="btn-batch-clear-sel" class="btn-compact">Desmarcar</button>
+            </div>
+        </div>
+
+        <main id="registry-content"></main>
+    </div>
+
+    <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <h3 id="edit-modal-title">Editar Registro</h3>
+                <button type="button" id="btn-edit-close" class="btn-compact">Fechar</button>
+            </div>
+            <form id="form-edit-error">
+                <input type="hidden" id="edit-id">
+                <div class="composer-grid">
+                    <div class="field col-6">
+                        <label for="edit-category">Tipo de Erro</label>
+                        <select id="edit-category" required></select>
+                    </div>
+                    <div class="field col-3">
+                        <label for="edit-urgency">Urgência</label>
+                        <select id="edit-urgency">
+                            <option value="critica">Crítica</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Média</option>
+                            <option value="baixa">Baixa</option>
+                        </select>
+                    </div>
+                    <div class="field col-3">
+                        <label for="edit-status">Status</label>
+                        <select id="edit-status">
+                            <option value="aberto">Aberto</option>
+                            <option value="em_discussao">Em discussão</option>
+                            <option value="corrigido">Corrigido</option>
+                        </select>
+                    </div>
+                    <div class="field col-6">
+                        <label for="edit-location">Onde ocorreu</label>
+                        <input type="text" id="edit-location">
+                    </div>
+                    <div class="field col-6">
+                        <label for="edit-author">Registrado por</label>
+                        <select id="edit-author">
+                            <option value="usuario">Você</option>
+                            <option value="agente">Agente</option>
+                        </select>
+                    </div>
+                    <div class="field col-12">
+                        <label for="edit-title">Título</label>
+                        <input type="text" id="edit-title" required>
+                    </div>
+                    <div class="field col-12">
+                        <label for="edit-description">Descrição detalhada</label>
+                        <textarea id="edit-description"></textarea>
+                    </div>
+                    <div class="field col-12">
+                        <label for="edit-discussion">Nota de discussão / prioridade</label>
+                        <input type="text" id="edit-discussion">
+                    </div>
+                </div>
+                <div class="composer-footer" style="margin-top:16px;">
+                    <button type="button" id="btn-edit-cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-msg"></span>
+        <button type="button" id="btn-toast-undo" style="display:none;">Desfazer</button>
+    </div>
+
+    <script>
+        (function () {
+            const state = {
+                registry: {
+                    categories: [
+                        'Layout e Interface',
+                        'Edithe e Fluxo',
+                        'Estrutura ABNT e Paginação',
+                        'Geração de Texto',
+                        'Exportação PDF/DOCX',
+                        'Outros'
+                    ],
+                    items: [],
+                    canUndo: false,
+                    canRedo: false,
+                    lastUndoLabel: null,
+                    lastRedoLabel: null
+                },
+                viewMode: 'tables', // 'tables' | 'list'
+                filterStatus: 'all',
+                filterUrgency: 'all',
+                filterAuthor: 'all',
+                search: '',
+                selectedIds: new Set()
+            };
+
+            const URGENCY_WEIGHT = { critica: 0, alta: 1, media: 2, baixa: 3 };
+            const URGENCY_LABELS = { critica: 'Crítica', alta: 'Alta', media: 'Média', baixa: 'Baixa' };
+            const STATUS_LABELS = { aberto: 'Aberto', em_discussao: 'Em discussão', corrigido: 'Corrigido' };
+
+            let toastTimer = null;
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function formatDateBr(iso) {
+                try {
+                    const d = new Date(iso);
+                    if (isNaN(d.getTime())) return '';
+                    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' +
+                        d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                } catch {
+                    return '';
+                }
+            }
+
+            function showToast(msg, offerUndo) {
+                const el = document.getElementById('toast');
+                const txt = document.getElementById('toast-msg');
+                const btn = document.getElementById('btn-toast-undo');
+                txt.textContent = msg;
+                btn.style.display = offerUndo && state.registry.canUndo ? 'inline-flex' : 'none';
+                el.classList.add('visible');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove('visible'), 5000);
+            }
+
+            async function apiRequest(url, options) {
+                const res = await fetch(url, {
+                    headers: { 'Content-Type': 'application/json' },
+                    ...options
+                });
+                const json = await res.json();
+                if (!res.ok || !json.ok) {
+                    throw new Error(json.error || 'Falha na comunicação com o servidor.');
+                }
+                return json;
+            }
+
+            async function loadRegistry(silent) {
+                const data = await apiRequest('/api/error-registry', { method: 'GET' });
+                state.registry = data.registry;
+                pruneSelection();
+                renderAll();
+                if (!silent) showToast('Lista sincronizada com o arquivo do projeto.', false);
+            }
+
+            function pruneSelection() {
+                const existing = new Set((state.registry.items || []).map((it) => it.id));
+                for (const id of Array.from(state.selectedIds)) {
+                    if (!existing.has(id)) state.selectedIds.delete(id);
+                }
+            }
+
+            function populateCategorySelects() {
+                const cats = state.registry.categories || [];
+                const addSel = document.getElementById('inp-category');
+                const editSel = document.getElementById('edit-category');
+                const curAdd = addSel.value;
+                const curEdit = editSel.value;
+
+                const html = cats.map((c, idx) =>
+                    `<option value="${escapeHtml(c)}">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(c)}</option>`
+                ).join('');
+                addSel.innerHTML = html;
+                editSel.innerHTML = html;
+
+                if (curAdd && cats.includes(curAdd)) addSel.value = curAdd;
+                if (curEdit && cats.includes(curEdit)) editSel.value = curEdit;
+            }
+
+            function getFilteredItems() {
+                const q = state.search.trim().toLowerCase();
+                return (state.registry.items || []).filter((it) => {
+                    if (state.filterStatus !== 'all' && it.status !== state.filterStatus) return false;
+                    if (state.filterUrgency !== 'all' && it.urgency !== state.filterUrgency) return false;
+                    if (state.filterAuthor !== 'all' && it.author !== state.filterAuthor) return false;
+                    if (q) {
+                        const haystack = `${it.code} ${it.title} ${it.description} ${it.location} ${it.category} ${it.discussionNote}`.toLowerCase();
+                        if (!haystack.includes(q)) return false;
+                    }
+                    return true;
+                });
+            }
+
+            function renderMetrics() {
+                const items = state.registry.items || [];
+                document.getElementById('m-open').textContent = String(items.filter((i) => i.status === 'aberto').length);
+                document.getElementById('m-discuss').textContent = String(items.filter((i) => i.status === 'em_discussao').length);
+                document.getElementById('m-crit').textContent = String(items.filter((i) => i.urgency === 'critica' && i.status !== 'corrigido').length);
+                document.getElementById('m-done').textContent = String(items.filter((i) => i.status === 'corrigido').length);
+                document.getElementById('m-total').textContent = String(items.length);
+
+                const btnUndo = document.getElementById('btn-undo');
+                const btnRedo = document.getElementById('btn-redo');
+                btnUndo.disabled = !state.registry.canUndo;
+                btnUndo.textContent = state.registry.canUndo && state.registry.lastUndoLabel
+                    ? `Desfazer (${state.registry.lastUndoLabel})`
+                    : 'Desfazer';
+
+                btnRedo.disabled = !state.registry.canRedo;
+                btnRedo.textContent = state.registry.canRedo && state.registry.lastRedoLabel
+                    ? `Refazer (${state.registry.lastRedoLabel})`
+                    : 'Refazer';
+            }
+
+            function renderBatchBar() {
+                const bar = document.getElementById('batch-bar');
+                const countEl = document.getElementById('batch-count');
+                countEl.textContent = String(state.selectedIds.size);
+                bar.classList.toggle('visible', state.selectedIds.size > 0);
+            }
+
+            function buildCategoryOptionsHtml(selected) {
+                return (state.registry.categories || []).map((c) =>
+                    `<option value="${escapeHtml(c)}" ${c === selected ? 'selected' : ''}>${escapeHtml(c)}</option>`
+                ).join('');
+            }
+
+            function renderTablesView(filteredItems) {
+                const container = document.getElementById('registry-content');
+                const cats = state.registry.categories || [];
+                const hasFilter = state.filterStatus !== 'all' || state.filterUrgency !== 'all' || state.filterAuthor !== 'all' || Boolean(state.search.trim());
+
+                container.innerHTML = cats.map((cat, catIdx) => {
+                    const catItems = filteredItems
+                        .filter((it) => it.category === cat)
+                        .sort((a, b) => {
+                            const doneDiff = (a.status === 'corrigido' ? 1 : 0) - (b.status === 'corrigido' ? 1 : 0);
+                            if (doneDiff !== 0) return doneDiff;
+                            const uDiff = (URGENCY_WEIGHT[a.urgency] ?? 9) - (URGENCY_WEIGHT[b.urgency] ?? 9);
+                            return uDiff !== 0 ? uDiff : a.seq - b.seq;
+                        });
+
+                    if (hasFilter && catItems.length === 0) return '';
+
+                    const tableBody = catItems.length === 0
+                        ? `<div class="empty-table">Nenhum erro registrado em "${escapeHtml(cat)}".</div>`
+                        : `
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="width:36px;"><input type="checkbox" class="chk-cat-all" data-category="${escapeHtml(cat)}" aria-label="Selecionar todos desta tabela"></th>
+                                            <th>N.º</th>
+                                            <th>Código</th>
+                                            <th>Erro e Detalhes</th>
+                                            <th>Urgência</th>
+                                            <th>Status</th>
+                                            <th>Tipo</th>
+                                            <th>Origem</th>
+                                            <th style="text-align:right;">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${catItems.map((it, rowIdx) => `
+                                            <tr class="${it.status === 'corrigido' ? 'is-resolved' : ''}" data-id="${escapeHtml(it.id)}">
+                                                <td><input type="checkbox" class="chk-row" data-id="${escapeHtml(it.id)}" ${state.selectedIds.has(it.id) ? 'checked' : ''} aria-label="Selecionar ${escapeHtml(it.code)}"></td>
+                                                <td class="num-cell tabular">${String(rowIdx + 1).padStart(2, '0')}</td>
+                                                <td class="code-cell tabular">${escapeHtml(it.code)}</td>
+                                                <td>
+                                                    <div class="err-title">${escapeHtml(it.title)}</div>
+                                                    ${it.description ? `<div class="err-desc">${escapeHtml(it.description)}</div>` : ''}
+                                                    ${it.discussionNote ? `<div class="err-discussion">Discussão/Prioridade: ${escapeHtml(it.discussionNote)}</div>` : ''}
+                                                    <div class="err-meta-line">
+                                                        ${it.location ? `Local: ${escapeHtml(it.location)} · ` : ''}
+                                                        Atualizado em ${escapeHtml(formatDateBr(it.updatedAt))}
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <select class="inline-select urgency-${escapeHtml(it.urgency)} sel-inline-urgency" data-id="${escapeHtml(it.id)}">
+                                                        <option value="critica" ${it.urgency === 'critica' ? 'selected' : ''}>Crítica</option>
+                                                        <option value="alta" ${it.urgency === 'alta' ? 'selected' : ''}>Alta</option>
+                                                        <option value="media" ${it.urgency === 'media' ? 'selected' : ''}>Média</option>
+                                                        <option value="baixa" ${it.urgency === 'baixa' ? 'selected' : ''}>Baixa</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="inline-select status-${escapeHtml(it.status)} sel-inline-status" data-id="${escapeHtml(it.id)}">
+                                                        <option value="aberto" ${it.status === 'aberto' ? 'selected' : ''}>Aberto</option>
+                                                        <option value="em_discussao" ${it.status === 'em_discussao' ? 'selected' : ''}>Em discussão</option>
+                                                        <option value="corrigido" ${it.status === 'corrigido' ? 'selected' : ''}>Corrigido</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class="inline-select sel-inline-category" data-id="${escapeHtml(it.id)}">
+                                                        ${buildCategoryOptionsHtml(it.category)}
+                                                    </select>
+                                                </td>
+                                                <td style="font-size:0.82rem; color:var(--ink-muted); white-space:nowrap;">
+                                                    ${it.author === 'agente' ? 'Agente' : 'Você'}
+                                                </td>
+                                                <td style="text-align:right;">
+                                                    <div class="row-actions" style="justify-content:flex-end;">
+                                                        <button type="button" class="btn-compact btn-edit-row" data-id="${escapeHtml(it.id)}">Editar</button>
+                                                        <button type="button" class="btn-compact btn-danger-ghost btn-del-row" data-id="${escapeHtml(it.id)}">Excluir</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+
+                    return `
+                        <section class="category-block" data-category-block="${escapeHtml(cat)}">
+                            <div class="category-head">
+                                <div class="category-title-wrap">
+                                    <h3 class="category-title"><span class="tabular">${String(catIdx + 1).padStart(2, '0')}.</span> ${escapeHtml(cat)}</h3>
+                                    <span class="category-count tabular">${catItems.filter((i) => i.status !== 'corrigido').length} aberto(s) / ${catItems.length} total</span>
+                                </div>
+                                <button type="button" class="btn-compact btn-quick-add-cat" data-category="${escapeHtml(cat)}">+ Anotar neste tipo</button>
+                            </div>
+                            ${tableBody}
+                        </section>
+                    `;
+                }).join('') || `<div class="category-block"><div class="empty-table">Nenhum erro encontrado com os filtros aplicados.</div></div>`;
+            }
+
+            function renderConsolidatedListView(filteredItems) {
+                const container = document.getElementById('registry-content');
+                const sorted = [...filteredItems].sort((a, b) => {
+                    const doneDiff = (a.status === 'corrigido' ? 1 : 0) - (b.status === 'corrigido' ? 1 : 0);
+                    if (doneDiff !== 0) return doneDiff;
+                    const uDiff = (URGENCY_WEIGHT[a.urgency] ?? 9) - (URGENCY_WEIGHT[b.urgency] ?? 9);
+                    return uDiff !== 0 ? uDiff : a.seq - b.seq;
+                });
+
+                if (sorted.length === 0) {
+                    container.innerHTML = `<div class="consolidated-wrap"><div class="empty-table">Nenhum erro registrado para os filtros atuais.</div></div>`;
+                    return;
+                }
+
+                container.innerHTML = `
+                    <div class="consolidated-wrap">
+                        ${sorted.map((it, idx) => `
+                            <div class="consolidated-item ${it.status === 'corrigido' ? 'is-resolved' : ''}">
+                                <input type="checkbox" class="chk-row" data-id="${escapeHtml(it.id)}" ${state.selectedIds.has(it.id) ? 'checked' : ''} aria-label="Selecionar ${escapeHtml(it.code)}">
+                                <div class="tabular" style="font-weight:700; color:var(--ink-soft);">${String(idx + 1).padStart(2, '0')}.</div>
+                                <div class="tabular" style="font-weight:700; color:var(--accent);">${escapeHtml(it.code)}</div>
+                                <div>
+                                    <div class="err-title">${escapeHtml(it.title)}</div>
+                                    ${it.description ? `<div class="err-desc">${escapeHtml(it.description)}</div>` : ''}
+                                    ${it.discussionNote ? `<div class="err-discussion">Discussão/Prioridade: ${escapeHtml(it.discussionNote)}</div>` : ''}
+                                    <div class="err-meta-line">
+                                        ${escapeHtml(it.category)} · Urgência: ${escapeHtml(URGENCY_LABELS[it.urgency] || it.urgency)} · Status: ${escapeHtml(STATUS_LABELS[it.status] || it.status)} · Origem: ${it.author === 'agente' ? 'Agente' : 'Você'}${it.location ? ` · Local: ${escapeHtml(it.location)}` : ''}
+                                    </div>
+                                </div>
+                                <div class="row-actions">
+                                    <select class="inline-select urgency-${escapeHtml(it.urgency)} sel-inline-urgency" data-id="${escapeHtml(it.id)}">
+                                        <option value="critica" ${it.urgency === 'critica' ? 'selected' : ''}>Crítica</option>
+                                        <option value="alta" ${it.urgency === 'alta' ? 'selected' : ''}>Alta</option>
+                                        <option value="media" ${it.urgency === 'media' ? 'selected' : ''}>Média</option>
+                                        <option value="baixa" ${it.urgency === 'baixa' ? 'selected' : ''}>Baixa</option>
+                                    </select>
+                                    <select class="inline-select status-${escapeHtml(it.status)} sel-inline-status" data-id="${escapeHtml(it.id)}">
+                                        <option value="aberto" ${it.status === 'aberto' ? 'selected' : ''}>Aberto</option>
+                                        <option value="em_discussao" ${it.status === 'em_discussao' ? 'selected' : ''}>Em discussão</option>
+                                        <option value="corrigido" ${it.status === 'corrigido' ? 'selected' : ''}>Corrigido</option>
+                                    </select>
+                                    <button type="button" class="btn-compact btn-edit-row" data-id="${escapeHtml(it.id)}">Editar</button>
+                                    <button type="button" class="btn-compact btn-danger-ghost btn-del-row" data-id="${escapeHtml(it.id)}">Excluir</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            function renderAll() {
+                populateCategorySelects();
+                renderMetrics();
+                renderBatchBar();
+                const filtered = getFilteredItems();
+                if (state.viewMode === 'list') {
+                    renderConsolidatedListView(filtered);
+                } else {
+                    renderTablesView(filtered);
+                }
+                bindDynamicHandlers();
+            }
+
+            function bindDynamicHandlers() {
+                document.querySelectorAll('.chk-row').forEach((chk) => {
+                    chk.addEventListener('change', () => {
+                        const id = chk.getAttribute('data-id');
+                        if (!id) return;
+                        if (chk.checked) state.selectedIds.add(id);
+                        else state.selectedIds.delete(id);
+                        renderBatchBar();
+                    });
+                });
+
+                document.querySelectorAll('.chk-cat-all').forEach((chk) => {
+                    chk.addEventListener('change', () => {
+                        const cat = chk.getAttribute('data-category');
+                        const filtered = getFilteredItems().filter((it) => it.category === cat);
+                        filtered.forEach((it) => {
+                            if (chk.checked) state.selectedIds.add(it.id);
+                            else state.selectedIds.delete(it.id);
+                        });
+                        renderAll();
+                    });
+                });
+
+                document.querySelectorAll('.sel-inline-urgency').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        const id = sel.getAttribute('data-id');
+                        const data = await apiRequest(`/api/error-registry/items/${encodeURIComponent(id)}`, {
+                            method: 'PATCH',
+                            body: JSON.stringify({ urgency: sel.value })
+                        });
+                        state.registry = data.registry;
+                        renderAll();
+                        showToast(`Urgência de ${data.item.code} atualizada.`, true);
+                    });
+                });
+
+                document.querySelectorAll('.sel-inline-status').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        const id = sel.getAttribute('data-id');
+                        const data = await apiRequest(`/api/error-registry/items/${encodeURIComponent(id)}`, {
+                            method: 'PATCH',
+                            body: JSON.stringify({ status: sel.value })
+                        });
+                        state.registry = data.registry;
+                        renderAll();
+                        showToast(`Status de ${data.item.code} atualizado.`, true);
+                    });
+                });
+
+                document.querySelectorAll('.sel-inline-category').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        const id = sel.getAttribute('data-id');
+                        const data = await apiRequest(`/api/error-registry/items/${encodeURIComponent(id)}`, {
+                            method: 'PATCH',
+                            body: JSON.stringify({ category: sel.value })
+                        });
+                        state.registry = data.registry;
+                        renderAll();
+                        showToast(`${data.item.code} movido para "${data.item.category}".`, true);
+                    });
+                });
+
+                document.querySelectorAll('.btn-del-row').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const id = btn.getAttribute('data-id');
+                        const data = await apiRequest(`/api/error-registry/items/${encodeURIComponent(id)}`, {
+                            method: 'DELETE'
+                        });
+                        state.selectedIds.delete(id);
+                        state.registry = data.registry;
+                        renderAll();
+                        showToast(`${data.removed.code} excluído. Você pode clicar em Desfazer.`, true);
+                    });
+                });
+
+                document.querySelectorAll('.btn-edit-row').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        const item = (state.registry.items || []).find((it) => it.id === id);
+                        if (!item) return;
+                        document.getElementById('edit-id').value = item.id;
+                        document.getElementById('edit-modal-title').textContent = `Editar ${item.code}`;
+                        document.getElementById('edit-category').value = item.category;
+                        document.getElementById('edit-urgency').value = item.urgency;
+                        document.getElementById('edit-status').value = item.status;
+                        document.getElementById('edit-location').value = item.location || '';
+                        document.getElementById('edit-author').value = item.author || 'usuario';
+                        document.getElementById('edit-title').value = item.title;
+                        document.getElementById('edit-description').value = item.description || '';
+                        document.getElementById('edit-discussion').value = item.discussionNote || '';
+                        document.getElementById('edit-modal').classList.add('visible');
+                        document.getElementById('edit-title').focus();
+                    });
+                });
+
+                document.querySelectorAll('.btn-quick-add-cat').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cat = btn.getAttribute('data-category');
+                        if (cat) {
+                            document.getElementById('inp-category').value = cat;
+                        }
+                        const titleEl = document.getElementById('inp-title');
+                        titleEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => titleEl.focus(), 120);
+                    });
+                });
+            }
+
+            async function doUndo() {
+                if (!state.registry.canUndo) return;
+                const data = await apiRequest('/api/error-registry/undo', { method: 'POST' });
+                state.registry = data.registry;
+                pruneSelection();
+                renderAll();
+                if (data.undone) {
+                    showToast(`Desfeito: ${data.label}`, false);
+                }
+            }
+
+            async function doRedo() {
+                if (!state.registry.canRedo) return;
+                const data = await apiRequest('/api/error-registry/redo', { method: 'POST' });
+                state.registry = data.registry;
+                pruneSelection();
+                renderAll();
+                if (data.redone) {
+                    showToast(`Refeito: ${data.label}`, true);
+                }
+            }
+
+            async function copyItemsAsPrompt(items) {
+                const ordered = [...items].sort((a, b) => {
+                    const uDiff = (URGENCY_WEIGHT[a.urgency] ?? 9) - (URGENCY_WEIGHT[b.urgency] ?? 9);
+                    return uDiff !== 0 ? uDiff : a.seq - b.seq;
+                });
+                if (ordered.length === 0) {
+                    showToast('Não há erros selecionados/abertos para copiar.', false);
+                    return;
+                }
+                const text = [
+                    `Corrigir em lote os ${ordered.length} erro(s) abaixo (discutir urgência se necessário):`,
+                    ...ordered.map((it, idx) => {
+                        const base = `${idx + 1}. [${it.code}] [${(URGENCY_LABELS[it.urgency] || it.urgency).toUpperCase()}] (${it.category}${it.location ? ' · ' + it.location : ''}) ${it.title}`;
+                        const extra = [
+                            it.description ? `Detalhes: ${it.description}` : '',
+                            it.discussionNote ? `Prioridade: ${it.discussionNote}` : ''
+                        ].filter(Boolean).join(' | ');
+                        return extra ? `${base} — ${extra}` : base;
+                    })
+                ].join('\n');
+
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(text);
+                    showToast(`${ordered.length} erro(s) copiado(s) para a área de transferência.`, false);
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = text;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                    showToast(`${ordered.length} erro(s) copiado(s) para a área de transferência.`, false);
+                }
+            }
+
+            // Static bindings
+            document.getElementById('form-add-error').addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                const btn = document.getElementById('btn-submit-error');
+                btn.disabled = true;
+                try {
+                    const payload = {
+                        category: document.getElementById('inp-category').value,
+                        urgency: document.getElementById('inp-urgency').value,
+                        location: document.getElementById('inp-location').value,
+                        author: document.getElementById('inp-author').value,
+                        title: document.getElementById('inp-title').value,
+                        discussionNote: document.getElementById('inp-discussion').value,
+                        description: document.getElementById('inp-description').value
+                    };
+                    const data = await apiRequest('/api/error-registry/items', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    state.registry = data.registry;
+                    document.getElementById('inp-title').value = '';
+                    document.getElementById('inp-location').value = '';
+                    document.getElementById('inp-discussion').value = '';
+                    document.getElementById('inp-description').value = '';
+                    renderAll();
+                    showToast(`${data.item.code} registrado em "${data.item.category}".`, true);
+                } catch (err) {
+                    showToast(err.message || 'Erro ao salvar registro.', false);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            document.getElementById('form-edit-error').addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                const id = document.getElementById('edit-id').value;
+                try {
+                    const data = await apiRequest(`/api/error-registry/items/${encodeURIComponent(id)}`, {
+                        method: 'PATCH',
+                        body: JSON.stringify({
+                            category: document.getElementById('edit-category').value,
+                            urgency: document.getElementById('edit-urgency').value,
+                            status: document.getElementById('edit-status').value,
+                            location: document.getElementById('edit-location').value,
+                            author: document.getElementById('edit-author').value,
+                            title: document.getElementById('edit-title').value,
+                            description: document.getElementById('edit-description').value,
+                            discussionNote: document.getElementById('edit-discussion').value
+                        })
+                    });
+                    state.registry = data.registry;
+                    document.getElementById('edit-modal').classList.remove('visible');
+                    renderAll();
+                    showToast(`${data.item.code} atualizado.`, true);
+                } catch (err) {
+                    showToast(err.message || 'Falha ao atualizar.', false);
+                }
+            });
+
+            document.getElementById('btn-edit-close').addEventListener('click', () => {
+                document.getElementById('edit-modal').classList.remove('visible');
+            });
+            document.getElementById('btn-edit-cancel').addEventListener('click', () => {
+                document.getElementById('edit-modal').classList.remove('visible');
+            });
+
+            document.getElementById('btn-undo').addEventListener('click', () => void doUndo());
+            document.getElementById('btn-toast-undo').addEventListener('click', () => void doUndo());
+            document.getElementById('btn-redo').addEventListener('click', () => void doRedo());
+            document.getElementById('btn-refresh').addEventListener('click', () => void loadRegistry(false));
+
+            document.getElementById('btn-copy-batch').addEventListener('click', () => {
+                const openItems = (state.registry.items || []).filter((it) => it.status !== 'corrigido');
+                void copyItemsAsPrompt(openItems);
+            });
+
+            document.getElementById('tab-view-tables').addEventListener('click', () => {
+                state.viewMode = 'tables';
+                document.getElementById('tab-view-tables').classList.add('active');
+                document.getElementById('tab-view-list').classList.remove('active');
+                renderAll();
+            });
+
+            document.getElementById('tab-view-list').addEventListener('click', () => {
+                state.viewMode = 'list';
+                document.getElementById('tab-view-list').classList.add('active');
+                document.getElementById('tab-view-tables').classList.remove('active');
+                renderAll();
+            });
+
+            document.getElementById('inp-search').addEventListener('input', (ev) => {
+                state.search = ev.target.value || '';
+                renderAll();
+            });
+
+            document.querySelectorAll('[data-filter-status]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-filter-status]').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.filterStatus = btn.getAttribute('data-filter-status') || 'all';
+                    renderAll();
+                });
+            });
+
+            document.querySelectorAll('[data-filter-urgency]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-filter-urgency]').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.filterUrgency = btn.getAttribute('data-filter-urgency') || 'all';
+                    renderAll();
+                });
+            });
+
+            document.querySelectorAll('[data-filter-author]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-filter-author]').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.filterAuthor = btn.getAttribute('data-filter-author') || 'all';
+                    renderAll();
+                });
+            });
+
+            document.getElementById('btn-clear-resolved').addEventListener('click', async () => {
+                const data = await apiRequest('/api/error-registry/bulk', {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'clear_resolved' })
+                });
+                state.registry = data.registry;
+                pruneSelection();
+                renderAll();
+                showToast(data.affected > 0 ? `${data.affected} item(ns) corrigido(s) removido(s).` : 'Não há itens corrigidos para limpar.', data.affected > 0);
+            });
+
+            async function runBatch(action, value) {
+                const ids = Array.from(state.selectedIds);
+                if (ids.length === 0) return;
+                const data = await apiRequest('/api/error-registry/bulk', {
+                    method: 'POST',
+                    body: JSON.stringify({ action, ids, value })
+                });
+                state.registry = data.registry;
+                if (action === 'delete') state.selectedIds.clear();
+                renderAll();
+                showToast(`Ação aplicada a ${data.affected} item(ns).`, true);
+            }
+
+            document.getElementById('btn-batch-resolve').addEventListener('click', () => void runBatch('set_status', 'corrigido'));
+            document.getElementById('btn-batch-discuss').addEventListener('click', () => void runBatch('set_status', 'em_discussao'));
+            document.getElementById('btn-batch-crit').addEventListener('click', () => void runBatch('set_urgency', 'critica'));
+            document.getElementById('btn-batch-delete').addEventListener('click', () => void runBatch('delete'));
+            document.getElementById('btn-batch-copy').addEventListener('click', () => {
+                const selected = (state.registry.items || []).filter((it) => state.selectedIds.has(it.id));
+                void copyItemsAsPrompt(selected);
+            });
+            document.getElementById('btn-batch-clear-sel').addEventListener('click', () => {
+                state.selectedIds.clear();
+                renderAll();
+            });
+
+            // Keyboard shortcuts (Ctrl+Z / Ctrl+Y / Escape)
+            document.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Escape') {
+                    document.getElementById('edit-modal').classList.remove('visible');
+                    return;
+                }
+                const tag = (ev.target && ev.target.tagName || '').toLowerCase();
+                const inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+                if (inInput) return;
+
+                if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !ev.shiftKey) {
+                    ev.preventDefault();
+                    void doUndo();
+                } else if ((ev.ctrlKey || ev.metaKey) && (ev.key.toLowerCase() === 'y' || (ev.key.toLowerCase() === 'z' && ev.shiftKey))) {
+                    ev.preventDefault();
+                    void doRedo();
+                }
+            });
+
+            void loadRegistry(true);
+        })();
+    </script>
+</body>
+</html>

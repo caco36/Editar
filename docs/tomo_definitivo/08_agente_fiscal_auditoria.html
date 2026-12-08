@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 8</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="07_agente_writing_redacao.html">Anterior: Cap. 7</a> |
+            <a href="09_analise_critica_ia.html">Próximo: Cap. 9</a>
+        </div>
+
+        <h1>CAPÍTULO 8: FISCAL AGENT - O AUDITOR IMPLACÁVEL</h1>
+
+        <h2>8.1 O PAPEL DO FISCAL AGENT</h2>
+        <p>O arquivo <code>src/services/FiscalAgent.ts</code> implementa o mecanismo de controle de qualidade do sistema. Ele atua como uma banca examinadora rigorosa, avaliando o trabalho gerado pelos outros agentes antes que ele seja apresentado ao usuário.</p>
+
+        <h2>8.2 AUDITORIA DE SUMÁRIO (MACRO-ANÁLISE)</h2>
+        <p>A função <code>auditSummary(summary, course, theme)</code> é chamada logo após o <code>GenesisAI</code> gerar a estrutura do trabalho. O prompt (<code>FISCAL_PROMPT_TEMPLATE</code>) instrui a IA a procurar ativamente por erros de hierarquia, coerência e, principalmente, registro linguístico.</p>
+        <div class="code-block">
+CRITÉRIOS DE AUDITORIA:
+1. HIERARQUIA: Os níveis (1, 1.1, 1.1.1) estão logicamente encadeados?
+...
+5. REGISTRO LINGUÍSTICO (CRÍTICO): 
+   - O TEMA contém palavras da Blacklist?
+   - Se SIM para qualquer um destes, INDEFIRA IMEDIATAMENTE.
+        </div>
+        <p>A IA é forçada a retornar um JSON contendo o status (<code>DEFERIDO</code> ou <code>INDEFERIDO</code>), um score (0 a 100) e um feedback justificando a decisão. Se o status for indeferido, o frontend (no <code>index.tsx</code>) entra em um loop de repetição, pedindo ao <code>GenesisAI</code> para gerar um novo sumário até que o Fiscal aprove.</p>
+
+        <h2>8.3 INJEÇÃO DE BLACKLISTS (FORBIDDEN TERMS)</h2>
+        <p>O prompt do FiscalAgent importa a constante <code>FORBIDDEN_TERMS_CONTEXT</code> do arquivo <code>rag/forbidden_terms.js</code>. Esta é uma lista de palavras coloquiais, gírias e jargões não-acadêmicos. Ao injetar essa lista no prompt, o FiscalAgent ganha a capacidade de atuar como um filtro de <em>profanity</em> acadêmico, garantindo que o tom do trabalho permaneça elevado.</p>
+
+        <h2>8.4 AUDITORIA DE CONTEÚDO (MICRO-ANÁLISE)</h2>
+        <p>A função <code>auditContent(text, topic)</code> foi projetada para avaliar parágrafos individuais gerados pelo <code>WritingAgent</code>. Ela verifica se o texto faz sentido para o tópico e se a linguagem é formal.</p>
+        <p><strong>Nota Arquitetural:</strong> Embora a função exista e esteja perfeitamente codificada, ela <strong>não está sendo utilizada</strong> no fluxo principal do MVP atual (conforme visto no <code>Orchestrator.ts</code>, que passa <code>null</code> para o feedback). Esta é uma funcionalidade dormente, pronta para ser ativada em versões futuras.</p>
+
+        <h2>8.5 O CÁLCULO DE RIGOR (TEMPERATURA DINÂMICA)</h2>
+        <p>O FiscalAgent é o único agente que não possui uma temperatura fixa. Ele utiliza a propriedade computada <code>SystemConfig.rigorFiscal</code>. Se o desenvolvedor definir a sensibilidade para 100 no painel de administração, a temperatura da API cai para 0.0 (determinismo absoluto, reprovação máxima). Se a sensibilidade cair, a temperatura sobe, tornando o auditor mais "leniente".</p>
+    </div>
+</body>
+</html>

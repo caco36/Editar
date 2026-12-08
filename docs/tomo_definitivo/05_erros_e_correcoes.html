@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 5</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+        .error-box { border-left: 4px solid #ef4444; background-color: #fef2f2; padding: 10px 15px; margin-bottom: 15px; }
+        .error-title { font-weight: bold; color: #b91c1c; margin-bottom: 5px; }
+        .correction-title { font-weight: bold; color: #15803d; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 5: PROSPECÇÃO DE ERROS, VULNERABILIDADES E OPÇÕES DE CORREÇÃO</h1>
+        <p>Este capítulo documenta exaustivamente as falhas encontradas na arquitetura atual do sistema, analisadas estritamente a partir do código existente, sem realizar nenhuma alteração no mesmo. Apresenta também as opções de correção arquitetural.</p>
+
+        <h2>5.1 VULNERABILIDADES CRÍTICAS DE SEGURANÇA</h2>
+        
+        <div class="error-box">
+            <div class="error-title">ERRO 1: Exposição da Chave de API (VITE_GEMINI_API_KEY)</div>
+            <p><strong>Funcionamento Atual:</strong> O aplicativo faz chamadas diretas para a API do Google Gemini a partir do navegador do usuário. A chave secreta está embutida no código JavaScript final enviado ao cliente.</p>
+            <p><strong>Impacto:</strong> Roubo da chave. Terceiros podem usar a chave do projeto para gerar textos em seus próprios aplicativos, gerando custos financeiros ilimitados para o proprietário do Editor Alfa.</p>
+            <div class="correction-title">Opção de Correção:</div>
+            <p>Criar um servidor Backend (Node.js). O frontend pede ao backend para gerar o texto, e apenas o backend (que é invisível ao usuário) se comunica com o Google usando a chave secreta.</p>
+        </div>
+
+        <div class="error-box">
+            <div class="error-title">ERRO 2: Vulnerabilidade de XSS via innerHTML</div>
+            <p><strong>Funcionamento Atual:</strong> No arquivo <code>index.tsx</code>, o sistema pega o HTML gerado pelo <code>AcademicEngine</code> e o injeta diretamente na tela usando <code>dangerouslySetInnerHTML</code> sem nenhuma filtragem prévia.</p>
+            <p><strong>Impacto:</strong> Se a IA gerar um script malicioso ou se um usuário conseguir injetar código no tema, esse código será executado no navegador, podendo roubar dados de sessão.</p>
+            <div class="correction-title">Opção de Correção:</div>
+            <p>Implementar a biblioteca <code>DOMPurify</code> para "limpar" qualquer string HTML antes de injetá-la na interface, removendo tags de script perigosas.</p>
+        </div>
+
+        <h2>5.2 ERROS DE ARQUITETURA E LÓGICA</h2>
+
+        <div class="error-box">
+            <div class="error-title">ERRO 3: Lógica de Paginação Imprecisa</div>
+            <p><strong>Funcionamento Atual:</strong> O <code>AcademicEngine</code> calcula o número de páginas dividindo o total de caracteres por 2500.</p>
+            <p><strong>Impacto:</strong> O sumário gerado indicará que o Capítulo 2 começa na página 5, mas quando o aluno exportar para PDF/Word, devido a quebras de linha, títulos e margens, o Capítulo 2 pode cair na página 7. O sumário ficará mentiroso.</p>
+            <div class="correction-title">Opção de Correção:</div>
+            <p>Utilizar uma biblioteca de renderização de PDF no backend (como Puppeteer ou PDFKit) para calcular as quebras de página reais baseadas no tamanho da fonte e margens ABNT, antes de gerar os números do sumário.</p>
+        </div>
+
+        <div class="error-box">
+            <div class="error-title">ERRO 4: Orquestração Síncrona e Bloqueante</div>
+            <p><strong>Funcionamento Atual:</strong> O <code>Orchestrator</code> roda no navegador. Se o trabalho tiver 30 páginas, o navegador ficará "pensando" por vários minutos. Se o usuário fechar a aba ou a internet cair no minuto 15, todo o progresso é perdido.</p>
+            <p><strong>Impacto:</strong> Péssima experiência do usuário (UX) e desperdício de tokens da API (o sistema gastou tokens por 15 minutos e o usuário não recebeu nada).</p>
+            <div class="correction-title">Opção de Correção:</div>
+            <p>Mover a orquestração para o Backend usando filas (WebWorkers/BullMQ). O usuário clica em gerar, pode fechar o aplicativo, e recebe um e-mail ou notificação push quando o trabalho estiver pronto.</p>
+        </div>
+
+        <h2>5.3 RISCOS DE INTELIGÊNCIA ARTIFICIAL</h2>
+
+        <div class="error-box">
+            <div class="error-title">ERRO 5: Alucinação de Citações no SearchAgent</div>
+            <p><strong>Funcionamento Atual:</strong> O <code>SearchAgent</code> pede para o Gemini "lembrar" de livros e autores sobre o tema para criar as citações.</p>
+            <p><strong>Impacto:</strong> Modelos LLM são programados para agradar o usuário. Se o tema for muito específico, a IA inventará o nome de um livro, um autor e um ano de publicação que não existem. Isso destrói a validade acadêmica do TCC.</p>
+            <div class="correction-title">Opção de Correção:</div>
+            <p>O <code>SearchAgent</code> não deve pedir citações à IA. Ele deve pedir à IA para gerar "Palavras-chave de busca". O sistema então pega essas palavras, faz uma requisição real a uma API acadêmica (ex: Crossref, Google Scholar), pega os dados reais (DOI, ISBN) e entrega para o <code>WritingAgent</code> usar.</p>
+        </div>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 5</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Vulnerabilidade da API Key documentada exaustivamente.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Risco de XSS no Frontend mapeado.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Falha matemática na paginação do Motor Acadêmico identificada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Risco crítico de Alucinação Bibliográfica documentado.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Opções de correção arquitetural propostas para cada erro.</div>
+        </div>
+    </div>
+</body>
+</html>

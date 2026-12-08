@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Gráficos Acadêmicos - TCC</title>
+
+<!-- BIBLIOTECAS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root {
+  --bg: #f5f7fa; --panel: #ffffff; --border: #e0e0e0; --text: #333333;
+  --accent: #f57c00; --accent-hover: #e65100; --success: #4caf50;
+  --sidebar: #fafafa; --danger: #dc3545;
+}
+[data-theme="dark"] {
+  --bg: #1a1a1a; --panel: #252525; --border: #404040; --text: #e0e0e0;
+  --sidebar: #1e1e1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.header { background: var(--panel); padding: 12px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.header h1 { font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 7px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; border: none; }
+.btn-danger:hover { background: #c82333; }
+
+.main { display: flex; flex: 1; overflow: hidden; }
+
+.sidebar { width: 340px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.control-group { display: flex; flex-direction: column; gap: 5px; }
+.control-group label { font-size: 10px; text-transform: uppercase; color: #888; letter-spacing: 0.5px; font-weight: 700; }
+.control-group input, .control-group select, .control-group textarea { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 4px; font-size: 12px; outline: none; font-family: inherit; }
+.control-group input:focus, .control-group select:focus, .control-group textarea:focus { border-color: var(--accent); }
+.control-group textarea { resize: vertical; min-height: 120px; font-family: Consolas, monospace; font-size: 11px; }
+
+.section-title { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); margin-top: 4px; }
+
+.chart-types { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.chart-type-btn { padding: 8px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; text-align: center; font-size: 10px; transition: 0.2s; }
+.chart-type-btn:hover { border-color: var(--accent); }
+.chart-type-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chart-type-btn .icon { font-size: 18px; display: block; margin-bottom: 3px; }
+
+.toggle-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+.toggle-row label { font-size: 12px; cursor: pointer; flex: 1; }
+
+.templates-list { display: flex; flex-direction: column; gap: 3px; max-height: 200px; overflow-y: auto; }
+.template-item { padding: 6px 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+.template-item:hover { border-color: var(--accent); background: var(--bg); }
+.template-item .icon { font-size: 14px; }
+
+.color-palette { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.color-swatch { width: 100%; aspect-ratio: 1; border-radius: 4px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+.color-swatch:hover { transform: scale(1.1); }
+.color-swatch.active { border-color: var(--accent); }
+
+.workspace { flex: 1; padding: 30px; overflow: auto; display: flex; justify-content: center; align-items: flex-start; background: var(--bg); }
+
+.chart-wrapper { background: #fff; color: #000; padding: 40px; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); min-width: 500px; max-width: 900px; width: 100%; }
+.chart-meta-top { text-align: center; font-weight: bold; font-family: Arial, sans-serif; font-size: 12pt; margin-bottom: 20px; color: #000; }
+.chart-meta-bottom { text-align: left; font-family: Arial, sans-serif; font-size: 10pt; margin-top: 20px; font-style: italic; color: #333; }
+.chart-container { position: relative; width: 100%; height: 450px; }
+
+.validation-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 8px; font-size: 11px; color: #856404; }
+.validation-box.error { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+.validation-box.success { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--success); color: #fff; padding: 12px 24px; border-radius: 4px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1000; }
+.toast.show { opacity: 1; }
+
+.data-hint { font-size: 10px; color: #888; font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📈 Gerador de Gráficos <span style="font-size:10px;color:#888;margin-left:8px;">ACADÊMICOS</span></h1>
+  <div class="header-actions">
+    <button class="btn btn-secondary" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="btn btn-secondary" onclick="exportarPNG()">🖼️ PNG</button>
+    <button class="btn btn-secondary" onclick="exportarSVG()">📐 SVG</button>
+    <button class="btn btn-secondary" onclick="exportarPDF()">📄 PDF</button>
+    <button class="btn btn-primary" onclick="enviarParaEditorAlfa()">🚀 Inserir no Alfa</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    
+    <div class="section-title">📋 Metadados ABNT</div>
+    
+    <div class="control-group">
+      <label>Numeração</label>
+      <input type="text" id="metaNumber" value="Figura 1" oninput="updatePreview()">
+    </div>
+    
+    <div class="control-group">
+      <label>Título (acima)</label>
+      <input type="text" id="metaTitle" value="Distribuição dos participantes por faixa etária" oninput="updatePreview()">
+    </div>
+
+    <div class="control-group">
+      <label>Fonte (abaixo)</label>
+      <input type="text" id="metaSource" value="Fonte: O autor (2026)." oninput="updatePreview()">
+    </div>
+
+    <div class="control-group">
+      <label>Nota (opcional)</label>
+      <input type="text" id="metaNote" value="" placeholder="Ex: *p<0,05" oninput="updatePreview()">
+    </div>
+
+    <div class="section-title">📊 Tipo de Gráfico</div>
+    <div class="chart-types">
+      <div class="chart-type-btn active" onclick="setChartType('bar', this)"><span class="icon">📊</span>Barras</div>
+      <div class="chart-type-btn" onclick="setChartType('bar-horizontal', this)"><span class="icon">📶</span>Barras H.</div>
+      <div class="chart-type-btn" onclick="setChartType('line', this)"><span class="icon">📈</span>Linhas</div>
+      <div class="chart-type-btn" onclick="setChartType('pie', this)"><span class="icon">🥧</span>Pizza</div>
+      <div class="chart-type-btn" onclick="setChartType('doughnut', this)"><span class="icon">🍩</span>Rosca</div>
+      <div class="chart-type-btn" onclick="setChartType('radar', this)"><span class="icon">🕸️</span>Radar</div>
+      <div class="chart-type-btn" onclick="setChartType('scatter', this)"><span class="icon">⚬</span>Dispersão</div>
+      <div class="chart-type-btn" onclick="setChartType('area', this)"><span class="icon">🌊</span>Área</div>
+    </div>
+
+    <div class="section-title">🎨 Estilo Visual</div>
+    
+    <div class="control-group">
+      <label>Paleta de Cores</label>
+      <select id="colorPalette" onchange="applyPalette()">
+        <option value="academic">Acadêmica (sóbria)</option>
+        <option value="colorblind">Amigável para daltônicos</option>
+        <option value="warm">Quente</option>
+        <option value="cool">Fria</option>
+        <option value="bw">Preto e Branco (hachuras)</option>
+        <option value="custom">Personalizada</option>
+      </select>
+    </div>
+
+    <div class="toggle-row">
+      <input type="checkbox" id="showValues" onchange="updateChart()" checked>
+      <label for="showValues">Mostrar valores nas barras</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="showGrid" onchange="updateChart()" checked>
+      <label for="showGrid">Mostrar grid de fundo</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="showLegend" onchange="updateChart()" checked>
+      <label for="showLegend">Mostrar legenda</label>
+    </div>
+    <div class="toggle-row">
+      <input type="checkbox" id="bwMode" onchange="applyBWMode()">
+      <label for="bwMode">Modo P&B (para impressão)</label>
+    </div>
+
+    <div class="control-group">
+      <label>Fonte do gráfico</label>
+      <select id="chartFont" onchange="updateChart()">
+        <option value="Arial">Arial</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Courier New">Courier New</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>Tamanho da fonte (pt)</label>
+      <input type="number" id="chartFontSize" value="11" min="8" max="20" onchange="updateChart()">
+    </div>
+
+    <div class="section-title">📝 Dados do Gráfico</div>
+    <div class="data-hint">Formato: rótulo | valor1, valor2... (uma linha por categoria)</div>
+    <div class="control-group">
+      <textarea id="dataInput" oninput="parseData()">Faixa 18-25 | 45
+Faixa 26-35 | 60
+Faixa 36-45 | 38
+Faixa 46+ | 22</textarea>
+    </div>
+    <div class="control-group">
+      <label>Rótulo do eixo Y (ou "Valores")</label>
+      <input type="text" id="yAxisLabel" value="Número de participantes" oninput="updateChart()">
+    </div>
+
+    <div class="section-title">📚 Templates Acadêmicos</div>
+    <div class="templates-list">
+      <div class="template-item" onclick="aplicarTemplate('perfil')"><span class="icon">👥</span>Perfil dos Participantes</div>
+      <div class="template-item" onclick="aplicarTemplate('likert')"><span class="icon">✅</span>Escala Likert</div>
+      <div class="template-item" onclick="aplicarTemplate('evolucao')"><span class="icon">📈</span>Evolução Temporal</div>
+      <div class="template-item" onclick="aplicarTemplate('comparacao')"><span class="icon">⚖️</span>Comparação de Grupos</div>
+      <div class="template-item" onclick="aplicarTemplate('distribuicao')"><span class="icon">🥧</span>Distribuição Percentual</div>
+      <div class="template-item" onclick="aplicarTemplate('correlacao')"><span class="icon">⚬</span>Correlação (Dispersão)</div>
+      <div class="template-item" onclick="aplicarTemplate('competencias')"><span class="icon">🕸️</span>Radar de Competências</div>
+      <div class="template-item" onclick="aplicarTemplate('pre_post')"><span class="icon">📊</span>Pré vs Pós Teste</div>
+    </div>
+
+    <div class="section-title">✅ Validação ABNT</div>
+    <div id="validationBox" class="validation-box">Clique em "Validar" abaixo...</div>
+    <button class="btn btn-secondary" style="width:100%;" onclick="validarABNT()">Validar Normas ABNT</button>
+
+    <div class="section-title">⚙️ Ações</div>
+    <button class="btn btn-secondary" style="width:100%;" onclick="randomizarDados()">🎲 Gerar Dados Aleatórios</button>
+    <button class="btn btn-danger" style="width:100%;" onclick="limparDados()">🗑 Limpar Tudo</button>
+  </div>
+
+  <div class="workspace">
+    <div class="chart-wrapper" id="chartWrapper">
+      <div class="chart-meta-top" id="previewTitle">Figura 1 – Distribuição dos participantes por faixa etária</div>
+      
+      <div class="chart-container">
+        <canvas id="mainChart"></canvas>
+      </div>
+
+      <div class="chart-meta-bottom" id="previewSource">Fonte: O autor (2026).</div>
+      <div class="chart-meta-note" id="previewNote" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Ação realizada!</div>
+
+<script>
+// ============ ESTADO ============
+let chartInstance = null;
+let currentType = 'bar';
+let currentData = { labels: [], values: [] };
+
+// Paletas de cores
+const palettes = {
+  academic: ['#2c3e50', '#e67e22', '#27ae60', '#c0392b', '#2980b9', '#8e44ad', '#16a085', '#d35400'],
+  colorblind: ['#0072B2', '#E69F00', '#009E73', '#CC79A7', '#56B4E9', '#F0E442', '#D55E00', '#000000'],
+  warm: ['#e74c3c', '#e67e22', '#f1c40f', '#e84393', '#fd79a8', '#d63031', '#e17055', '#fdcb6e'],
+  cool: ['#3498db', '#1abc9c', '#9b59b6', '#2980b9', '#16a085', '#8e44ad', '#2c3e50', '#27ae60'],
+  bw: ['#000000', '#444444', '#777777', '#aaaaaa', '#333333', '#555555', '#222222', '#666666'],
+  custom: ['#f57c00', '#1976d2', '#388e3c', '#d32f2f', '#7b1fa2', '#00796b', '#c2185b', '#5d4037']
+};
+
+// ============ INICIALIZAÇÃO ============
+document.addEventListener('DOMContentLoaded', () => {
+  parseData();
+  updatePreview();
+});
+
+// ============ PARSE DE DADOS ============
+function parseData() {
+  const raw = document.getElementById('dataInput').value.trim();
+  if (!raw) return;
+  
+  const lines = raw.split('\n').filter(l => l.trim());
+  const labels = [];
+  const values = [];
+  
+  lines.forEach(line => {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length >= 2) {
+      labels.push(parts[0]);
+      const nums = parts.slice(1).map(v => parseFloat(v.replace(',', '.')));
+      values.push(nums.length === 1 ? nums[0] : nums);
+    }
+  });
+  
+  currentData = { labels, values };
+  updateChart();
+}
+
+// ============ ATUALIZAR GRÁFICO ============
+function updateChart() {
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  const paletteName = document.getElementById('colorPalette').value;
+  const palette = palettes[paletteName];
+  const showValues = document.getElementById('showValues').checked;
+  const showGrid = document.getElementById('showGrid').checked;
+  const showLegend = document.getElementById('showLegend').checked;
+  const fontFamily = document.getElementById('chartFont').value;
+  const fontSize = parseInt(document.getElementById('chartFontSize').value);
+  
+  if (chartInstance) chartInstance.destroy();
+  
+  const isMultiDataset = currentData.values.length > 0 && Array.isArray(currentData.values[0]);
+  const isPieType = ['pie', 'doughnut'].includes(currentType);
+  const chartType = currentType === 'bar-horizontal' ? 'bar' : 
+                    currentType === 'area' ? 'line' : currentType;
+  
+  let datasets;
+  if (isMultiDataset) {
+    const numDatasets = currentData.values[0].length;
+    datasets = [];
+    for (let i = 0; i < numDatasets; i++) {
+      datasets.push({
+        label: `Série ${i + 1}`,
+        data: currentData.values.map(v => v[i] || 0),
+        backgroundColor: palette[i % palette.length] + (isPieType ? '' : 'cc'),
+        borderColor: palette[i % palette.length],
+        borderWidth: 2,
+        fill: currentType === 'area'
+      });
+    }
+  } else {
+    datasets = [{
+      label: 'Valores',
+      data: currentData.values,
+      backgroundColor: currentData.labels.map((_, i) => palette[i % palette.length] + (isPieType ? '' : 'cc')),
+      borderColor: currentData.labels.map((_, i) => palette[i % palette.length]),
+      borderWidth: 2,
+      fill: currentType === 'area'
+    }];
+  }
+  
+  const config = {
+    type: chartType,
+    data: {
+      labels: currentData.labels,
+      datasets: datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: currentType === 'bar-horizontal' ? 'y' : 'x',
+      plugins: {
+        legend: { display: showLegend, labels: { font: { family: fontFamily, size: fontSize }, color: '#000' } },
+        datalabels: {
+          display: showValues && !isPieType,
+          font: { family: fontFamily, size: fontSize - 1, weight: 'bold' },
+          color: '#000',
+          anchor: 'end',
+          align: 'end',
+          formatter: (v) => typeof v === 'number' ? (Number.isInteger(v) ? v : v.toFixed(1)) : v
+        }
+      },
+      scales: isPieType || currentType === 'radar' || currentType === 'scatter' ? {} : {
+        x: { 
+          grid: { display: showGrid, color: '#e0e0e0' },
+          ticks: { font: { family: fontFamily, size: fontSize }, color: '#000' }
+        },
+        y: { 
+          grid: { display: showGrid, color: '#e0e0e0' },
+          ticks: { font: { family: fontFamily, size: fontSize }, color: '#000' },
+          title: { display: true, text: document.getElementById('yAxisLabel').value, font: { family: fontFamily, size: fontSize, weight: 'bold' }, color: '#000' }
+        }
+      }
+    },
+    plugins: [ChartDataLabels]
+  };
+  
+  // Scatter precisa de dados diferentes
+  if (currentType === 'scatter') {
+    config.data.datasets = [{
+      label: 'Dados',
+      data: currentData.labels.map((l, i) => ({ x: i + 1, y: currentData.values[i] })),
+      backgroundColor: palette[0] + '88',
+      borderColor: palette[0],
+      pointRadius: 6,
+      pointHoverRadius: 8
+    }];
+    config.options.scales = {
+      x: { title: { display: true, text: 'Índice' }, grid: { display: showGrid } },
+      y: { title: { display: true, text: document.getElementById('yAxisLabel').value }, grid: { display: showGrid } }
+    };
+  }
+  
+  chartInstance = new Chart(ctx, config);
+}
+
+// ============ TIPO DE GRÁFICO ============
+function setChartType(type, btn) {
+  currentType = type;
+  document.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  updateChart();
+}
+
+// ============ PALETA ============
+function applyPalette() {
+  updateChart();
+}
+
+function applyBWMode() {
+  const bw = document.getElementById('bwMode').checked;
+  if (bw) {
+    document.getElementById('colorPalette').value = 'bw';
+    document.getElementById('showValues').checked = true;
+  }
+  updateChart();
+}
+
+// ============ PREVIEW ============
+function updatePreview() {
+  const num = document.getElementById('metaNumber').value;
+  const title = document.getElementById('metaTitle').value;
+  const source = document.getElementById('metaSource').value;
+  const note = document.getElementById('metaNote').value;
+
+  document.getElementById('previewTitle').innerText = (num && title) ? `${num} – ${title}` : title;
+  document.getElementById('previewSource').innerText = source;
+  
+  const noteEl = document.getElementById('previewNote');
+  if(note) { noteEl.innerText = `Nota: ${note}`; noteEl.style.display = 'block'; }
+  else { noteEl.style.display = 'none'; }
+}
+
+// ============ TEMPLATES ============
+function aplicarTemplate(tipo) {
+  const templates = {
+    perfil: {
+      num: 'Figura 1', title: 'Perfil dos participantes por faixa etária',
+      type: 'bar',
+      data: '18-25 anos | 45\n26-35 anos | 60\n36-45 anos | 38\n46+ anos | 22',
+      yAxis: 'Número de participantes'
+    },
+    likert: {
+      num: 'Figura 2', title: 'Resultados da escala Likert por afirmativa',
+      type: 'bar-horizontal',
+      data: 'Atendeu expectativas | 2 | 5 | 15 | 48 | 30\nConteúdo relevante | 1 | 3 | 12 | 52 | 32\nRecomendaria o curso | 0 | 2 | 10 | 55 | 33',
+      yAxis: 'Frequência absoluta'
+    },
+    evolucao: {
+      num: 'Figura 3', title: 'Evolução do desempenho ao longo dos meses',
+      type: 'line',
+      data: 'Jan | 65\nFev | 68\nMar | 72\nAbr | 70\nMai | 78\nJun | 82',
+      yAxis: 'Pontuação média'
+    },
+    comparacao: {
+      num: 'Figura 4', title: 'Comparação entre grupo experimental e controle',
+      type: 'bar',
+      data: 'Pré-teste | 55 | 54\nPós-teste | 78 | 62\nFollow-up | 75 | 60',
+      yAxis: 'Pontuação'
+    },
+    distribuicao: {
+      num: 'Figura 5', title: 'Distribuição percentual por categoria',
+      type: 'pie',
+      data: 'Categoria A | 35\nCategoria B | 28\nCategoria C | 22\nCategoria D | 15',
+      yAxis: ''
+    },
+    correlacao: {
+      num: 'Figura 6', title: 'Correlação entre horas de estudo e nota final',
+      type: 'scatter',
+      data: '1 | 45\n2 | 52\n3 | 58\n4 | 65\n5 | 72\n6 | 78\n7 | 82\n8 | 88\n9 | 91\n10 | 95',
+      yAxis: 'Nota final'
+    },
+    competencias: {
+      num: 'Figura 7', title: 'Radar de competências desenvolvidas',
+      type: 'radar',
+      data: 'Comunicação | 8\nTrabalho em equipe | 9\nLiderança | 7\nCriatividade | 8\nResolução de problemas | 9\nAdaptabilidade | 7',
+      yAxis: 'Nível (1-10)'
+    },
+    pre_post: {
+      num: 'Figura 8', title: 'Comparação pré e pós intervenção',
+      type: 'bar',
+      data: 'Ansiedade | 7.2 | 4.1\nAutoestima | 5.8 | 7.9\nSatisfação | 6.1 | 8.3',
+      yAxis: 'Média (escala 1-10)'
+    }
+  };
+  
+  const t = templates[tipo];
+  if (!t) return;
+  
+  document.getElementById('metaNumber').value = t.num;
+  document.getElementById('metaTitle').value = t.title;
+  document.getElementById('dataInput').value = t.data;
+  document.getElementById('yAxisLabel').value = t.yAxis;
+  
+  // Ativa o tipo correto
+  const typeBtns = document.querySelectorAll('.chart-type-btn');
+  const typeMap = { 'bar': 0, 'bar-horizontal': 1, 'line': 2, 'pie': 3, 'doughnut': 4, 'radar': 5, 'scatter': 6, 'area': 7 };
+  typeBtns.forEach(b => b.classList.remove('active'));
+  if (typeBtns[typeMap[t.type]]) typeBtns[typeMap[t.type]].classList.add('active');
+  currentType = t.type;
+  
+  parseData();
+  updatePreview();
+  showToast(`✅ Template "${tipo}" aplicado!`);
+}
+
+// ============ VALIDAÇÃO ============
+function validarABNT() {
+  const num = document.getElementById('metaNumber').value.trim();
+  const title = document.getElementById('metaTitle').value.trim();
+  const source = document.getElementById('metaSource').value.trim();
+  const box = document.getElementById('validationBox');
+  const erros = [];
+  
+  if (!num) erros.push('❌ Numeração obrigatória');
+  if (!title) erros.push('❌ Título obrigatório (NBR 14724)');
+  if (!source) erros.push('❌ Fonte obrigatória');
+  else if (!source.toLowerCase().startsWith('fonte')) erros.push('⚠️ Fonte deve começar com "Fonte:"');
+  if (currentData.labels.length === 0) erros.push('❌ Gráfico sem dados');
+  
+  if (erros.length === 0) {
+    box.className = 'validation-box success';
+    box.innerHTML = '✅ Gráfico conforme normas ABNT!';
+  } else {
+    box.className = 'validation-box error';
+    box.innerHTML = erros.join('<br>');
+  }
+}
+
+// ============ EXPORTAÇÕES ============
+function exportarPNG() {
+  const wrapper = document.getElementById('chartWrapper');
+  showToast('📸 Gerando imagem...');
+  
+  html2canvas(wrapper, {
+    backgroundColor: '#ffffff',
+    scale: 3,
+    useCORS: true
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = (document.getElementById('metaNumber').value || 'figura') + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ PNG baixado!');
+  }).catch(err => alert('Erro: ' + err.message));
+}
+
+function exportarSVG() {
+  if (!chartInstance) { alert('Nenhum gráfico para exportar'); return; }
+  
+  // Chart.js nativo suporta exportação SVG via toBase64Image com type svg
+  const svgData = chartInstance.toBase64Image('image/svg+xml');
+  const link = document.createElement('a');
+  link.download = (document.getElementById('metaNumber').value || 'figura') + '.svg';
+  link.href = svgData;
+  link.click();
+  showToast('📐 SVG baixado (vetorial)!');
+}
+
+function exportarPDF() {
+  const wrapper = document.getElementById('chartWrapper');
+  const { jsPDF } = window.jspdf;
+  showToast('📄 Gerando PDF...');
+  
+  html2canvas(wrapper, { backgroundColor: '#ffffff', scale: 3, useCORS: true }).then(canvas => {
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const imgWidth = 170;
+    const imgHeight = canvas.height * imgWidth / canvas.width;
+    
+    pdf.addImage(imgData, 'PNG', 20, 20, imgWidth, imgHeight);
+    pdf.save((document.getElementById('metaNumber').value || 'figura') + '.pdf');
+    showToast('✅ PDF baixado!');
+  }).catch(err => alert('Erro: ' + err.message));
+}
+
+function enviarParaEditorAlfa() {
+  const wrapper = document.getElementById('chartWrapper');
+  const clone = wrapper.cloneNode(true);
+  
+  // Converte o canvas em imagem estática para o HTML
+  const canvas = document.getElementById('mainChart');
+  const imgData = canvas.toDataURL('image/png');
+  const img = document.createElement('img');
+  img.src = imgData;
+  img.style.width = '100%';
+  img.style.height = 'auto';
+  
+  const container = clone.querySelector('.chart-container');
+  container.innerHTML = '';
+  container.appendChild(img);
+  
+  const html = clone.innerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  navigator.clipboard.write([new ClipboardItem({ 'text/html': blob })]).then(() => {
+    showToast('✅ Copiado! Cole no Editor Alfa com Ctrl+V');
+    localStorage.setItem('grafico_abnt_export', JSON.stringify({ html, timestamp: Date.now() }));
+  }).catch(() => alert('Erro ao copiar.'));
+}
+
+// ============ AÇÕES ============
+function randomizarDados() {
+  const labels = currentData.labels.length > 0 ? currentData.labels : ['A', 'B', 'C', 'D', 'E'];
+  const newLines = labels.map(l => `${l} | ${Math.floor(Math.random() * 100)}`).join('\n');
+  document.getElementById('dataInput').value = newLines;
+  parseData();
+  showToast('🎲 Dados aleatórios gerados!');
+}
+
+function limparDados() {
+  if (confirm('Limpar todos os dados?')) {
+    document.getElementById('dataInput').value = '';
+    currentData = { labels: [], values: [] };
+    updateChart();
+    showToast('🗑 Dados limpos');
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>

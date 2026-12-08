@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 4</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="03_motor_academico_profundo.html">Anterior: Cap. 3</a> |
+            <a href="05_agente_genesis_estrutura.html">Próximo: Cap. 5</a>
+        </div>
+
+        <h1>CAPÍTULO 4: ORQUESTRADOR E CONFIGURAÇÕES DE SISTEMA (GIC-010)</h1>
+
+        <h2>4.1 O PAPEL DO ORQUESTRADOR (Orchestrator.ts)</h2>
+        <p>O <code>Orchestrator.ts</code> é o maestro da aplicação. Uma vez que o sumário é aprovado e o pagamento é confirmado, o Orquestrador assume o controle para gerar o conteúdo final. Ele é responsável por coordenar a comunicação entre o <code>SearchAgent</code> (que busca as citações) e o <code>WritingAgent</code> (que escreve o texto).</p>
+        <p>A função principal é <code>generateSection(topicId, course)</code>. O fluxo é estritamente sequencial:</p>
+        <div class="code-block">
+async generateSection(topicId: string, course: string) {
+    <span class="comment">// 1. Contexto / Referência (Busca o Verbo)</span>
+    const citation = SystemConfig.enableSearch
+        ? await this.searchAgent.findTheVerbe(topicId, course)
+        : null;
+
+    <span class="comment">// 2. Escrita (Redige o parágrafo em volta do Verbo)</span>
+    const content = await this.writingAgent.compose(topicId, citation, null);
+
+    return { success: true, content, citation };
+}
+        </div>
+        <p><strong>Limitação Atual:</strong> No MVP atual, o Orquestrador não implementa o loop de auto-correção com o <code>FiscalAgent</code> para o conteúdo final (o parâmetro <code>feedback</code> é passado como <code>null</code>). A auditoria rigorosa está sendo aplicada apenas na fase de geração do Sumário.</p>
+
+        <h2>4.2 SYSTEMCONFIG E O BARRAMENTO DE EVENTOS</h2>
+        <p>O arquivo <code>src/config/SystemConfig.ts</code> é um Singleton (uma instância única global) que atua como o coração nervoso do sistema. Ele armazena as configurações de calibragem dos agentes e gerencia o sistema de telemetria (Logs).</p>
+        
+        <h3>4.2.1 Calibragem de Agentes</h3>
+        <p>O <code>SystemConfig</code> define variáveis cruciais que alteram o comportamento da IA em tempo real:</p>
+        <ul>
+            <li><code>fiscalSensitivity</code>: Define o rigor do Auditor (0 a 100).</li>
+            <li><code>ragDepth</code>: Define a profundidade da busca bibliográfica ('Superficial', 'Standard', 'Deep').</li>
+            <li><code>statusRAG</code>: Um "Master Switch" (Liga/Desliga) para a busca de citações.</li>
+        </ul>
+
+        <h3>4.2.2 Propriedade Computada: Rigor Fiscal</h3>
+        <p>O sistema converte a sensibilidade (0-100) em um valor de "Temperatura" (0.0 a 1.0) para a API do Gemini. Quanto maior a sensibilidade, menor a temperatura (menos criatividade, mais rigor).</p>
+        <div class="code-block">
+get rigorFiscal(): number {
+    return parseFloat(((100 - this.fiscalSensitivity) / 100).toFixed(2));
+}
+        </div>
+
+        <h3>4.2.3 Sistema de Telemetria (Logs)</h3>
+        <p>O <code>SystemConfig</code> implementa um padrão <em>Observer</em> para distribuir logs pela aplicação. Quando a função <code>SystemConfig.log()</code> é chamada por qualquer agente, ela adiciona a mensagem a um buffer circular (máximo de 50 logs para não estourar a memória) e notifica todos os <em>listeners</em> inscritos (como o painel de administração).</p>
+
+        <h2>4.3 O PAINEL DE ADMINISTRAÇÃO (AdminSettings.ts)</h2>
+        <p>O <code>AdminSettings.ts</code> é a interface visual (UI) que consome os dados do <code>SystemConfig</code>. Ele renderiza um painel de três colunas (Console, Configurações, Ferramentas) que permite ao desenvolvedor monitorar o "cérebro" do sistema em tempo real.</p>
+        <p>Ele se inscreve no barramento de eventos (<code>SystemConfig.subscribe</code>) para atualizar o console de logs na tela sempre que um agente emite uma nova mensagem, proporcionando transparência total sobre o que a IA está "pensando" e executando nos bastidores.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>LIVRO 3: A Carne (Redação)</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; background-color: #f1f5f9; padding: 5px 5px 5px 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .highlight-box { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .comment { color: #64748b; font-style: italic; }
+        ul, ol { margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        .dual-view { display: flex; gap: 20px; margin-bottom: 20px; }
+        .dual-view > div { flex: 1; padding: 15px; border-radius: 5px; }
+        .user-view { background-color: #eff6ff; border: 1px solid #bfdbfe; }
+        .machine-view { background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+        .view-title { font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Voltar ao Índice</a> |
+            <a href="livro2_busca_citacoes.html">Anterior: Livro 2</a> |
+            <a href="livro4_edicao_manual.html">Próximo: Livro 4</a>
+        </div>
+
+        <h1>LIVRO 3: A CARNE (REDAÇÃO E ORQUESTRAÇÃO)</h1>
+        <p style="text-align: center; font-style: italic; color: #64748b; margin-bottom: 30px;">A atuação do WritingAgent, injeção de contexto e a costura do texto final.</p>
+
+        <h2>1. INTRODUÇÃO À REDAÇÃO</h2>
+        <p>No Livro 2, o Orquestrador conseguiu "O Verbo" (a citação) com o SearchAgent. Agora, ele precisa transformar essa citação isolada em um texto acadêmico fluido, com introdução, desenvolvimento e conclusão para aquele tópico específico.</p>
+
+        <h2>2. O WRITING AGENT (O REDATOR)</h2>
+        
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno continua vendo a tela de carregamento. O sistema pode exibir mensagens como "Redigindo o Capítulo 2.1...".</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>O Orquestrador chama a função <code>compose(topic, citation)</code> do <code>WritingAgent.ts</code>. Ele passa o título do capítulo e o JSON da citação encontrado no passo anterior.</p>
+            </div>
+        </div>
+
+        <h3>2.1 Injeção de Contexto (Prompt Engineering)</h3>
+        <p>O WritingAgent não precisa "saber" sobre o assunto do TCC. Ele usa uma técnica chamada <em>In-Context Learning</em>. O prompt é montado injetando as variáveis diretamente nas instruções da IA:</p>
+        <div class="code-block">
+DADOS DE ENTRADA:
+1. TÓPICO: "2.1 A Evolução do Brincar"
+2. CITAÇÃO OBRIGATÓRIA: "O lúdico é essencial..."
+3. FONTE: (PIAGET, 1970)
+
+REGRAS DE ESCRITA:
+- Escreva um parágrafo denso sobre o TÓPICO.
+- Insira a CITAÇÃO OBRIGATÓRIA no meio do texto de forma natural.
+- Use tom formal e impessoal (3ª pessoa).
+        </div>
+
+        <h3>2.2 Controle de Temperatura (Criatividade)</h3>
+        <p>Diferente do GenesisAI (que usa temperatura 0.2 para estrutura rígida) e do SearchAgent (0.1 para busca exata), o <code>WritingAgent</code> é configurado com <strong>temperatura 0.3 ou 0.4</strong>. Isso permite que a IA tenha uma leve variação no vocabulário, evitando que todos os parágrafos comecem com as mesmas palavras, mas mantendo a sobriedade exigida pela ABNT.</p>
+
+        <h2>3. O LOOP FINAL DO ORQUESTRADOR</h2>
+        <p>O Orquestrador repete o processo do Livro 2 e do Livro 3 para <strong>todos os capítulos</strong> do sumário. É um laço <code>for</code> síncrono:</p>
+        <ol>
+            <li>Pega Capítulo 1 -> Busca Citação -> Escreve Parágrafo -> Salva na memória.</li>
+            <li>Pega Capítulo 2 -> Busca Citação -> Escreve Parágrafo -> Salva na memória.</li>
+            <li>...</li>
+        </ol>
+
+        <h3>3.1 A Concatenação e Devolução</h3>
+        <p>Quando o loop termina, o Orquestrador possui um array com todos os textos gerados. Ele concatena (junta) tudo em uma única string gigante formatada em HTML (com tags <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, etc.).</p>
+        <p>O Orquestrador devolve essa string gigante para o <code>index.tsx</code> (Frontend). O Frontend pega essa string e injeta no Editor WYSIWYG. A tela de carregamento some, e o aluno finalmente vê o seu trabalho escrito.</p>
+        <p>A automação da IA termina aqui. O que acontece a partir deste ponto é detalhado no Livro 4.</p>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "runId": "e2_opcoes10_det_2026-11-19T03-26-04-357Z_say6",
+  "timestamp": "2026-11-19T03:26:04.358Z",
+  "stageId": "etapa_2_opcoes10",
+  "stageLabel": "Etapa 2 · 10 Opções & Travas",
+  "mode": "deterministico",
+  "sourceMode": "benchmark_opt01",
+  "durationMs": 1,
+  "status": "APROVADO",
+  "apiCallsMade": 0,
+  "modelUsed": null,
+  "expectedSummary": "Audita as 10 opções (OPT-01..OPT-10), regras de título, objetivos específicos, seleção provisória x aceite definitivo e ressalvas.",
+  "actualSummary": "Todos os 4 critérios aprovados sem desvios.",
+  "summaryStats": {
+    "totalChecks": 4,
+    "passedCount": 4,
+    "deviationCount": 0,
+    "criticalCount": 0
+  },
+  "inputsSnapshot": {
+    "sourceMode": "benchmark_opt01",
+    "totalOptions": 10,
+    "provisionalOptionId": "OPT-01",
+    "confirmedOptionId": "OPT-01",
+    "definitiveAccepted": true
+  },
+  "checks": [
+    {
+      "code": "E2-QTD-10",
+      "label": "Quantidade e IDs estáveis das 10 opções (OPT-01..OPT-10)",
+      "category": "Contrato do Lote",
+      "expected": "Exatamente 10 opções com IDs sequenciais OPT-01 a OPT-10.",
+      "actual": "10 opção(ões) encontrada(s)",
+      "passed": true,
+      "severity": "ok",
+      "detail": "IDs: OPT-01, OPT-02, OPT-03, OPT-04, OPT-05, OPT-06, OPT-07, OPT-08, OPT-09, OPT-10",
+      "targetModule": "EditheAgent.ts"
+    },
+    {
+      "code": "E2-TITULOS-CONST",
+      "label": "Regras constitucionais dos títulos (34–84 chars + Pivot CAIXA ALTA: minúsculo)",
+      "category": "Normalização de Títulos",
+      "expected": "0 opções violando 34–84 caracteres, dois-pontos ou CAIXA ALTA à esquerda.",
+      "actual": "10/10 títulos válidos",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Todos os títulos seguem comprimento e formato com dois-pontos.",
+      "targetModule": "EditheAgent.ts"
+    },
+    {
+      "code": "E2-COMPLETUDE-MATRIZ",
+      "label": "Completude metodológica individual de cada opção",
+      "category": "Coesão Metodológica",
+      "expected": "Cada opção possui problema, objetivo geral e 3–5 objetivos específicos.",
+      "actual": "10/10 completas",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Todas as opções carregam estrutura completa para entrega 1:1.",
+      "targetModule": "EditheAgent.ts"
+    },
+    {
+      "code": "E2-RESSALVAS-PRECISAO",
+      "label": "Sinalização de observações de precisão (OPT-03, OPT-08, OPT-10)",
+      "category": "Qualidade Metodológica",
+      "expected": "Opções com ressalvas documentadas claramente sinalizadas para revisão do usuário.",
+      "actual": "Sinalizadas 3 opções (OPT-03, OPT-08, OPT-10) para conferência sem mutação silenciosa.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "OPT-03: Recorte normativo adicional (BNCC), omissão do delimitador institucional e atenção ao verbo \"aplicação\". | OPT-08: Omissão de \"escola pública\", oscilação conceitual entre avaliação diagnóstica e mediadora e verbos amplos. | OPT-10: Marco normativo revogado (PNA), ausência explícita de \"dificuldades de leitura\" e formulação de \"aplicação\".",
+      "targetModule": "Div002PreservedV6Fixture.ts"
+    }
+  ],
+  "errorMessage": null,
+  "linkedErrorRecordId": null
+}

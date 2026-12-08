@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; background-color: #f1f5f9; padding: 5px 5px 5px 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .highlight-box { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .alert-box { background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 15px; margin-bottom: 15px; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .comment { color: #64748b; font-style: italic; }
+        .keyword { color: #3b82f6; font-weight: bold; }
+        .string { color: #10b981; }
+        ul, ol { margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="02_arquitetura_frontend_estado.html">Próximo: Cap. 2</a>
+        </div>
+
+        <h1>CAPÍTULO 1: VISÃO GERAL, CONCEITOS E JORNADAS (REVISÃO EXAUSTIVA)</h1>
+
+        <h2>1.1 CONCEITO E OBJETIVO DO APLICATIVO</h2>
+        <p>O aplicativo "Editor Alfa" (Genesis Pro) é uma plataforma web complexa projetada para automatizar a criação de trabalhos acadêmicos (TCCs, monografias, artigos). Seu objetivo principal é reduzir a fricção e a barreira técnica para estudantes, transformando um processo de meses em uma jornada de poucos cliques, garantindo formatação ABNT e rigor científico.</p>
+        <p>O sistema não é um mero processador de texto, mas sim um <strong>Orquestrador de Agentes de Inteligência Artificial</strong>. Ele utiliza múltiplos modelos especializados (Agentes) que simulam o comportamento de diferentes profissionais acadêmicos (um orientador, um bibliotecário, um redator e um auditor). Cada agente opera de forma isolada, com prompts específicos, passando o resultado de um para o outro em uma linha de montagem de software.</p>
+
+        <h2>1.2 A JORNADA DO USUÁRIO (PERSPECTIVA DO ALUNO)</h2>
+        <p>A experiência do usuário é desenhada para ser linear, restritiva e contratual. O aluno não pode avançar sem preencher os requisitos da etapa anterior. Abaixo, o fluxo exato e as regras de negócio aplicadas:</p>
+
+        <h3>Passo 1: Onboarding e Disciplina</h3>
+        <p>O aluno acessa a página inicial, clica em "Começar Agora" e digita o nome do seu curso (ex: "Direito", "Enfermagem"). Este input é a semente (seed) para todo o contexto gerado posteriormente.</p>
+
+        <h3>Passo 2: Definição do Tema (Brainstorming)</h3>
+        <p>O aluno pode digitar um tema livre ou clicar no botão "Gerar Ideias com IA".</p>
+        <div class="highlight-box">
+            <strong>O Processo Detalhado:</strong>
+            <ul>
+                <li><strong>O que a IA faz:</strong> O agente <code>GenesisAI</code> recebe o nome do curso e gera 10 opções de temas.</li>
+                <li><strong>Tamanho Ideal:</strong> O sistema impõe uma regra estrita: o tema deve ter um tamanho mínimo de 34 caracteres e máximo de 84 caracteres (constantes <code>TEMA_MIN</code> e <code>TEMA_MAX</code> no <code>AcademicEngine.ts</code>). Isso evita temas vagos ("O Direito") ou longos demais que quebrem a formatação da capa.</li>
+                <li><strong>Objetivo:</strong> Fornecer um ponto de partida academicamente viável, formatado em "TÍTULO PRINCIPAL: subtítulo".</li>
+                <li><strong>A Resiliência do Sistema (Como o código se auto-corrige):</strong> Embora a IA possa ignorar a regra de 84 caracteres e gerar um título longo, o sistema <strong>NÃO QUEBRA</strong>. A análise do código-fonte revela que o desenvolvedor previu essa falha da IA e implementou uma solução arquitetural robusta no frontend, especificamente no arquivo <code>AcademicEngine.ts</code>.</li>
+                <li><strong>A Mágica do CSS Grid (O Segredo do Sumário Indestrutível):</strong>
+                    <div style="margin-top: 10px; padding-left: 15px; border-left: 2px solid #10b981;">
+                        <p>Ao invés de truncar a string e perder o sentido da frase, a função <code>renderTOC</code> utiliza um truque avançado de CSS para absorver títulos de qualquer tamanho sem desalinhar os pontilhados ou o número da página.</p>
+                        <div class="code-block">
+<span class="comment">// Trecho exato do AcademicEngine.ts (renderTOC)</span>
+&lt;div style="display:grid; grid-template-columns: 48px 1fr 22px; align-items: end;"&gt;
+    &lt;div style="align-self:start;"&gt;${ch.number}&lt;/div&gt;
+    
+    &lt;div style="position:relative; overflow:hidden; width:100%;"&gt;
+        &lt;div style="position:absolute; bottom:5px; width:100%; border-bottom:1px dotted #000; z-index:1;"&gt;&lt;/div&gt;
+        &lt;span style="background:#fff; position:relative; z-index:2; padding-right:2px;"&gt;
+            ${displayTitle}
+        &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div style="align-self:end; background:#fff; position:relative; z-index:2;"&gt;${ch.page}&lt;/div&gt;
+&lt;/div&gt;
+                        </div>
+                        <p><strong>Como funciona a auto-correção visual:</strong></p>
+                        <ol>
+                            <li>O contêiner principal usa <code>display: grid</code> com três colunas. A coluna do meio (o título) usa <code>1fr</code>, ocupando todo o espaço disponível.</li>
+                            <li>A linha pontilhada (<code>border-bottom: 1px dotted #000</code>) é desenhada de ponta a ponta na coluna do meio, mas fixada na parte inferior (<code>bottom: 5px; position: absolute; z-index: 1</code>).</li>
+                            <li>O texto do título (<code>displayTitle</code>) é colocado dentro de um <code>&lt;span&gt;</code> com fundo branco (<code>background: #fff</code>) e <code>z-index: 2</code> (ficando <strong>por cima</strong> da linha pontilhada).</li>
+                            <li><strong>O Pulo do Gato:</strong> Se o título for muito longo e quebrar para a segunda ou terceira linha, o fundo branco do texto cobre a linha pontilhada nas linhas superiores. A linha pontilhada só fica visível no espaço vazio que sobra na <em>última</em> linha do texto. O número da página (<code>align-self: end</code>) fica perfeitamente alinhado com a última linha do texto.</li>
+                        </ol>
+                        <p><strong>Conclusão:</strong> O sistema não precisa de re-prompts caros ou truncamentos que destroem a semântica. A engenharia de CSS absorve o erro da IA de forma elegante, garantindo um sumário ABNT perfeito, independentemente do tamanho da string gerada.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <h3>Passo 3: Definição de Páginas e o Plano Básico</h3>
+        <p>O aluno define o tamanho do trabalho. Aqui entram as regras de negócio do <strong>Plano Básico</strong>.</p>
+        <div class="highlight-box">
+            <strong>Estrutura do Plano Básico:</strong>
+            <ul>
+                <li><strong>Intervalo Permitido:</strong> O sistema aceita apenas trabalhos entre <strong>15 e 22 páginas</strong>. Trabalhos maiores exigem planos superiores ou modificação estrutural do motor.</li>
+                <li><strong>Páginas Obrigatórias (Geradas pela IA):</strong> Capa, Folha de Rosto, Resumo, Sumário, Introdução, Desenvolvimento (Capítulos teóricos), Conclusão e Referências.</li>
+                <li><strong>Páginas NÃO Obrigatórias (Excluídas da IA):</strong> Dedicatória, Agradecimentos, Epígrafe, Listas de Figuras, Listas de Tabelas, Anexos, Apêndices, Glossário.</li>
+            </ul>
+        </div>
+
+        <h3>Passo 4: Geração e Aprovação do Sumário</h3>
+        <p>O aluno clica em "Gerar Estrutura". O sistema exibe uma tela de carregamento. O sumário é gerado e formatado. O aluno deve clicar em "Aprovar Estrutura".</p>
+        <div class="alert-box">
+            <strong>O Processo de Verificação (Atribuições):</strong>
+            <p>Nesta etapa, o aluno não sabe, mas três agentes trabalharam: o <strong>GenesisAI</strong> criou os tópicos, o <strong>AcademicEngine</strong> calculou as páginas de cada tópico, e o <strong>FiscalAgent</strong> auditou as palavras usadas. O aluno apenas aprova o resultado final dessa auditoria invisível.</p>
+        </div>
+
+        <h3>Passo 5: Paywall e Contrato de Responsabilidade</h3>
+        <p>Após aprovar o sumário, o sistema exibe o Paywall (Bloqueio de Pagamento). Atualmente, há um botão de "Bypass" (Pular) usado exclusivamente para testes de desenvolvimento, permitindo prosseguir sem integração com gateway de pagamento (Stripe/MercadoPago).</p>
+        
+        <div class="highlight-box">
+            <strong>O Contrato de Responsabilidade (Nova Implementação Exigida):</strong>
+            <p>Antes de iniciar a geração do conteúdo, o sistema DEVE exibir uma tela de Termos informando o que a IA fará e o que é responsabilidade do aluno:</p>
+            <ul>
+                <li><strong>Limites da IA:</strong> A IA gerará apenas a estrutura obrigatória (15 a 22 páginas).</li>
+                <li><strong>Páginas Excedentes:</strong> Qualquer página além das 22, ou páginas não obrigatórias (Dedicatória, Anexos), deverão ser <strong>incluídas, digitadas e formatadas MANUALMENTE</strong> pelo aluno.</li>
+                <li><strong>Auxílio Pós-Geração:</strong> Após o término da etapa automática, a IA servirá apenas como um assistente de correção de parágrafos. Ela NÃO formatará novas páginas.</li>
+                <li><strong>Responsabilidade:</strong> O aluno assume total responsabilidade sobre modificações manuais que possam quebrar a estrutura ABNT ou a formatação do documento. O aluno deve marcar um checkbox ("Li e aceito as responsabilidades") para prosseguir.</li>
+            </ul>
+        </div>
+
+        <h3>Passo 6: Geração de Conteúdo, Edição e Exportação</h3>
+        <p>O aluno aguarda a tela de loading enquanto o texto é escrito. Ao final, visualiza o trabalho em um editor WYSIWYG.</p>
+        <div class="highlight-box">
+            <strong>Exportação e Armazenamento (Google Drive):</strong>
+            <ul>
+                <li>O aluno poderá exportar para PDF, DOCX ou salvar diretamente em seu <strong>Google Drive</strong> (requer integração com a API do Google Drive).</li>
+                <li><strong>Regra de Retenção:</strong> O sistema armazenará o documento nos servidores da plataforma por um prazo de <strong>90 dias</strong> gratuitamente.</li>
+                <li><strong>Monetização Pós-Prazo:</strong> Após 90 dias, o documento será bloqueado ou excluído, a menos que o aluno assine um plano de manutenção (ex: R$ 3,00 mensais) para manter o arquivo na nuvem da plataforma.</li>
+            </ul>
+        </div>
+
+        <hr style="margin: 40px 0; border: 1px solid #cbd5e1;">
+
+        <h2>1.3 O FLUXO NA PERSPECTIVA DOS AGENTES (JORNADA DA MÁQUINA)</h2>
+        <p>Esta é a dissecação técnica exaustiva do que ocorre nos bastidores (Backend/Lógica) enquanto o aluno aguarda nas telas de loading.</p>
+
+        <h3>ETAPA A: A Criação do Esqueleto (GenesisAI)</h3>
+        <p>O <code>GenesisAI</code> é o primeiro a agir. Ele recebe o Curso e o Tema. Sua única função é gerar um texto em formato Markdown contendo a hierarquia do trabalho.</p>
+        <div class="code-block">
+<span class="comment">// Arquivo: src/services/GenesisAI.ts</span>
+async generate(course: string, theme: string, pages: number) {
+    const prompt = ACADEMIC_PROMPT_TEMPLATE(course, theme);
+    const res = await this.ai.models.generateContent({ 
+        model: 'gemini-3-flash-preview', 
+        contents: prompt, 
+        config: { temperature: 0.2 } <span class="comment">// Temperatura baixa = Alta precisão, pouca criatividade</span>
+    });
+    return res.text;
+}
+        </div>
+        <p><strong>Detalhe:</strong> A IA não sabe em qual página os capítulos ficarão. Ela apenas cospe uma lista como: <code>1 INTRODUÇÃO</code>, <code>2 REVISÃO DE LITERATURA</code>, <code>2.1 Conceitos</code>.</p>
+
+        <h3>ETAPA B: A Matemática e Formatação (AcademicEngine)</h3>
+        <p>O texto bruto da IA entra no <code>AcademicEngine</code>. Aqui ocorrem 4 sub-etapas cruciais que transformam texto em um Sumário ABNT:</p>
+        <ol>
+            <li><strong>Limpeza (clean):</strong> Remove asteriscos (**) e caracteres de formatação Markdown que a IA insiste em colocar.</li>
+            <li><strong>Parsing via Regex:</strong> Usa a expressão <code>/^([\d.]+)\s+(.*?)(?:\.{2,})?\s*(\d*)$/</code> para separar o número do capítulo (ex: 2.1) do título do capítulo (ex: Conceitos).</li>
+            <li><strong>Repaginação (calculateVolume):</strong> Pega o número de páginas totais (ex: 15), multiplica por 2300 caracteres, e divide esse volume. Ele força a Introdução na página 1, a Conclusão na página 14, e distribui os capítulos de desenvolvimento nas páginas intermediárias usando uma fórmula de incremento (<code>incrementPerItem</code>).</li>
+            <li><strong>Renderização HTML (renderTOC):</strong> Pega os dados limpos e paginados e gera o código HTML com CSS Grid (48px para o número, 1fr para o título com pontilhados, 22px para a página).</li>
+        </ol>
+
+        <h3>ETAPA C: A Auditoria Implacável (FiscalAgent)</h3>
+        <p>Antes de mostrar o sumário ao aluno, o <code>FiscalAgent</code> lê o HTML gerado. O objetivo dele é garantir que a IA não usou gírias ou estruturas não-acadêmicas.</p>
+        <div class="code-block">
+<span class="comment">// Arquivo: src/services/FiscalAgent.ts</span>
+const prompt = `
+ATUE COMO UM AUDITOR ACADÊMICO RIGOROSO DA FIOCRUZ/ABNT.
+Analise o SUMÁRIO gerado.
+O TEMA contém palavras da Blacklist (ex: "Coisas", "Legal")?
+Se SIM, INDEFIRA IMEDIATAMENTE.
+`;
+<span class="comment">// O FiscalAgent retorna um JSON: { "status": "INDEFERIDO", "feedback": "Uso de gíria" }</span>
+        </div>
+        <p><strong>Fluxo:</strong> Se o Fiscal retornar "INDEFERIDO", o sistema descarta o sumário e manda o <code>GenesisAI</code> fazer tudo de novo, até que o Fiscal retorne "DEFERIDO".</p>
+
+        <h3>ETAPA D: O Bypass do Paywall e o Orchestrator</h3>
+        <p>O aluno aprova o sumário. O sistema exibe a tela de pagamento. O <strong>Bypass do Paywall</strong> é um botão oculto ou de desenvolvedor que simula que o pagamento foi aprovado (retorna <code>true</code> para a função de verificação de transação), permitindo que o fluxo continue sem cobrar um cartão de crédito real.</p>
+        <p>Com o "pagamento" confirmado, a classe <code>Orchestrator</code> (O Maestro) é instanciada. Ela assume o controle total do loop de geração de texto.</p>
+
+        <h3>ETAPA E: A Busca pelo "Verbo" (SearchAgent)</h3>
+        <p>O <code>Orchestrator</code> pega o primeiro capítulo do sumário (ex: "2.1 Conceitos de Direito") e chama o <code>SearchAgent</code>. O que é o SearchAgent? É um agente instruído a agir como um Bibliotecário.</p>
+        <p><strong>O que é "O Verbo"?</strong> No jargão deste sistema, "O Verbo" é a <strong>Citação Acadêmica Real</strong>. Um TCC não pode ser apenas texto inventado; ele precisa de citações de autores (ex: "Segundo Silva (2020)..."). O objetivo do SearchAgent é encontrar essa citação.</p>
+        <div class="code-block">
+<span class="comment">// Arquivo: src/services/SearchAgent.ts</span>
+async findTheVerbe(topic: string, course: string) {
+    const prompt = `Localize uma CITAÇÃO REAL e uma REFERÊNCIA BIBLIOGRÁFICA para o tópico: "${topic}".
+    Forneça a CITAÇÃO DIRETA (entre 3 a 5 linhas) e o autor.`;
+    
+    <span class="comment">// Retorna JSON: { "citation": "O direito é a norma...", "author_year": "(SILVA, 2020)" }</span>
+}
+        </div>
+
+        <h3>ETAPA F: A Redação da "Carne" (WritingAgent)</h3>
+        <p>O <code>Orchestrator</code> agora tem duas coisas na mão: O título do capítulo ("2.1 Conceitos") e "O Verbo" (A citação do Silva, 2020). Ele passa essas duas informações para o <code>WritingAgent</code>.</p>
+        <p><strong>O que é "escrever em volta da citação"?</strong> O <code>WritingAgent</code> é o Redator. Sua função é criar o texto introdutório, inserir a citação no meio de forma natural, e criar uma conclusão para o parágrafo. Ele cria a "carne" ao redor do "osso" (a citação).</p>
+        <div class="code-block">
+<span class="comment">// Arquivo: src/services/WritingAgent.ts</span>
+const prompt = `
+Sua tarefa é escrever UM parágrafo denso para a seção: "${topic}".
+CITAÇÃO OBRIGATÓRIA (O Verbo): "${citation.citation}"
+FONTE: ${citation.author_year}
+A citação deve ser integrada naturalmente ao texto. O tom deve ser formal.
+`;
+        </div>
+
+        <h3>ETAPA G: A Junção Final (Orchestrator)</h3>
+        <p><strong>A Rotina Final:</strong> O <code>Orchestrator</code> faz um loop (um laço de repetição <code>for</code>). Ele repete as Etapas E e F para TODOS os capítulos do sumário. </p>
+        <ol>
+            <li>Capítulo 1 -> Chama SearchAgent -> Chama WritingAgent -> Salva o parágrafo.</li>
+            <li>Capítulo 2 -> Chama SearchAgent -> Chama WritingAgent -> Salva o parágrafo.</li>
+            <li>...</li>
+        </ol>
+        <p>Quando o loop termina, o <code>Orchestrator</code> concatena (junta) todos os parágrafos gerados em uma única string gigante de HTML. Ele devolve essa string para o <code>index.tsx</code> (Frontend), que injeta esse HTML no editor WYSIWYG para o aluno ler e editar.</p>
+
+    </div>
+</body>
+</html>

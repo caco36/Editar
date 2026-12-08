@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 2: FUNCIONAMENTO DO FRONTEND E INTERFACE</h1>
+
+        <h2>2.1 A ARQUITETURA REACT E O ARQUIVO INDEX.TSX</h2>
+        <p>O aplicativo atual é construído utilizando a biblioteca React com TypeScript, empacotado pelo Vite. O coração visual e lógico do frontend reside inteiramente no arquivo <code>index.tsx</code> (com mais de 1000 linhas de código). Este arquivo atua como um componente monolítico gigante. Ele não apenas renderiza a interface, mas também gerencia o estado global da aplicação, instancia os agentes de IA, manipula eventos de mouse para redimensionamento de tela e injeta HTML diretamente no DOM. A estilização é feita utilizando classes utilitárias do Tailwind CSS diretamente nas tags HTML.</p>
+
+        <h2>2.2 O LAYOUT DE TRÊS COLUNAS E RESIZERS</h2>
+        <p>A interface atual foi desenhada primariamente para telas de desktop. Ela é dividida em três painéis principais (colunas):</p>
+        <ul>
+            <li><strong>Painel Esquerdo (Sidebar):</strong> Contém os controles de configuração. É onde o usuário insere o tema, escolhe o tom de voz, define o número de páginas e clica no botão "Gerar Estrutura".</li>
+            <li><strong>Painel Central (Editor):</strong> Exibe a estrutura gerada (Sumário) e permite a edição de texto. É bloqueado inicialmente.</li>
+            <li><strong>Painel Direito (Preview):</strong> Uma visualização em tempo real de como o documento ficará formatado (semelhante a uma folha A4).</li>
+        </ul>
+        <p>O arquivo <code>index.tsx</code> contém uma lógica complexa (função <code>setupResizers</code>) que adiciona ouvintes de eventos (event listeners) ao mouse do usuário para permitir que ele arraste as divisórias entre essas três colunas, redimensionando-as dinamicamente.</p>
+
+        <h2>2.3 GERENCIAMENTO DE ESTADO E CICLO DE VIDA</h2>
+        <p>O estado da aplicação (variáveis que mudam e atualizam a tela) é gerenciado de forma rudimentar dentro do componente <code>App</code>. Existe um objeto de estado gigante que guarda informações como: se o sistema está carregando (<code>isGenerating</code>), o texto atual do editor, o tema escolhido, e os logs do sistema. Quando o usuário clica em "Gerar", o componente atualiza esse estado, o que força o React a redesenhar a tela mostrando spinners de carregamento.</p>
+
+        <h2>2.4 A TRAVA DE SEGURANÇA ATUAL (STRUCTUREVALIDATED)</h2>
+        <p>Atualmente, o sistema possui uma trava lógica para impedir que o usuário edite o texto antes de gerar o sumário. Essa trava é controlada por uma variável de estado chamada <code>structureValidated</code>. Inicialmente ela é <code>false</code>, o que desabilita o painel central (Editor). Quando a IA termina de gerar o sumário com sucesso, o código muda essa variável para <code>true</code>, destravando a interface para o usuário. Esta é a única barreira atual entre o usuário e o editor de texto.</p>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 2</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Análise do arquivo monolítico index.tsx concluída.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Funcionamento do layout de 3 colunas documentado.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Lógica de estado e resizers mapeada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Identificação de como a trava de segurança atual opera.</div>
+        </div>
+    </div>
+</body>
+</html>

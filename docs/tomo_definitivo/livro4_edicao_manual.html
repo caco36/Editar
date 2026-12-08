@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>LIVRO 4: O Pós-Geração (Edição Manual)</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; background-color: #f1f5f9; padding: 5px 5px 5px 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .highlight-box { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .alert-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 15px; margin-bottom: 15px; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .comment { color: #64748b; font-style: italic; }
+        ul, ol { margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        .dual-view { display: flex; gap: 20px; margin-bottom: 20px; }
+        .dual-view > div { flex: 1; padding: 15px; border-radius: 5px; }
+        .user-view { background-color: #eff6ff; border: 1px solid #bfdbfe; }
+        .machine-view { background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+        .view-title { font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Voltar ao Índice</a> |
+            <a href="livro3_redacao_texto.html">Anterior: Livro 3</a>
+        </div>
+
+        <h1>LIVRO 4: O PÓS-GERAÇÃO (EDIÇÃO MANUAL)</h1>
+        <p style="text-align: center; font-style: italic; color: #64748b; margin-bottom: 30px;">O fim da automação, as responsabilidades do aluno e os riscos de arquitetura.</p>
+
+        <h2>1. O FIM DA AUTOMAÇÃO</h2>
+        <p>Quando o texto aparece no editor WYSIWYG, o trabalho dos agentes de IA (Genesis, Search, Writing, Fiscal) está oficialmente encerrado. A partir deste momento, o aplicativo deixa de ser um "Orquestrador de IA" e passa a atuar como um processador de texto comum (como o Microsoft Word ou Google Docs).</p>
+
+        <h2>2. O CONTRATO DE RESPONSABILIDADE</h2>
+        <p>Como estabelecido no Livro 1, o aluno concordou com os Termos de Responsabilidade antes da geração. Agora, na fase de edição manual, essas regras entram em vigor prático.</p>
+
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno lê o texto gerado. Ele percebe que precisa adicionar uma Dedicatória, um Anexo, ou que o professor pediu para expandir o trabalho para 30 páginas (além do limite de 22 do plano básico).</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>O sistema não possui funções para gerar novas páginas estruturais após a renderização final. A IA está desativada para formatação macro.</p>
+            </div>
+        </div>
+
+        <h3>2.1 Inclusões Manuais e Quebra de Formatação</h3>
+        <p>O aluno deve digitar o texto das páginas excedentes manualmente. Se ele adicionar uma Dedicatória, ele mesmo deve formatar a fonte, o recuo e o espaçamento para seguir a ABNT. A IA <strong>não</strong> formatará essas páginas manuais.</p>
+        <p><strong>Aviso Crítico:</strong> Ao adicionar páginas manualmente, o aluno altera a paginação real do documento. O Sumário gerado no Livro 1 (que era uma estimativa matemática) ficará dessincronizado. O aluno assume a responsabilidade de atualizar os números das páginas no sumário manualmente antes de exportar.</p>
+
+        <h2>3. RISCOS DE ARQUITETURA FRONTEND (VULNERABILIDADES)</h2>
+        <p>Enquanto o aluno edita o texto, o código do frontend lida com o estado da aplicação. Existem duas vulnerabilidades críticas nesta fase que precisam ser documentadas e corrigidas em versões futuras.</p>
+
+        <div class="alert-box">
+            <h4>3.1 Persistência Volátil (localStorage)</h4>
+            <p>Atualmente, o texto que o aluno edita é salvo no <code>localStorage</code> do navegador. Se o aluno limpar o cache do navegador, usar uma aba anônima, ou trocar de computador, <strong>ele perderá todo o trabalho</strong>. O sistema não possui um banco de dados real no backend para salvar o progresso de forma segura.</p>
+        </div>
+
+        <div class="alert-box">
+            <h4>3.2 Risco de XSS (Cross-Site Scripting)</h4>
+            <p>O texto gerado pela IA e editado pelo aluno é injetado na tela usando a propriedade <code>innerHTML</code> do DOM. Se um usuário mal-intencionado (ou uma IA sofrendo <em>Prompt Injection</em>) inserir uma tag <code>&lt;script&gt;</code> no texto, esse script será executado no navegador. É obrigatório implementar uma biblioteca de sanitização (como o <code>DOMPurify</code>) antes de renderizar qualquer HTML no editor.</p>
+        </div>
+
+        <h2>4. EXPORTAÇÃO E RETENÇÃO DE DADOS</h2>
+        <p>Após finalizar a edição manual, o aluno precisa retirar o documento da plataforma.</p>
+
+        <h3>4.1 Métodos de Exportação</h3>
+        <ul>
+            <li><strong>PDF:</strong> O sistema converte o HTML do editor em um arquivo PDF, tentando preservar as quebras de página e formatação ABNT.</li>
+            <li><strong>DOCX:</strong> Exportação para formato Word, permitindo que o aluno faça ajustes finais offline.</li>
+            <li><strong>Google Drive:</strong> O aluno pode autenticar sua conta Google e salvar o arquivo diretamente na nuvem.</li>
+        </ul>
+
+        <h3>4.2 Política de Retenção e Monetização</h3>
+        <p>O sistema manterá o documento salvo (caso a persistência em banco de dados seja implementada) por um período de carência de <strong>90 dias</strong> gratuitos. Após este prazo:</p>
+        <ul>
+            <li>O documento é bloqueado para edição/exportação.</li>
+            <li>O aluno recebe um aviso para assinar um plano de manutenção (ex: R$ 3,00/mês) para manter o arquivo acessível na nuvem da plataforma.</li>
+            <li>Se não houver pagamento após um período estendido (ex: 1 ano), o documento é deletado para economizar custos de servidor.</li>
+        </ul>
+
+        <p style="text-align: center; font-weight: bold; margin-top: 40px;">FIM DO TOMO DEFINITIVO.</p>
+
+    </div>
+</body>
+</html>

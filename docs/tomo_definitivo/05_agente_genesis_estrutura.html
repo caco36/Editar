@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 5</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="04_orquestrador_gic010.html">Anterior: Cap. 4</a> |
+            <a href="06_agente_search_rag.html">Próximo: Cap. 6</a>
+        </div>
+
+        <h1>CAPÍTULO 5: GENESIS AI - O ARQUITETO ESTRUTURAL</h1>
+
+        <h2>5.1 O PAPEL DO GENESIS AI</h2>
+        <p>O arquivo <code>src/services/GenesisAI.ts</code> contém a classe responsável pelas interações iniciais do usuário com a Inteligência Artificial. Este agente atua como um "Orientador Acadêmico", ajudando o aluno a definir o tema do trabalho e, em seguida, desenhando a estrutura completa (o esqueleto) do TCC.</p>
+
+        <h2>5.2 GERAÇÃO DE TEMAS (SUGGEST)</h2>
+        <p>Quando o aluno informa o curso e clica em "Gerar Ideias", a função <code>suggest(course)</code> é invocada. A engenharia de prompt aqui é estrita para garantir um formato visual consistente na interface:</p>
+        <div class="code-block">
+const prompt = `Sugira 10 TEMAS para ${course}. 
+Use formato TÍTULO PRINCIPAL (MAIÚSCULO): subtítulo (minúsculo). 
+Tamanho entre 34-84 chars. Retorne apenas JSON Array.`;
+        </div>
+        <p><strong>Configuração da API:</strong> A chamada para o Gemini utiliza <code>responseMimeType: "application/json"</code> e define um <code>responseSchema</code> forçando o retorno de um Array de Strings. A temperatura é ajustada para <code>0.3</code>, garantindo criatividade moderada, mas mantendo o foco acadêmico.</p>
+
+        <h2>5.3 GERAÇÃO DO SUMÁRIO (GENERATE)</h2>
+        <p>A função <code>generate(course, theme, pages)</code> é o núcleo estrutural. Ela recebe o curso e o tema escolhido e utiliza um template de prompt complexo importado de <code>rag/abnt_norms.js</code> (o <code>ACADEMIC_PROMPT_TEMPLATE</code>).</p>
+        <p>Este template instrui a IA a gerar um texto em formato Markdown, contendo a hierarquia de capítulos (1, 1.1, 1.1.1). A temperatura é configurada para <code>0.2</code> (muito baixa), forçando a IA a ser determinística, lógica e estruturada, evitando alucinações criativas na montagem do esqueleto do trabalho.</p>
+        <p>O texto bruto (Markdown) gerado por esta função é o que será posteriormente mastigado e formatado pelo <code>AcademicEngine</code> (conforme detalhado no Capítulo 3).</p>
+
+        <h2>5.4 MODELO UTILIZADO</h2>
+        <p>O agente está fixado para utilizar o modelo <code>gemini-3-flash-preview</code>, otimizado para velocidade e tarefas de raciocínio estrutural rápido.</p>
+    </div>
+</body>
+</html>

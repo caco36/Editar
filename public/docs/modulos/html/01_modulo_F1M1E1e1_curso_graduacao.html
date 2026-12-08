@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1M1E1e1 — Curso / Graduação | Especificação Técnica A4</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a192f;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --bg: #e2e8f0;
+            --gold: #f59e0b;
+            --gold-dark: #b45309;
+            --blue: #2563eb;
+            --green: #10b981;
+            --red: #ef4444;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--slate-900);
+            line-height: 1.6;
+            padding: 28px 14px 60px;
+            font-size: 10.5pt;
+        }
+        .a4-sheet {
+            background: #ffffff;
+            width: 210mm;
+            max-width: 100%;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 22mm 20mm;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
+            border-top: 10px solid var(--navy);
+            border-radius: 4px;
+        }
+        .top-Download-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            transition: 0.2s;
+        }
+        .btn-back { background: var(--slate-800); color: #ffffff; }
+        .btn-back:hover { background: var(--navy); }
+        .btn-md { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .btn-md:hover { background: #dbeafe; }
+        .btn-all { background: var(--gold); color: #000000; }
+        .btn-all:hover { background: #fbbf24; }
+
+        .taxonomy-strip {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .tax-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 5px;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--slate-800);
+        }
+        .tax-chip.primary {
+            background: var(--navy);
+            color: var(--gold);
+            border-color: var(--navy);
+        }
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--navy);
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            line-height: 1.3;
+        }
+        h2 {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin: 28px 0 12px;
+            padding-left: 10px;
+            border-left: 4px solid var(--gold);
+        }
+        h3 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--slate-800);
+            margin: 18px 0 8px;
+        }
+        p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin: 8px 0 14px 22px;
+        }
+        li {
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 22px;
+            font-size: 0.8rem;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 9px 10px;
+            vertical-align: top;
+            text-align: left;
+        }
+        th {
+            background: var(--navy);
+            color: #ffffff;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.4px;
+        }
+        tr:nth-child(even) td { background: #f8fafc; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            background: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        pre {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            line-height: 1.45;
+            background: var(--slate-900);
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 12px 0 20px;
+            border-left: 4px solid var(--gold);
+        }
+        .formula-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid var(--gold-dark);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+        .alert-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid var(--red);
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.84rem;
+        }
+        .footer-nav {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        @media print {
+            body { background: #ffffff; padding: 0; }
+            .a4-sheet { box-shadow: none; width: 100%; padding: 15mm; border-top: none; }
+            .top-Download-bar, .footer-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="a4-sheet">
+        <div class="top-Download-bar">
+            <a class="btn btn-back" href="00_indice_modulos.html">
+                <i class="fas fa-arrow-left"></i> Índice Central
+            </a>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a class="btn btn-md" href="../md/01_MODULO_F1M1E1e1_CURSO_GRADUACAO.md" download="01_MODULO_F1M1E1e1_CURSO_GRADUACAO.md">
+                    <i class="fas fa-file-code"></i> Baixar .MD desta Unidade
+                </a>
+                <a class="btn btn-all" href="../md/00_DOCUMENTO_INTEGRAL_PARA_IA.md" download="00_DOCUMENTO_INTEGRAL_PARA_IA.md">
+                    <i class="fas fa-download"></i> Baixar .MD Integral (IA)
+                </a>
+            </div>
+        </div>
+
+        <div class="taxonomy-strip">
+            <span class="tax-chip primary">CÓDIGO: F1M1E1e1</span>
+            <span class="tax-chip">F1: Onboarding (#view-home)</span>
+            <span class="tax-chip">M1: Módulo de Identidade</span>
+            <span class="tax-chip">E1: Domínio do Curso</span>
+            <span class="tax-chip">e1: Input #course-field</span>
+        </div>
+
+        <h1>Especificação Técnica &amp; Funcional: Unidade F1M1E1e1 (Curso / Graduação)</h1>
+
+        <h2>1. Visão Geral e Micro-Etapas Internas</h2>
+        <p>
+            O elemento <code>F1M1E1e1</code> corresponde ao par composto pelo rótulo <code>CURSO / GRADUAÇÃO</code> e pelo campo de entrada reativo <code>input#course-field</code>, localizado no topo do <strong>Módulo de Identidade</strong> na barra lateral esquerda da Fase 1 (<code>#view-home</code>). Embora aparente ser um campo textual simples, ele opera como a <strong>semente epistemológica primitiva (<code>this.state.course</code>)</strong> de todo o aplicativo: calibra os prompts dos 4 agentes de IA no modelo <code>gemini-3-flash-preview</code>, governa 3 travas booleanas (Gatekeepers) e compõe o texto protocolar da Folha de Rosto ABNT.
+        </p>
+
+        <h3>1.1 As 6 Micro-Etapas do Ciclo de Vida Interno</h3>
+        <ol>
+            <li><strong>Montagem Estática &amp; Cacheamento DOM:</strong> Renderizado em <code>/index.html</code> (linhas <code>427–428</code>) com a classe <code>.ws-input</code> e armazenado em memória por <code>App.cacheEls()</code> em <code>this.els.course</code> (<code>/index.tsx</code>, linha <code>57</code>).</li>
+            <li><strong>Hidratação de Sessão e Biblioteca:</strong> Recuperado do <code>localStorage</code> via chave <code>genesis_master_final_v11</code> em <code>StorageService.load()</code> (<code>/src/services/StorageService.ts</code>, linhas <code>7–33</code>) ou restaurado no DOM via <code>loadFromLibrary()</code> (<code>/index.tsx</code>, linha <code>1121</code>).</li>
+            <li><strong>Captura Reativa Caractere a Caractere:</strong> O listener <code>this.els.course.oninput</code> (<code>/index.tsx</code>, linhas <code>216–221</code>) copia imediatamente <code>this.els.course.value</code> para <code>this.state.course</code>.</li>
+            <li><strong>Revogação Automática de Segurança GIC-010:</strong> Na mesma fração de milissegundo, força <code>this.state.sumarioReady = false</code> e <code>this.state.structureValidated = false</code> (linhas <code>218–219</code>), anulando qualquer sumário auditado anteriormente caso o aluno troque de curso.</li>
+            <li><strong>Recálculo Booleano &amp; Persistência Atômica:</strong> Aciona <code>this.update()</code> (linha <code>220</code>), reavalia a variável <code>can</code> (linha <code>910</code>) para liberar ou travar <code>#btn-gen-sumario</code> e persiste todo o <code>state</code> via <code>this.save()</code> (linha <code>939</code>).</li>
+            <li><strong>Propagação Transversal Downstream:</strong> Injeta <code>this.state.course</code> na Análise Profunda de Temas (<code>L355</code>), Coleta de Citações (<code>L267</code>), Matriz Metodológica (<code>L271</code>), Auditoria Fiscal (<code>L275</code>), Auto-Escrita na Fase 2 (<code>L720</code>) e Folha de Rosto A4 (<code>L770</code>).</li>
+        </ol>
+
+        <h2>2. Dual View: Perspectiva do Usuário vs. Perspectiva da Máquina</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Cenário / Evento</th>
+                    <th style="width: 41%;">Perspectiva do Usuário (O que vê e faz)</th>
+                    <th style="width: 41%;">Perspectiva da Máquina (Execução Real no Código)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Boot Inicial</strong></td>
+                    <td>Visualiza o card dourado <em>Módulo de Identidade</em> com o campo branco exibindo o placeholder <code>"Ex: Engenharia de Software"</code> e o botão principal cinza travado.</td>
+                    <td><code>index.tsx:23</code> inicia <code>course: ""</code>. Em <code>update()</code> (<code>L910</code>), <code>course.length &gt; 2</code> retorna <code>false</code>, mantendo <code>btnMain.disabled = true</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Digitação Curta (&lt; 3 chars)</strong></td>
+                    <td>Digita apenas 1 ou 2 letras (ex.: <code>"Di"</code>). O texto aparece em negrito preto (<code>font-weight: 700</code>), mas os motores continuam bloqueados.</td>
+                    <td><code>oninput</code> (<code>L216</code>) grava <code>"Di"</code>, zera flags GIC-010 e salva no <code>localStorage</code>. Como <code>length === 2</code>, a condição <code>course.length &gt; 2</code> permanece <code>false</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Clique em Ideação sem Curso</strong></td>
+                    <td>Clica em <strong>ANALISAR E SUGERIR TEMAS</strong> com o campo vazio ou só com espaços. Recebe alerta: <code>"Erro: Identifique o curso antes!"</code>.</td>
+                    <td><code>btnIdeasDeep.onclick</code> (<code>index.tsx:345</code>) testa <code>!this.state.course || this.state.course.trim().length &lt; 3</code>, dispara <code>alert()</code> e aborta antes do <code>fetch</code> ao backend.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Curso Válido (&gt;= 3 chars)</strong></td>
+                    <td>Digita <code>"Engenharia de Software"</code>. A Análise Profunda fica disponível e, com tema verde no semáforo, o botão principal acende em verde (<strong>PROCESSAR ESTRUTURA</strong>).</td>
+                    <td><code>course.trim().length &gt;= 3</code> destrava <code>suggestDeepThemes()</code> (<code>GenesisAI.ts:93</code>). Se <code>status === 'green'</code>, <code>can = true</code> (<code>L910</code>) ativa <code>.btn-execute.active</code>.</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Troca de Curso Pós-Sumário</strong></td>
+                    <td>Após ter um sumário aprovado (botão azul <em>CONFIRMAR E CONTINUAR</em>), edita uma única letra do curso; o botão azul volta na hora para <em>PROCESSAR ESTRUTURA</em>.</td>
+                    <td><code>oninput</code> (<code>L218–219</code>) derruba <code>sumarioReady</code> e <code>structureValidated</code> para <code>false</code>, impedindo avanço com sumário de outro curso.</td>
+                </tr>
+                <tr>
+                    <td><strong>6. Folha de Rosto (Fase 2)</strong></td>
+                    <td>No Editor, abre a seção <em>Folha de Rosto</em> e vê o curso inserido automaticamente no texto institucional de submissão à banca.</td>
+                    <td><code>syncEditorPreview()</code> (<code>index.tsx:770</code>) interpola <code>${this.state.course || 'Curso'}</code> no bloco recuado em <code>8cm</code> da página A4.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>3. Matriz Completa de Personagens (5W1H)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Personagem</th>
+                    <th>QUEM É</th>
+                    <th>O QUÊ FAZ</th>
+                    <th>QUANDO ATUA</th>
+                    <th>COMO EXECUTA (Arquivos &amp; Linhas)</th>
+                    <th>POR QUÊ EXISTE</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>#course-field</code></td>
+                    <td><code>HTMLInputElement</code> nativo.</td>
+                    <td>Coleta o nome do curso/graduação.</td>
+                    <td>Interação de teclado/colagem do aluno.</td>
+                    <td><code>/index.html:427–428</code>; <code>/styles.css:104–112</code>.</td>
+                    <td>Capturar a semente semântica sem fricção visual.</td>
+                </tr>
+                <tr>
+                    <td><code>App</code> (Controller)</td>
+                    <td>Classe central de estado e UI.</td>
+                    <td>Atualiza <code>state.course</code>, derruba travas GIC-010 e avalia Gatekeepers.</td>
+                    <td>Boot, <code>oninput</code>, cliques de geração e restauração.</td>
+                    <td><code>/index.tsx:23, 57, 216–221, 345, 711, 910, 1121</code>.</td>
+                    <td>Garantir sincronia determinística entre entrada e motores.</td>
+                </tr>
+                <tr>
+                    <td><code>StorageService</code></td>
+                    <td>Módulo de persistência local.</td>
+                    <td>Salva e hidrata <code>course</code> em <code>localStorage</code> e nos Workfiles.</td>
+                    <td>Ao fim de cada <code>update()</code> e no painel de Backup.</td>
+                    <td><code>/src/services/StorageService.ts:1–33, 41–49</code>.</td>
+                    <td>Evitar perda de dados em recarregamentos do navegador.</td>
+                </tr>
+                <tr>
+                    <td><code>GenesisAI</code></td>
+                    <td>Agente gerador estrutural IA.</td>
+                    <td>Injeta <code>course</code> na Análise Profunda e na Matriz Metodológica.</td>
+                    <td>Clique em <code>#btn-ideas-deep</code> e Passo 2 do pipeline.</td>
+                    <td><code>/src/services/GenesisAI.ts:10–39, 81–137</code>.</td>
+                    <td>Delimitar o vocabulário acadêmico ao campo do curso.</td>
+                </tr>
+                <tr>
+                    <td><code>SearchAgent</code></td>
+                    <td>Agente minerador bibliográfico RAG.</td>
+                    <td>Contextualiza citações, extração de keywords e scan teórico pelo curso.</td>
+                    <td>Passo 1 do pipeline, Mapa de Citações e Auto-Escrita.</td>
+                    <td><code>/src/services/SearchAgent.ts:12–108, 114–232</code>; <code>/rag/citation_strategy.ts:20–24</code>.</td>
+                    <td>Impedir ambiguidade terminológica entre áreas distintas.</td>
+                </tr>
+                <tr>
+                    <td><code>FiscalAgent</code></td>
+                    <td>Agente auditor normativo (GIC-010).</td>
+                    <td>Audita aderência da Matriz e do Sumário perante o curso declarado.</td>
+                    <td>Passo 3 do pipeline e auditoria de estrutura.</td>
+                    <td><code>/src/services/FiscalAgent.ts:11–42, 65–129</code>.</td>
+                    <td>Bloquear estruturas incoerentes com a graduação.</td>
+                </tr>
+                <tr>
+                    <td><code>GeminiClient</code> + <code>server.ts</code></td>
+                    <td>Camada HTTP + Backend Express.</td>
+                    <td>Processa os prompts enriquecidos com <code>course</code> no servidor Node.js.</td>
+                    <td>Todas as requisições aos agentes Gemini.</td>
+                    <td><code>/src/services/GeminiClient.ts:22–45</code> → <code>/server.ts:31–56</code>.</td>
+                    <td>Executar <code>gemini-3-flash-preview</code> de forma segura via servidor.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Estados Visuais, Fórmulas Lógicas e Fluxograma</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Estado</th>
+                    <th>Valor em <code>state.course</code></th>
+                    <th>Estado de <code>#btn-ideas-deep</code></th>
+                    <th>Estado de <code>#btn-gen-sumario</code></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>EST-01</code> Standby</td>
+                    <td><code>""</code> (Vazio)</td>
+                    <td>Bloqueado por alerta (<code>trim().length &lt; 3</code>)</td>
+                    <td>Desabilitado (salvo modo <code>TESTE</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>EST-02</code> Curto</td>
+                    <td><code>1..2</code> caracteres (ex.: <code>"TI"</code>)</td>
+                    <td>Bloqueado por alerta (<code>trim().length &lt; 3</code>)</td>
+                    <td>Desabilitado (<code>course.length &gt; 2</code> é <code>false</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>EST-03</code> Espaços</td>
+                    <td><code>"   "</code> (3 espaços em branco)</td>
+                    <td>Bloqueado corretamente pelo <code>.trim()</code></td>
+                    <td><em>Gap detectado:</em> passa em <code>course.length &gt; 2</code> (sem <code>.trim()</code>)</td>
+                </tr>
+                <tr>
+                    <td><code>EST-04</code> Válido</td>
+                    <td><code>trim().length &gt;= 3</code> (ex.: <code>"Direito"</code>)</td>
+                    <td>Ativo (dispara <code>suggestDeepThemes</code>)</td>
+                    <td>Habilitado quando Semáforo do Tema = <code>green</code></td>
+                </tr>
+                <tr>
+                    <td><code>EST-05</code> Re-edição</td>
+                    <td>Qualquer alteração após sumário pronto</td>
+                    <td>Ativo para o novo curso</td>
+                    <td>Revoga confirmação azul e exige reprocessamento</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="formula-box">
+            <strong>Expressões Booleanas Reais Extraídas do Código:</strong><br>
+            • <strong>Gatekeeper Ideação (<code>index.tsx:345</code>):</strong> <code>bloqueado = !state.course || state.course.trim().length &lt; 3</code><br>
+            • <strong>Gatekeeper Executor Principal (<code>index.tsx:910</code>):</strong> <code>can = (status === 'green') &amp;&amp; (state.course.length &gt; 2 || state.theme.toUpperCase() === 'TESTE')</code><br>
+            • <strong>Gatekeeper Auto-Escrita Editor (<code>index.tsx:711</code>):</strong> <code>bloqueado = !state.course</code>
+        </div>
+
+        <pre>[USUÁRIO DIGITA EM #course-field (F1M1E1e1)]
+        │
+        ▼ (index.tsx:216 — oninput)
+┌────────────────────────────────────────────────────────┐
+│ state.course = els.course.value                        │
+│ state.sumarioReady = false       (Revogação imediata)  │
+│ state.structureValidated = false (Trava GIC-010)       │
+└──────────────────────────┬─────────────────────────────┘
+                           ▼
+                 [App.update() — L873]
+             ┌─────────────┴─────────────┐
+             ▼                           ▼
+  [StorageService.save()]      [Avalia Gatekeeper L910]
+  Grava JSON em localStorage   status==='green' &amp;&amp; course.length &gt; 2
+                                         │
+                   ┌─────────────────────┼─────────────────────┐
+                   ▼                     ▼                     ▼
+         [#btn-ideas-deep]      [#btn-gen-sumario]     [Editor Fase 2]
+        suggestDeepThemes()     generateMatriz() +     generateSection() +
+       POST /api/gemini/...     Fiscal.auditMatriz()   Folha de Rosto ABNT</pre>
+
+        <h2>5. Contratos e Diretrizes Técnicas para Aprimoramento Backend</h2>
+
+        <div class="alert-box">
+            <strong>Achados de Auditoria Estática no Código Atual (Para Evolução Futura):</strong>
+            <ol style="margin-top:6px; margin-bottom:0;">
+                <li><strong>Unificação de <code>.trim()</code>:</strong> Alinhar <code>index.tsx:910</code> com <code>index.tsx:345</code> usando <code>state.course.trim().length &gt;= 2</code> para rejeitar espaços vazios e aceitar siglas legítimas.</li>
+                <li><strong>Hidratação Visual no Boot (F5):</strong> Em <code>StorageService.load()</code> (<code>StorageService.ts:11</code>), espelhar <code>app.state.course</code> em <code>app.els.course.value</code> assim como já ocorre em <code>loadFromLibrary()</code> (<code>index.tsx:1121</code>).</li>
+                <li><strong>Escape HTML na Folha de Rosto:</strong> Sanitizar <code>this.state.course</code> antes da interpolação em <code>innerHTML</code> (<code>index.tsx:770</code>).</li>
+                <li><strong>Defesa contra Prompt Injection no Backend:</strong> Validar tamanho (<code>2..120</code> chars) e padrão alfanumérico de <code>course</code> em <code>server.ts</code> antes de enviar ao modelo <code>gemini-3-flash-preview</code>.</li>
+            </ol>
+        </div>
+
+        <pre>{
+  "unit_code": "F1M1E1e1",
+  "field": "course",
+  "server_endpoint": "POST /api/gemini/generate",
+  "model": "gemini-3-flash-preview",
+  "validation_contract": {
+    "type": "string",
+    "trim": true,
+    "minLength": 2,
+    "maxLength": 120,
+    "pattern": "^[A-Za-zÀ-ÖØ-öø-ÿ0-9\\s\\-.,()/&amp;]+$"
+  }
+}</pre>
+
+        <div class="footer-nav">
+            <span class="btn btn-disabled"><i class="fas fa-chevron-left"></i> Anterior (Início)</span>
+            <a class="btn btn-back" href="00_indice_modulos.html"><i class="fas fa-th-large"></i> Índice Central</a>
+            <span class="btn btn-disabled">Próximo: F1M1E2e1 (Aguardando) <i class="fas fa-chevron-right"></i></span>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "runId": "e4_sumario_abn_det_2026-11-19T03-26-04-384Z_xaq2",
+  "timestamp": "2026-11-19T03:26:04.384Z",
+  "stageId": "etapa_4_sumario_abnt",
+  "stageLabel": "Etapa 4 · Sumário, MPL & ABNT",
+  "mode": "deterministico",
+  "sourceMode": "projeto_atual",
+  "durationMs": 3,
+  "status": "APROVADO",
+  "apiCallsMade": 0,
+  "modelUsed": null,
+  "expectedSummary": "Audita o Sumário ativo ou o benchmark real OPT-01: parse, paridade 1:1 de capítulos, fórmulas MPL, caixa Quadro 17, paginação e fidelidade às seções.",
+  "actualSummary": "Todos os 9 critérios aprovados sem desvios.",
+  "summaryStats": {
+    "totalChecks": 9,
+    "passedCount": 9,
+    "deviationCount": 0,
+    "criticalCount": 0
+  },
+  "inputsSnapshot": {
+    "sourceMode": "projeto_atual",
+    "course": "Pedagogia",
+    "theme": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+    "pages": 16,
+    "docFont": "Times New Roman",
+    "targetSubchaptersCalculated": 8,
+    "objetivosCount": 3
+  },
+  "checks": [
+    {
+      "code": "E4-PARSE-LINHA",
+      "label": "Integridade do parser na mesma linha (parseChapters) e limpeza de saída bruta",
+      "category": "Parser Estrutural",
+      "expected": "Todos os capítulos parseados com número + título na mesma linha, sem marcadores HTML/Markdown brutos.",
+      "actual": "15 itens parseados; órfãos=0; contém HTML/Markdown bruto (** ou <center>)=NÃO.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Saída limpa e 100% parseada na mesma linha.",
+      "targetModule": "GenesisAI.ts / AcademicEngine.ts"
+    },
+    {
+      "code": "E4-PARIDADE-CAPITULOS",
+      "label": "Paridade 1:1 Objetivos Específicos <-> Capítulos Nível 1",
+      "category": "Estrutura Macro",
+      "expected": "Cap 1 INTRODUÇÃO, Desenvolvimento [2, 3, 4] (3 capítulos), Cap 5 CONCLUSÃO e REFERÊNCIAS sem número.",
+      "actual": "Intro=1, Dev=[2, 3, 4] (3), Conclusão=5, Ref=sem número.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Sequência numérica macro 100% alinhada aos objetivos específicos.",
+      "targetModule": "GenesisAI.ts / AcademicEngine.ts"
+    },
+    {
+      "code": "E4-MPL-FORMULAS",
+      "label": "Consistência Matemática MPL (calculateSubchapters x calculateVolume x GenesisAI)",
+      "category": "Matemática MPL",
+      "expected": "calculateSubchapters unificado com calculateVolume e GenesisAI.nameStructure usando totalPages real do projeto.",
+      "actual": "P=16 | Volume: I=2, D=13, C=1 | alvoSub=8 (=floor(13/1.5)=8) | P=16->8 subcaps | GenesisAI.totalPages=SIM.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Fórmulas MPL 100% unificadas via SystemConfig (8.5% / 7%) e GenesisAI.nameStructure parametrizado com totalPages=16 (plano=8 subcapítulos).",
+      "targetModule": "GenesisAI.ts / AcademicEngine.ts"
+    },
+    {
+      "code": "E4-SUBCAPITULOS-E-GEMEOS",
+      "label": "Alvo de Subcapítulos (TSAC) e Regra Anti-Gêmeos",
+      "category": "Distribuição TSAC",
+      "expected": "~8 subcapítulos (tolerância ±2) com quantidades assimétricas entre capítulos de desenvolvimento.",
+      "actual": "9 subcapítulos gerados (alvo=8, dif=1). Distribuição por capítulo: {\"2\":2,\"3\":3,\"4\":4} | Gêmeos=NÃO.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Quantidade de subcapítulos e assimetria entre capítulos atendem ao plano.",
+      "targetModule": "GenesisAI.ts"
+    },
+    {
+      "code": "E4-FIOCRUZ-Q17-CAIXA",
+      "label": "Quadro 17 Fiocruz — Caixa Alta vs Caixa Baixa nos Níveis 3, 4 e 5 (renderTOC)",
+      "category": "Norma ABNT / Fiocruz",
+      "expected": "Níveis 1 e 2: CAIXA ALTA. Níveis 3, 4 e 5: apenas 1ª letra maiúscula (Sentence case + siglas) no TOC renderizado, inclusive antes dos ':'.",
+      "actual": "4/4 seções de Nível 3+ renderizadas em caixa baixa (Sentence case) conforme Quadro 17.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "AcademicEngine.renderTOC normaliza Níveis 3–5 corretamente (2.1.1 -> \"O papel do mediador na leitura: interações em sala de aula\" | 3.2.1 -> \"Desafios da leitura na BNCC: impactos nos anos iniciais\").",
+      "targetModule": "AcademicEngine.ts / GenesisAI.ts"
+    },
+    {
+      "code": "E4-PIVOT-NUMERACAO",
+      "label": "Regra do Pivot (subtítulo minúsculo) e numeração sem ponto final",
+      "category": "Norma ABNT / Fiocruz",
+      "expected": "Subtítulo após ':' em minúsculo, sem palavra 'Capítulo' e sem ponto após último dígito.",
+      "actual": "Violações Pivot=0; Pontuação numérica=0",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Subtítulos e numeração progressiva limpos.",
+      "targetModule": "AcademicEngine.ts"
+    },
+    {
+      "code": "E4-PAGINACAO-VIRTUAL",
+      "label": "Sequência de Paginação Virtual (repaginate protegido por AGENTS_md)",
+      "category": "Paginação Física",
+      "expected": "Ordem crescente contínua de 1 até 16, capítulos Nível 1 em páginas distintas e REFERÊNCIAS na pág. 17.",
+      "actual": "Monotônica=SIM | Caps Nível 1 distintos=SIM (3,7,12) | REFERÊNCIAS pág=17 (subitens no mesmo intervalo=1).",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Paginação virtual monotônica e capítulos principais espaçados (3 -> 7 -> 12), preservando repaginate conforme AGENTS_md.",
+      "targetModule": "AcademicEngine.ts"
+    },
+    {
+      "code": "E4-FIDELIDADE-EXTRAPOLACAO",
+      "label": "Fidelidade à Matriz e detecção de subseções extrapoladas / subdetalhadas",
+      "category": "Coerência Semântica",
+      "expected": "Subseções derivadas diretamente dos objetivos confirmados, sem introduzir novos recortes (ex.: tecnologia, formação docente) nem subdetalhar capítulo.",
+      "actual": "Possíveis extrapolações=0; Capítulos com baixa densidade/cobertura=0.",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Todas as subseções permanecem dentro do vocabulário e recorte da matriz.",
+      "targetModule": "GenesisAI.ts"
+    },
+    {
+      "code": "E4-FISCAL-SUMARIO-CONTRATO",
+      "label": "Contrato de auditoria de Sumário (FiscalAgent.auditSummary)",
+      "category": "Auditoria Fiscal",
+      "expected": "FiscalAgent.auditSummary aceita matriz completa (objetivos_especificos) + targetSubchapters, valida paridade N+2, Quadro 17 e anti-extrapolação.",
+      "actual": "Paridade N=3=SIM | Anti-Extrapolação=SIM | Quadro 17=SIM",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Contrato de FiscalAgent.auditSummary atualizado para auditar paridade 1:1 dos objetivos específicos, Quadro 17 Fiocruz e anti-extrapolação.",
+      "targetModule": "FiscalAgent.ts / EditheMatrixBridge.ts"
+    }
+  ],
+  "rawOutput": {
+    "sumarioBruto": "1 INTRODUÇÃO\n2 MEDIAÇÃO DOCENTE: fundamentos e leitura na escola pública\n2.1 ALFABETIZAÇÃO E LETRAMENTO: bases conceituais da mediação\n2.1.1 O papel do mediador na leitura: interações em sala de aula\n3 DIFICULDADES DE LEITURA: barreiras nos anos iniciais\n3.1 DIAGNÓSTICO DE DIFICULDADES DE LEITURA: obstáculos na escola pública\n3.2 DESAFIOS DA ALFABETIZAÇÃO INICIAL: barreiras pedagógicas na leitura\n3.2.1 Desafios da leitura na BNCC: impactos nos anos iniciais\n4 PRÁTICAS MEDIADORAS: desenvolvimento da autonomia leitora\n4.1 ESTRATÉGIAS PEDAGÓGICAS DE MEDIAÇÃO: intervenções na leitura escolar\n4.1.1 Práticas de leitura mediada: diálogo e protagonismo leitor\n4.1.2 Estratégias de autonomia leitora: compreensão textual escolar\n4.2 AUTONOMIA DO LEITOR NA ESCOLA PÚBLICA: consolidação da aprendizagem\n5 CONCLUSÃO\nREFERÊNCIAS",
+    "htmlRenderizadoA4": "<div style=\"text-align:center; font-weight:bold; font-size:12pt; margin-bottom:1.5cm; font-family: Times New Roman, sans-serif; color: #000;\">SUMÁRIO</div>\n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            INTRODUÇÃO\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">1</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            MEDIAÇÃO DOCENTE: fundamentos e leitura na escola pública\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">3</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">2.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            ALFABETIZAÇÃO E LETRAMENTO: bases conceituais da mediação\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">5</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">2.1.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            O papel do mediador na leitura: interações em sala de aula\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">6</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">3</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            DIFICULDADES DE LEITURA: barreiras nos anos iniciais\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">7</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">3.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            DIAGNÓSTICO DE DIFICULDADES DE LEITURA: obstáculos na escola pública\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">9</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">3.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            DESAFIOS DA ALFABETIZAÇÃO INICIAL: barreiras pedagógicas na leitura\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">10</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">3.2.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            Desafios da leitura na BNCC: impactos nos anos iniciais\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">11</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            PRÁTICAS MEDIADORAS: desenvolvimento da autonomia leitora\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">12</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">4.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            ESTRATÉGIAS PEDAGÓGICAS DE MEDIAÇÃO: intervenções na leitura escolar\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">13</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.1.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            Práticas de leitura mediada: diálogo e protagonismo leitor\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">14</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.1.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            Estratégias de autonomia leitora: compreensão textual escolar\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">14</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">4.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            AUTONOMIA DO LEITOR NA ESCOLA PÚBLICA: consolidação da aprendizagem\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">15</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">5</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            CONCLUSÃO\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">16</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Times New Roman, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\"></div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            REFERÊNCIAS\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">17</div>\n                </div>\n            ",
+    "matrizUsada": {
+      "tema": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+      "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+      "objetivo_geral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+      "objetivos_especificos": [
+        "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+        "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+        "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+      ]
+    }
+  },
+  "errorMessage": null,
+  "linkedErrorRecordId": null
+}

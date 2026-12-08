@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 7</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="06_agente_search_rag.html">Anterior: Cap. 6</a> |
+            <a href="08_agente_fiscal_auditoria.html">Próximo: Cap. 8</a>
+        </div>
+
+        <h1>CAPÍTULO 7: WRITING AGENT - O REDATOR ACADÊMICO</h1>
+
+        <h2>7.1 O PAPEL DO WRITING AGENT</h2>
+        <p>O arquivo <code>src/services/WritingAgent.ts</code> é responsável por gerar "A Carne" do trabalho. Enquanto o <code>SearchAgent</code> busca o osso (a citação), o <code>WritingAgent</code> é instruído a redigir o texto acadêmico ao redor dessa citação, garantindo coesão e fluidez.</p>
+
+        <h2>7.2 INJEÇÃO DE CONTEXTO (PROMPT ENGINEERING)</h2>
+        <p>A função <code>compose(topic, citation, feedback)</code> recebe o tópico atual do sumário e o objeto de citação retornado pelo <code>SearchAgent</code>. O prompt (<code>WRITING_PROMPT_TEMPLATE</code>) é construído injetando essas variáveis diretamente nas instruções da IA:</p>
+        <div class="code-block">
+DADOS DE ENTRADA:
+1. CITAÇÃO OBRIGATÓRIA (O Verbo): "${citation.citation}"
+2. FONTE DA CITAÇÃO: ${citation.author_year}
+3. FEEDBACK DE CORREÇÃO: ${feedback ? feedback : "Nenhum."}
+
+REGRAS DE ESCRITA:
+- A citação deve ser integrada naturalmente ao texto.
+- O tom deve ser formal, impessoal e científico (3ª pessoa).
+- NÃO invente dados. Use apenas a retórica acadêmica para costurar a citação.
+        </div>
+        <p>Este é um exemplo clássico de <em>In-Context Learning</em>. A IA não precisa "saber" sobre o assunto; ela apenas precisa usar suas habilidades linguísticas para conectar a introdução do tópico à citação fornecida.</p>
+
+        <h2>7.3 CONTROLE DE TEMPERATURA</h2>
+        <p>Diferente do <code>GenesisAI</code> (que usa temperatura 0.2 para estrutura) e do <code>SearchAgent</code> (que usa 0.1 para busca exata), o <code>WritingAgent</code> é configurado com <code>temperature: 0.3</code>. Isso permite uma leve variação no vocabulário e na estrutura das frases, evitando que o texto final pareça robótico ou repetitivo, mas ainda mantendo a sobriedade exigida pela redação acadêmica.</p>
+
+        <h2>7.4 TRATAMENTO DE FALHAS (FALLBACK)</h2>
+        <p>Se o <code>SearchAgent</code> falhar em encontrar uma citação (retornando nulo), o <code>WritingAgent</code> possui um mecanismo de <em>fallback</em> simples na linha 33:</p>
+        <div class="code-block">
+if (!citation || !citation.citation) {
+    return `Texto gerado sobre ${topic} sem citação específica, aguardando revisão.`;
+}
+        </div>
+        <p>Isso impede que o sistema quebre completamente, mas resulta em um parágrafo inútil no documento final, evidenciando a dependência crítica entre os agentes.</p>
+    </div>
+</body>
+</html>

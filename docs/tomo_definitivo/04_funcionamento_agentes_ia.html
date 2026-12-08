@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 4</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 4: FUNCIONAMENTO DOS AGENTES DE IA E ORQUESTRAÇÃO</h1>
+
+        <h2>4.1 O ORQUESTRADOR (ORCHESTRATOR.TS)</h2>
+        <p>O sistema não utiliza uma única chamada de IA para fazer o trabalho inteiro. Ele divide o problema em partes menores, resolvidas por "Agentes" específicos. O <code>Orchestrator.ts</code> é o maestro dessa banda. Atualmente, ele funciona de forma síncrona e sequencial. Ele chama o Agente 1, espera a resposta; pega essa resposta, passa para o Agente 2, espera a resposta; e assim por diante. Todo esse processo ocorre no navegador do usuário, bloqueando a interface até que a cadeia inteira termine.</p>
+
+        <h2>4.2 GENESIS AI: ESTRUTURAÇÃO E TEMAS</h2>
+        <p>O <code>GenesisAI.ts</code> é o primeiro agente a entrar em ação. Sua responsabilidade é puramente estrutural. Quando o usuário pede sugestões de temas ou clica em "Gerar Estrutura", este agente se comunica com a API do Google Gemini. Ele recebe o tema e o número de páginas desejado e devolve exclusivamente o esqueleto do trabalho (Introdução, Capítulos, Conclusão), formatado em Markdown, sem escrever o conteúdo profundo dos textos.</p>
+
+        <h2>4.3 FISCAL AGENT: AUDITORIA E RIGOR</h2>
+        <p>O <code>FiscalAgent.ts</code> atua como um revisor implacável. Após a geração de qualquer bloco de texto, este agente é acionado. Ele recebe o texto gerado e um prompt rigoroso instruindo-o a procurar por coloquialismos, jargões não científicos, erros gramaticais e desvios das normas ABNT. Ele reescreve o trecho garantindo a "Harmonização" e o tom acadêmico impessoal (terceira pessoa do singular).</p>
+
+        <h2>4.4 SEARCH AGENT: ESCANEAMENTO BIBLIOGRÁFICO</h2>
+        <p>O <code>SearchAgent.ts</code> é responsável por embasar o texto. Antes do WritingAgent escrever um capítulo, o SearchAgent é invocado para "encontrar" referências bibliográficas relevantes para aquele tema específico. Atualmente, ele faz isso enviando um prompt ao Gemini pedindo que a IA liste livros e autores sobre o assunto, utilizando apenas o conhecimento interno (treinamento) do modelo de linguagem, sem acessar a internet ou bancos de dados externos em tempo real.</p>
+
+        <h2>4.5 WRITING AGENT: COMPOSIÇÃO TEXTUAL</h2>
+        <p>O <code>WritingAgent.ts</code> é o redator final. Ele recebe o esqueleto do capítulo (do GenesisAI), as referências bibliográficas (do SearchAgent) e as regras de estilo (do FiscalAgent). Com todas essas peças, ele compõe os parágrafos longos, inserindo citações diretas e indiretas no meio do texto, garantindo que o conteúdo atinja o volume necessário para preencher as páginas solicitadas pelo usuário.</p>
+
+        <h2>4.6 ENGENHARIA DE PROMPTS E RAG</h2>
+        <p>Para que esses agentes funcionem corretamente, o sistema utiliza a técnica de RAG (Retrieval-Augmented Generation) de forma estática. Existem arquivos na pasta <code>/rag/</code> (como <code>abnt_norms.ts</code> e <code>forbidden_terms.ts</code>) que contêm strings de texto gigantes. Essas strings são as "leis" do sistema. Antes de enviar qualquer pedido para o Gemini, o código concatena (junta) o pedido do usuário com essas leis, forçando a IA a obedecer às regras de formatação e restrição de vocabulário em todas as respostas.</p>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 4</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Lógica sequencial do Orchestrator documentada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Papel individual de cada um dos 4 Agentes detalhado.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Funcionamento da injeção de contexto (RAG estático) explicado.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Fluxo de dados entre os agentes mapeado.</div>
+        </div>
+    </div>
+</body>
+</html>

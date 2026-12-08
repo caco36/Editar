@@ -1,0 +1,76 @@
+{
+  "runId": "e1_identidade_det_2026-11-19T03-26-04-356Z_nj4d",
+  "timestamp": "2026-11-19T03:26:04.356Z",
+  "stageId": "etapa_1_identidade",
+  "stageLabel": "Etapa 1 · Identidade & Tema-E",
+  "mode": "deterministico",
+  "sourceMode": "benchmark_opt01",
+  "durationMs": 29,
+  "status": "APROVADO",
+  "apiCallsMade": 0,
+  "modelUsed": null,
+  "expectedSummary": "Audita curso (>= 2 caracteres), fonte (Arial 2300 / Times 2500), completude do Tema-E e integridade do vínculo EDITHE.",
+  "actualSummary": "Todos os 4 critérios aprovados sem desvios.",
+  "summaryStats": {
+    "totalChecks": 4,
+    "passedCount": 4,
+    "deviationCount": 0,
+    "criticalCount": 0
+  },
+  "inputsSnapshot": {
+    "sourceMode": "benchmark_opt01",
+    "course": "Pedagogia",
+    "effectiveCourse": "Pedagogia",
+    "docFont": "Arial",
+    "pages": 22,
+    "temaE": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais"
+  },
+  "checks": [
+    {
+      "code": "E1-COURSE-MIN",
+      "label": "Comprimento mínimo do Curso/Disciplina",
+      "category": "Identidade",
+      "expected": "Curso preenchido com >= 2 caracteres válidos (trim).",
+      "actual": "\"Pedagogia\" (len=9) · Curso efetivo: \"Pedagogia\"",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Curso atende à regra canônica AF1-DIV-001.",
+      "targetModule": "EditheMatrixBridge.ts"
+    },
+    {
+      "code": "E1-FONT-REND",
+      "label": "Consistência Fonte x Rendimento (chars/pág)",
+      "category": "Parametrização Física",
+      "expected": "Arial = 2300 | Times New Roman = 2500 (para Arial: 2300).",
+      "actual": "Arial -> 2300 caracteres/página",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Vínculo entre seletor tipográfico e cálculo volumétrico MPL.",
+      "targetModule": "AcademicEngine.ts"
+    },
+    {
+      "code": "E1-TEMA-E-BASE",
+      "label": "Completude da Base Metodológica Tema-E",
+      "category": "Base EDITHE",
+      "expected": "Tema delimitado, problema, objetivo geral e 3–5 objetivos específicos preenchidos.",
+      "actual": "Tema=\"Práticas de mediação docente frente às dificuldades de leitu\" | Objetivos=3",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Tema-E consolidado completo e pronto para derivar opções ou seguir direto.",
+      "targetModule": "EditheAgent.ts"
+    },
+    {
+      "code": "E1-PONTE-SYNC",
+      "label": "Estado da Ponte EDITHE (evaluateEditheLink)",
+      "category": "Integridade Ponte",
+      "expected": "EDITHE_SINCRONIZADO ou CAMINHO_DIRETO válido sem pendências ocultas.",
+      "actual": "mode=EDITHE_SINCRONIZADO",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Ponte íntegra com fingerprints consistentes.",
+      "targetModule": "EditheMatrixBridge.ts"
+    }
+  ],
+  "errorMessage": null,
+  "linkedErrorRecordId": null
+}

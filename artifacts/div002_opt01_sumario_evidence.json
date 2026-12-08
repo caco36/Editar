@@ -1,0 +1,418 @@
+{
+  "schemaVersion": "div002-opt01-sumario-v1",
+  "divergenceId": "DIV-002",
+  "scopeDescription": "Execução real única e controlada de GenesisAI.nameStructure para a OPT-01 confirmada do lote preservado (div002-v6), mantendo bloqueada a regeneração das 10 opções, preservando o Tema-E original intacto e sem executar generateMatriz.",
+  "startedAt": "2026-10-30T17:15:35.320Z",
+  "finishedAt": "2026-10-30T17:16:36.515Z",
+  "executionOutcome": "SUCCESS",
+  "executionError": null,
+  "avisosMetodologicos": {
+    "citacoesStatus": "SIMULADAS_MOCK",
+    "metodoColetaCitacoes": "SearchAgent.mockCollectCitations",
+    "declaracaoExpressa": "AVISO EXPRESSO: As citações coletadas pelo SearchAgent.mockCollectCitations e alocadas pelo Orchestrator.allocateCitations neste pipeline continuam SIMULADAS (MOCK determinístico local, 0 chamadas à IA). Este teste NÃO valida busca bibliográfica real nem pareamento real de referências acadêmicas."
+  },
+  "governancaLimites": {
+    "modeloSolicitado": "gemini-3-flash-preview",
+    "modeloEfetivo": "gemini-3-flash-preview",
+    "tetoTentativasProvedor": 1,
+    "requisicoesHttpEnviadas": 1,
+    "tentativasInternasProvedor": 1,
+    "fallbackPermitido": false,
+    "repeticaoAutomaticaPermitida": false,
+    "strictTestSingleAttemptConfirmadoPeloServidor": true,
+    "fromServerCache": false,
+    "generateMatrizExecucoes": 0,
+    "nameStructureExecucoes": 1,
+    "regeneracao10OpcoesBloqueada": true
+  },
+  "preservacaoLoteETemaE": {
+    "lotePreservadoPath": "artifacts/div002_v6_sem02_evidence.json",
+    "lotePreservadoSha256Antes": "1248fbaa399b12b83deada8290bda554fdb3daeda724640228f4c6d8f92f2a51",
+    "lotePreservadoSha256Depois": "1248fbaa399b12b83deada8290bda554fdb3daeda724640228f4c6d8f92f2a51",
+    "lotePreservadoIntacto": true,
+    "temaEOriginalPreservadoEmConsolidatedBase": {
+      "contextoAcademico": "Pedagogia",
+      "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+      "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+      "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+      "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+      "objetivosEspecificos": [
+        "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+        "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+        "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+      ],
+      "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+      "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+    },
+    "temaEFingerprintAntes": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+    "temaEFingerprintDepois": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+    "temaEIntacto": true
+  },
+  "entradaEfetivamenteEnviada": {
+    "curso": "Pedagogia",
+    "paginasTotais": 22,
+    "numSubcapitulosCalculado": 12,
+    "fonteDocumento": "Arial",
+    "opcaoConfirmada": {
+      "id": "OPT-01",
+      "titulo": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+      "descricaoVariacao": "Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.",
+      "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+      "objetivoGeral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+      "objetivosEspecificos": [
+        "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+        "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+        "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+      ],
+      "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+      "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}"
+    },
+    "matrizEntregueAoNameStructure": {
+      "tema": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+      "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+      "objetivo_geral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+      "objetivos_especificos": [
+        "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+        "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+        "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+      ]
+    },
+    "correspondenciaLiteral1Para1": {
+      "temaIgualTituloOpt01": true,
+      "problemaIgualOpt01": true,
+      "objetivoGeralIgualOpt01": true,
+      "objetivosEspecificosIguaisEOrdenadosOpt01": true
+    },
+    "rastreabilidadeEdithe": {
+      "origem": "OPCAO_PESQUISA_CONFIRMADA",
+      "originTemaETitle": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+      "originTemaEBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+      "confirmedOptionId": "OPT-01",
+      "confirmedOptionFingerprint": "optfp1:62ce7b57:[\"OPT-01\",\"MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública\",\"Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?\",\"Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.\",[\"Definir os conceitos de mediação e alfabetização na perspectiva pedagógica\",\"Identificar dificuldades de leitura recorrentes no contexto da escola pública\",\"Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora\"],\"fp1:67941cdb:[\\\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\\\",\\\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\\\",[\\\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\\\",\\\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\\\",\\\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\\\"]]\"]",
+      "confirmedBaseFingerprint": "fp1:a393c70f:[\"Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?\",\"Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.\",[\"Definir os conceitos de mediação e alfabetização na perspectiva pedagógica\",\"Identificar dificuldades de leitura recorrentes no contexto da escola pública\",\"Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora\"]]",
+      "preservaElementosOriginais": false
+    },
+    "auditoriaFiscalMatriz": {
+      "status": "DEFERIDO",
+      "score": 100,
+      "feedback": "Matriz Metodológica validada com sucesso. Objetivos específicos dentro da regra (3 a 5)."
+    },
+    "citacoesSimuladasColetadasNoPipeline": {
+      "natureza": "SIMULADAS_MOCK_LOCAL",
+      "enviadasAoPromptDeNameStructure": false,
+      "itensMock": [
+        {
+          "id": 1,
+          "text": "O marketing moderno exige adaptação constante.",
+          "author": "KOTLER",
+          "year": 2017,
+          "page": 45,
+          "type": "indireta"
+        },
+        {
+          "id": 2,
+          "text": "A estratégia competitiva baseia-se em diferenciação.",
+          "author": "PORTER",
+          "year": 2008,
+          "page": 112,
+          "type": "indireta"
+        },
+        {
+          "id": 3,
+          "text": "A inovação disruptiva transforma mercados estabelecidos, criando novas redes de valor e desestabilizando líderes.",
+          "author": "CHRISTENSEN",
+          "year": 2011,
+          "page": 89,
+          "type": "direta_longa"
+        },
+        {
+          "id": 4,
+          "text": "O comportamento do consumidor é influenciado por fatores culturais e sociais.",
+          "author": "SOLOMON",
+          "year": 2016,
+          "page": 23,
+          "type": "indireta"
+        },
+        {
+          "id": 5,
+          "text": "A gestão do conhecimento é o pilar da vantagem competitiva sustentável nas organizações do século XXI.",
+          "author": "NONAKA",
+          "year": 2008,
+          "page": 56,
+          "type": "direta_longa"
+        }
+      ]
+    },
+    "requisicaoAoProvedor": {
+      "endpointUrl": "http://127.0.0.1:3000/api/gemini/generate",
+      "headersEnviadosSemCredenciais": {
+        "Content-Type": "application/json",
+        "x-div002-strict-test-mode": "1"
+      },
+      "model": "gemini-3-flash-preview",
+      "config": {
+        "temperature": 0.3
+      },
+      "promptCompleto": "\n        ATUE COMO UM ESPECIALISTA EM NORMALIZAÇÃO ACADÊMICA DA FIOCRUZ.\n        USE O CONTEXTO ABAIXO PARA GERAR UM SUMÁRIO PERFEITO.\n\n        --- INÍCIO DO CONTEXTO RAG ---\n        \nVOCÊ DEVE SEGUIR ESTRITAMENTE AS REGRAS ABAIXO EXTRAÍDAS DO MANUAL DA FIOCRUZ:\n\n1. ESTRUTURA OBRIGATÓRIA (SEQUÊNCIA):\n   - Elementos Pré-Textuais (NÃO NUMERADOS): Capa, Folha de Rosto, Folha de Aprovação, Resumo, Abstract, Sumário.\n   - Elementos Textuais (NUMERADOS):\n     1 INTRODUÇÃO\n     2 DESENVOLVIMENTO (Dividido em seções com títulos temáticos)\n     [Última Seção Numerada] CONCLUSÃO (ou CONSIDERAÇÕES FINAIS)\n   - Elementos Pós-Textuais (NÃO NUMERADOS): REFERÊNCIAS.\n\n2. REGRAS DE FORMATAÇÃO DE TÍTULOS (SISTEMA DE NUMERAÇÃO PROGRESSIVA - QUADRO 17):\n   - SEÇÃO PRIMÁRIA (Ex: 1 TÍTULO): Letras MAIÚSCULAS e NEGRITO.\n   - SEÇÃO SECUNDÁRIA (Ex: 1.1 TÍTULO): Letras MAIÚSCULAS e SEM NEGRITO (Estilo Normal).\n   - SEÇÃO TERCIÁRIA (Ex: 1.1.1 Título): Apenas primeira letra maiúscula (e nomes próprios) e NEGRITO.\n   - SEÇÃO QUATERNÁRIA (Ex: 1.1.1.1 Título): Apenas primeira letra maiúscula e SEM NEGRITO (Estilo Normal).\n   - SEÇÃO QUINÁRIA (Ex: 1.1.1.1.1 Título): Apenas primeira letra maiúscula e ITÁLICO.\n\n3. REGRA DO PIVOT (TÍTULOS):\n   - Use o formato \"TÍTULO PRINCIPAL: subtítulo\" (dois pontos para separar o TÍTULO EM CAIXA ALTA, com \"dois pontos\" \":\" e sub-título com um espaço do \"dois pontos\" \":\").\n   - Não use a palavra \"CAPÍTULO\" antes do número.\n\n4. REGRAS ESPECÍFICAS DO SUMÁRIO:\n   - A palavra \"SUMÁRIO\" deve ser centralizada.\n   - Os elementos pré-textuais NÃO aparecem no sumário.\n   - A numeração começa na Introdução.\n   - As Referências aparecem no sumário sem numeração.\n\n        --- FIM DO CONTEXTO RAG ---\n\n        TAREFA: \n        Crie o Sumário de um TCC baseado nesta Matriz Metodológica:\n        {\"tema\":\"MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública\",\"problema\":\"Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?\",\"objetivo_geral\":\"Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.\",\"objetivos_especificos\":[\"Definir os conceitos de mediação e alfabetização na perspectiva pedagógica\",\"Identificar dificuldades de leitura recorrentes no contexto da escola pública\",\"Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora\"]}\n        \n        REQUISITOS DE CRIAÇÃO (ESTRITOS):\n        1. Retorne APENAS o texto do conteúdo do sumário, um item por linha. CADA item do sumário DEVE estar em uma ÚNICA linha, contendo o número e o título (Ex: \"2 TÍTULO: subtítulo\"). NUNCA quebre a linha entre o número e o título.\n        2. A Introdução é o Capítulo 1. A Conclusão é o último capítulo numerado. Inclua REFERÊNCIAS no final (sem número).\n        3. O Desenvolvimento deve ser dividido em Capítulos Principais (Nível 1) baseados nos Objetivos Específicos da Matriz.\n        4. Você DEVE criar aproximadamente 12 subcapítulos no total (Nível 2 e Nível 3), distribuídos entre os capítulos de desenvolvimento.\n        5. ASSIMETRIA E PROFUNDIDADE (MANDATÓRIO): Você DEVE criar uma estrutura profunda e variada. NUNCA crie capítulos com a mesma quantidade de subseções (evite o efeito \"gêmeos\").\n           - Crie seções de Nível 2 (Ex: 2.1) e Nível 3 (Ex: 2.1.1).\n           - Exemplo de variação obrigatória:\n             * Capítulo 2: 3 seções secundárias (2.1, 2.2, 2.3) e algumas terciárias (2.2.1, 2.2.2).\n             * Capítulo 3: 1 seção secundária (3.1).\n             * Capítulo 4: 2 seções secundárias (4.1, 4.2) e terciárias (4.1.1, 4.1.2, 4.1.3).\n        6. REGRA DO PIVOT (MANDATÓRIO):\n           - Use o formato \"TÍTULO PRINCIPAL: subtítulo\". \n           - O título antes dos dois pontos deve ser TODO EM MAIÚSCULO.\n           - O subtítulo após os dois pontos deve ser todo em minúsculo.\n        7. NÃO inclua números de páginas. NÃO use a palavra \"Capítulo\" antes da numeração.\n        8. FIDELIDADE ESTRITA À MATRIZ RECEBIDA (MANDATÓRIO): Preserve integralmente o recorte do \"tema\", o \"problema\", o \"objetivo_geral\" e todos os \"objetivos_especificos\" exatamente na ordem fornecida na Matriz Metodológica acima. NUNCA substitua, inverta, omita nem invente novos objetivos específicos fora da matriz recebida.\n        "
+    }
+  },
+  "respostaRecebida": {
+    "httpStatus": 200,
+    "ok": true,
+    "rawText": "<center>SUMÁRIO</center>\n\n1 **INTRODUÇÃO**\n2 **MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica**\n2.1 CONCEITOS FUNDAMENTAIS: a mediação na educação\n2.2 ALFABETIZAÇÃO E LETRAMENTO: processos complementares\n**2.2.1 O PAPEL DO MEDIADOR: interações no processo de ensino**\n**2.2.2 TEORIAS DE APRENDIZAGEM: contribuições para a prática docente**\n3 **DIFICULDADES DE LEITURA: o contexto da escola pública**\n3.1 DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado\n**3.1.1 FATORES SOCIOECONÔMICOS: impactos na proficiência leitora**\n4 **PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora**\n4.1 ESTRATÉGIAS DIDÁTICAS: intervenções eficazes\n**4.1.1 CÍRCULOS DE LEITURA: o diálogo como ferramenta**\n**4.1.2 TECNOLOGIA NA ESCOLA: recursos para o engajamento**\n**4.1.3 AVALIAÇÃO FORMATIVA: o acompanhamento do progresso**\n4.2 AUTONOMIA DO LEITOR: o objetivo final da mediação\n**4.2.1 PROTAGONISMO DISCENTE: a construção do sentido**\n**4.2.2 FORMAÇÃO CONTINUADA: o preparo do docente mediador**\n5 **CONCLUSÃO**\n**REFERÊNCIAS**",
+    "trimmedText": "<center>SUMÁRIO</center>\n\n1 **INTRODUÇÃO**\n2 **MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica**\n2.1 CONCEITOS FUNDAMENTAIS: a mediação na educação\n2.2 ALFABETIZAÇÃO E LETRAMENTO: processos complementares\n**2.2.1 O PAPEL DO MEDIADOR: interações no processo de ensino**\n**2.2.2 TEORIAS DE APRENDIZAGEM: contribuições para a prática docente**\n3 **DIFICULDADES DE LEITURA: o contexto da escola pública**\n3.1 DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado\n**3.1.1 FATORES SOCIOECONÔMICOS: impactos na proficiência leitora**\n4 **PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora**\n4.1 ESTRATÉGIAS DIDÁTICAS: intervenções eficazes\n**4.1.1 CÍRCULOS DE LEITURA: o diálogo como ferramenta**\n**4.1.2 TECNOLOGIA NA ESCOLA: recursos para o engajamento**\n**4.1.3 AVALIAÇÃO FORMATIVA: o acompanhamento do progresso**\n4.2 AUTONOMIA DO LEITOR: o objetivo final da mediação\n**4.2.1 PROTAGONISMO DISCENTE: a construção do sentido**\n**4.2.2 FORMAÇÃO CONTINUADA: o preparo do docente mediador**\n5 **CONCLUSÃO**\n**REFERÊNCIAS**",
+    "errorMessage": null,
+    "meta": {
+      "requestedModel": "gemini-3-flash-preview",
+      "effectiveModel": "gemini-3-flash-preview",
+      "fromServerCache": false,
+      "strictTestSingleAttempt": true,
+      "internalAttempts": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 58951,
+          "finishReason": "STOP"
+        }
+      ]
+    }
+  },
+  "sumarioFinalRenderizado": {
+    "sumarioBrutoArmazenadoEmState": "<center>SUMÁRIO</center>\n\n1 **INTRODUÇÃO**\n2 **MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica**\n2.1 CONCEITOS FUNDAMENTAIS: a mediação na educação\n2.2 ALFABETIZAÇÃO E LETRAMENTO: processos complementares\n**2.2.1 O PAPEL DO MEDIADOR: interações no processo de ensino**\n**2.2.2 TEORIAS DE APRENDIZAGEM: contribuições para a prática docente**\n3 **DIFICULDADES DE LEITURA: o contexto da escola pública**\n3.1 DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado\n**3.1.1 FATORES SOCIOECONÔMICOS: impactos na proficiência leitora**\n4 **PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora**\n4.1 ESTRATÉGIAS DIDÁTICAS: intervenções eficazes\n**4.1.1 CÍRCULOS DE LEITURA: o diálogo como ferramenta**\n**4.1.2 TECNOLOGIA NA ESCOLA: recursos para o engajamento**\n**4.1.3 AVALIAÇÃO FORMATIVA: o acompanhamento do progresso**\n4.2 AUTONOMIA DO LEITOR: o objetivo final da mediação\n**4.2.1 PROTAGONISMO DISCENTE: a construção do sentido**\n**4.2.2 FORMAÇÃO CONTINUADA: o preparo do docente mediador**\n5 **CONCLUSÃO**\n**REFERÊNCIAS**",
+    "totalCapitulosESubcapitulosParseados": 19,
+    "itensRepaginados": [
+      {
+        "number": "1",
+        "title": "INTRODUÇÃO",
+        "page": "1",
+        "level": 1
+      },
+      {
+        "number": "2",
+        "title": "MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica",
+        "page": "3",
+        "level": 1
+      },
+      {
+        "number": "2.1",
+        "title": "CONCEITOS FUNDAMENTAIS: a mediação na educação",
+        "page": "5",
+        "level": 2
+      },
+      {
+        "number": "2.2",
+        "title": "ALFABETIZAÇÃO E LETRAMENTO: processos complementares",
+        "page": "6",
+        "level": 2
+      },
+      {
+        "number": "2.2.1",
+        "title": "O PAPEL DO MEDIADOR: interações no processo de ensino",
+        "page": "7",
+        "level": 3
+      },
+      {
+        "number": "2.2.2",
+        "title": "TEORIAS DE APRENDIZAGEM: contribuições para a prática docente",
+        "page": "8",
+        "level": 3
+      },
+      {
+        "number": "3",
+        "title": "DIFICULDADES DE LEITURA: o contexto da escola pública",
+        "page": "9",
+        "level": 1
+      },
+      {
+        "number": "3.1",
+        "title": "DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado",
+        "page": "10",
+        "level": 2
+      },
+      {
+        "number": "3.1.1",
+        "title": "FATORES SOCIOECONÔMICOS: impactos na proficiência leitora",
+        "page": "11",
+        "level": 3
+      },
+      {
+        "number": "4",
+        "title": "PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora",
+        "page": "12",
+        "level": 1
+      },
+      {
+        "number": "4.1",
+        "title": "ESTRATÉGIAS DIDÁTICAS: intervenções eficazes",
+        "page": "14",
+        "level": 2
+      },
+      {
+        "number": "4.1.1",
+        "title": "CÍRCULOS DE LEITURA: o diálogo como ferramenta",
+        "page": "15",
+        "level": 3
+      },
+      {
+        "number": "4.1.2",
+        "title": "TECNOLOGIA NA ESCOLA: recursos para o engajamento",
+        "page": "15",
+        "level": 3
+      },
+      {
+        "number": "4.1.3",
+        "title": "AVALIAÇÃO FORMATIVA: o acompanhamento do progresso",
+        "page": "16",
+        "level": 3
+      },
+      {
+        "number": "4.2",
+        "title": "AUTONOMIA DO LEITOR: o objetivo final da mediação",
+        "page": "17",
+        "level": 2
+      },
+      {
+        "number": "4.2.1",
+        "title": "PROTAGONISMO DISCENTE: a construção do sentido",
+        "page": "18",
+        "level": 3
+      },
+      {
+        "number": "4.2.2",
+        "title": "FORMAÇÃO CONTINUADA: o preparo do docente mediador",
+        "page": "19",
+        "level": 3
+      },
+      {
+        "number": "5",
+        "title": "CONCLUSÃO",
+        "page": "21",
+        "level": 1
+      },
+      {
+        "number": "",
+        "title": "REFERÊNCIAS",
+        "page": "23",
+        "level": 0
+      }
+    ],
+    "linhasFormatadasComPaginacao": [
+      {
+        "numero": "1",
+        "nivel": 1,
+        "titulo": "INTRODUÇÃO",
+        "paginaInicialCalculada": "1"
+      },
+      {
+        "numero": "2",
+        "nivel": 1,
+        "titulo": "MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica",
+        "paginaInicialCalculada": "3"
+      },
+      {
+        "numero": "2.1",
+        "nivel": 2,
+        "titulo": "CONCEITOS FUNDAMENTAIS: a mediação na educação",
+        "paginaInicialCalculada": "5"
+      },
+      {
+        "numero": "2.2",
+        "nivel": 2,
+        "titulo": "ALFABETIZAÇÃO E LETRAMENTO: processos complementares",
+        "paginaInicialCalculada": "6"
+      },
+      {
+        "numero": "2.2.1",
+        "nivel": 3,
+        "titulo": "O PAPEL DO MEDIADOR: interações no processo de ensino",
+        "paginaInicialCalculada": "7"
+      },
+      {
+        "numero": "2.2.2",
+        "nivel": 3,
+        "titulo": "TEORIAS DE APRENDIZAGEM: contribuições para a prática docente",
+        "paginaInicialCalculada": "8"
+      },
+      {
+        "numero": "3",
+        "nivel": 1,
+        "titulo": "DIFICULDADES DE LEITURA: o contexto da escola pública",
+        "paginaInicialCalculada": "9"
+      },
+      {
+        "numero": "3.1",
+        "nivel": 2,
+        "titulo": "DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado",
+        "paginaInicialCalculada": "10"
+      },
+      {
+        "numero": "3.1.1",
+        "nivel": 3,
+        "titulo": "FATORES SOCIOECONÔMICOS: impactos na proficiência leitora",
+        "paginaInicialCalculada": "11"
+      },
+      {
+        "numero": "4",
+        "nivel": 1,
+        "titulo": "PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora",
+        "paginaInicialCalculada": "12"
+      },
+      {
+        "numero": "4.1",
+        "nivel": 2,
+        "titulo": "ESTRATÉGIAS DIDÁTICAS: intervenções eficazes",
+        "paginaInicialCalculada": "14"
+      },
+      {
+        "numero": "4.1.1",
+        "nivel": 3,
+        "titulo": "CÍRCULOS DE LEITURA: o diálogo como ferramenta",
+        "paginaInicialCalculada": "15"
+      },
+      {
+        "numero": "4.1.2",
+        "nivel": 3,
+        "titulo": "TECNOLOGIA NA ESCOLA: recursos para o engajamento",
+        "paginaInicialCalculada": "15"
+      },
+      {
+        "numero": "4.1.3",
+        "nivel": 3,
+        "titulo": "AVALIAÇÃO FORMATIVA: o acompanhamento do progresso",
+        "paginaInicialCalculada": "16"
+      },
+      {
+        "numero": "4.2",
+        "nivel": 2,
+        "titulo": "AUTONOMIA DO LEITOR: o objetivo final da mediação",
+        "paginaInicialCalculada": "17"
+      },
+      {
+        "numero": "4.2.1",
+        "nivel": 3,
+        "titulo": "PROTAGONISMO DISCENTE: a construção do sentido",
+        "paginaInicialCalculada": "18"
+      },
+      {
+        "numero": "4.2.2",
+        "nivel": 3,
+        "titulo": "FORMAÇÃO CONTINUADA: o preparo do docente mediador",
+        "paginaInicialCalculada": "19"
+      },
+      {
+        "numero": "5",
+        "nivel": 1,
+        "titulo": "CONCLUSÃO",
+        "paginaInicialCalculada": "21"
+      },
+      {
+        "numero": "",
+        "nivel": 0,
+        "titulo": "REFERÊNCIAS",
+        "paginaInicialCalculada": "23"
+      }
+    ],
+    "htmlRenderizadoA4": "<div style=\"text-align:center; font-weight:bold; font-size:12pt; margin-bottom:1.5cm; font-family: Arial, sans-serif; color: #000;\">SUMÁRIO</div>\n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            INTRODUÇÃO\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">1</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            MEDIAÇÃO E ALFABETIZAÇÃO: a perspectiva pedagógica\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">3</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">2.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            CONCEITOS FUNDAMENTAIS: a mediação na educação\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">5</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">2.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            ALFABETIZAÇÃO E LETRAMENTO: processos complementares\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">6</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">2.2.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            O PAPEL DO MEDIADOR: interações no processo de ensino\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">7</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">2.2.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            TEORIAS DE APRENDIZAGEM: contribuições para a prática docente\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">8</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">3</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            DIFICULDADES DE LEITURA: o contexto da escola pública\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">9</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">3.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            DIAGNÓSTICO EDUCACIONAL: barreiras no aprendizado\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">10</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">3.1.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            FATORES SOCIOECONÔMICOS: impactos na proficiência leitora\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">11</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            PRÁTICAS MEDIADORAS: o desenvolvimento da autonomia leitora\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">12</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">4.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            ESTRATÉGIAS DIDÁTICAS: intervenções eficazes\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">14</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.1.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            CÍRCULOS DE LEITURA: o diálogo como ferramenta\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">15</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.1.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            TECNOLOGIA NA ESCOLA: recursos para o engajamento\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">15</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.1.3</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            AVALIAÇÃO FORMATIVA: o acompanhamento do progresso\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">16</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:normal; font-style:normal; align-self:start;\">4.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:normal; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            AUTONOMIA DO LEITOR: o objetivo final da mediação\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">17</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.2.1</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            PROTAGONISMO DISCENTE: a construção do sentido\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">18</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">4.2.2</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            FORMAÇÃO CONTINUADA: o preparo do docente mediador\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">19</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\">5</div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            CONCLUSÃO\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">21</div>\n                </div>\n            \n                <div style=\"display:grid; grid-template-columns: 48px 1fr 35px; gap:4px; margin-bottom:6px; font-size:12pt; font-family: Arial, sans-serif; color: #000; line-height: 1.2;\">\n                    \n                    <div style=\"font-weight:bold; font-style:normal; align-self:start;\"></div>\n                    \n                    <div style=\"position:relative; overflow:hidden; font-weight:bold; text-transform:none; font-style:normal; align-self:end; width:100%;\">\n                        <div style=\"position:absolute; bottom:4px; width:100%; border-bottom:1px dotted #000; z-index:1;\"></div>\n                        <span style=\"background:#fff; position:relative; z-index:2; padding-right:4px; line-height:1.2; display: inline;\">\n                            REFERÊNCIAS\n                        </span>\n                    </div>\n\n                    <div style=\"align-self:end; justify-self:end; background:#fff; position:relative; z-index:2; padding-left:2px; font-weight:normal;\">23</div>\n                </div>\n            "
+  }
+}

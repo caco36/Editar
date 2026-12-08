@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>LIVRO 1: A Gênese e o Sumário</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 18pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 3px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; background-color: #f1f5f9; padding: 5px 5px 5px 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .highlight-box { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .comment { color: #64748b; font-style: italic; }
+        ul, ol { margin-bottom: 15px; }
+        li { margin-bottom: 8px; }
+        .dual-view { display: flex; gap: 20px; margin-bottom: 20px; }
+        .dual-view > div { flex: 1; padding: 15px; border-radius: 5px; }
+        .user-view { background-color: #eff6ff; border: 1px solid #bfdbfe; }
+        .machine-view { background-color: #f0fdf4; border: 1px solid #bbf7d0; }
+        .view-title { font-weight: bold; text-align: center; margin-bottom: 10px; text-transform: uppercase; font-size: 10pt; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Voltar ao Índice</a> |
+            <a href="livro2_busca_citacoes.html">Próximo: Livro 2</a>
+        </div>
+
+        <h1>LIVRO 1: A GÊNESE E O SUMÁRIO</h1>
+        <p style="text-align: center; font-style: italic; color: #64748b; margin-bottom: 30px;">Do Onboarding do Aluno até a Renderização Indestrutível do Sumário ABNT.</p>
+
+        <div class="disclaimer" style="background-color: #fffbeb; border-left: 4px solid #f59e0b; padding: 15px; margin-bottom: 30px; font-size: 11pt; color: #92400e;">
+            <strong><i class="fas fa-hard-hat"></i> NOTA DE ARQUITETURA (FASE DE CONSTRUÇÃO FRONTEND):</strong><br>
+            O sistema encontra-se atualmente na fase de construção e validação do Frontend. Funcionalidades que dependem de processamento pesado, integrações financeiras ou bancos de dados (como a Análise Metodológica Profunda e a Busca Real de Citações) estão operando em modo <strong>Mock (Simulação)</strong>. Estas funções são provisórias e deverão ser adaptadas e convertidas posteriormente para implementação em um backend robusto (ex: Firebase, Node.js). O sistema de problematização, em especial, está sendo mockado para permitir um estudo aprofundado da língua portuguesa e da metodologia científica antes da criação do prompt definitivo.
+        </div>
+
+        <h2>1. INTRODUÇÃO AO FLUXO</h2>
+        <p>Este livro documenta a primeira grande fase do aplicativo Editor Alfa. O objetivo desta fase é capturar a intenção do aluno, gerar uma estrutura acadêmica válida (o esqueleto do TCC), calcular a paginação e exibir um sumário perfeitamente alinhado. Veremos isso sob duas óticas simultâneas: o que o aluno vê e o que o código executa.</p>
+
+        <h2>2. PASSO 1 E 2: DISCIPLINA E A BIFURCAÇÃO DE TEMAS (PARETO 80/20)</h2>
+        <p>O sistema adota o Princípio de Pareto (80/20) para segmentar os usuários logo na entrada, oferecendo um funil de upsell (venda adicional) baseado na necessidade de profundidade do aluno.</p>
+        
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno digita o nome do curso (ex: "Pedagogia"). Em seguida, ele se depara com duas opções de jornada:</p>
+                <ul>
+                    <li><strong>Caminho Rápido (Grátis):</strong> Clica em "10 Temas Rápidos". O sistema exibe uma lista simples de 10 títulos. Ideal para quem quer velocidade.</li>
+                    <li><strong>Caminho Premium (+ R$ 5,00):</strong> Clica em "Análise Profunda". O sistema gera 3 a 5 "Cards de Análise", contendo o Título, o Problema de Pesquisa, a Justificativa e a Viabilidade Bibliográfica. Ideal para quem busca segurança metodológica.</li>
+                </ul>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>A interface possui dois botões distintos (<code>btn-ideas-fast</code> e <code>btn-ideas-premium</code>).</p>
+                <ul>
+                    <li>O botão rápido aciona <code>GenesisAI.suggest(course)</code>, que usa a API do Gemini com temperatura 0.3 para retornar um JSON Array estrito.</li>
+                    <li>O botão premium aciona uma função de aprofundamento (atualmente em Mock no frontend) que estrutura os dados metodológicos.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3>2.1 A Engenharia Tipográfica do Tema (Por que 34 a 84 caracteres?)</h3>
+        <p>O sistema impõe matematicamente que um tema ideal deve ter entre 34 e 84 caracteres (constantes <code>TEMA_MIN</code> e <code>TEMA_MAX</code> no <code>AcademicEngine.ts</code>). Mas de onde vieram esses números exatos? Eles não são arbitrários; nasceram do cruzamento entre a <strong>rigidez tipográfica da ABNT</strong> e a <strong>delimitação do escopo acadêmico</strong>.</p>
+        
+        <div class="highlight-box" style="border-left: 4px solid #3b82f6;">
+            <strong>O Limite Inferior (34 Caracteres): A Síndrome do Tema Genérico</strong>
+            <p>Na academia, um título muito curto (ex: "Saúde Pública no Brasil" - 24 caracteres) indica um escopo excessivamente amplo e impossível de ser defendido em 20 páginas. O limite mínimo de 34 caracteres força o <code>GenesisAI</code> a utilizar a "Regra do Pivot" (Tema Geral: Delimitação Específica). Isso obriga a geração de um título com profundidade de pesquisa, como "SAÚDE PÚBLICA NO BRASIL: Os impactos da telemedicina no SUS".</p>
+            
+            <br>
+            <strong>O Limite Superior (84 Caracteres): O Colapso da Capa ABNT</strong>
+            <p>O limite de 84 caracteres é uma restrição puramente espacial e geométrica. Uma folha A4 com margens ABNT (3cm esquerda/superior, 2cm direita/inferior) usando fonte Arial/Times tamanho 12pt em Caixa Alta e Negrito comporta cerca de 35 a 40 caracteres por linha. Um título de 84 caracteres ocupa, no máximo, 2 a 3 linhas elegantes.</p>
+            <p>Se o título ultrapassar muito esse limite (ex: 120 caracteres), ele quebra para 4 ou 5 linhas. Isso causa um "efeito cascata" destrutivo na Folha de Rosto: o bloco de texto de natureza do trabalho (que deve ficar alinhado no meio da página, com recuo de 8cm) é empurrado para baixo, esmagando o local e ano (cidade/2026) contra a margem inferior de 2cm, violando a norma da Fiocruz.</p>
+        </div>
+
+        <p>O prompt instrui a IA a obedecer esse intervalo. No entanto, LLMs (como o Gemini) são péssimos em contar caracteres exatos.</p>
+        <div class="highlight-box">
+            <strong>A Falha da IA e a Resiliência do Sistema:</strong>
+            <p>Se a IA falhar na contagem e gerar um tema com 95 caracteres, o frontend não rejeita a resposta (o que causaria lentidão na UX). <strong>Como o sistema se corrige?</strong> O motor de renderização do frontend (CSS) absorve o erro. Ao invés de truncar a string (o que destruiria o sentido da frase), o CSS permite que o texto quebre em múltiplas linhas, ajustando o <code>line-height</code> dinamicamente para tentar preservar ao máximo a geometria da página A4 virtual, evitando que o texto vaze para a próxima folha.</p>
+        </div>
+
+        <h2>3. PASSO 3: DEFINIÇÃO DE PÁGINAS E O PLANO BÁSICO</h2>
+
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno escolhe o tamanho do trabalho em um seletor que vai de 15 a 22 páginas.</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>O estado do React/Frontend salva a variável <code>this.state.pages</code>. Este número será a base para o cálculo matemático do <code>AcademicEngine</code>.</p>
+            </div>
+        </div>
+
+        <h3>3.1 A Estrutura do Plano Básico</h3>
+        <p>O sistema é programado para gerar <strong>apenas a estrutura obrigatória</strong> dentro desse limite de 15 a 22 páginas. O código injeta automaticamente:</p>
+        <ul>
+            <li>Capa (Página não numerada)</li>
+            <li>Folha de Rosto (Página não numerada)</li>
+            <li>Resumo (Página não numerada)</li>
+            <li>Sumário (Página não numerada)</li>
+            <li><strong>Introdução (Sempre inicia na Página 1)</strong></li>
+            <li>Desenvolvimento (Capítulos teóricos distribuídos matematicamente)</li>
+            <li><strong>Conclusão (Sempre fixada na penúltima página do escopo)</strong></li>
+            <li>Referências (Última página)</li>
+        </ul>
+        <p>Páginas não obrigatórias (Dedicatória, Agradecimentos, Anexos) são sumariamente ignoradas pelo motor de IA nesta fase.</p>
+
+        <h2>4. PASSO 4: GERAÇÃO DA ESTRUTURA (O ESQUELETO)</h2>
+
+        <div class="dual-view">
+            <div class="user-view">
+                <div class="view-title" style="color: #1d4ed8;">Perspectiva do Aluno</div>
+                <p>O aluno clica em "Gerar Estrutura" e vê uma tela de carregamento (Loading).</p>
+            </div>
+            <div class="machine-view">
+                <div class="view-title" style="color: #15803d;">Perspectiva da Máquina (Código)</div>
+                <p>A função <code>GenesisAI.generate()</code> é chamada. Mas ela não "adivinha" a ABNT. Ela recebe um contexto RAG estático antes de gerar o conteúdo.</p>
+            </div>
+        </div>
+
+        <h3>4.1 A Injeção de Contexto RAG (abnt_norms.ts)</h3>
+        <p>Para garantir que a IA obedeça às normas, o sistema utiliza uma técnica de RAG (Retrieval-Augmented Generation). O arquivo <code>rag/abnt_norms.ts</code> contém as regras exatas extraídas dos Quadros 4 e 17 do Manual da Fiocruz. Esse texto é injetado diretamente no prompt do <code>GenesisAI</code>:</p>
+        <div class="code-block">
+<span class="comment">// Trecho do abnt_norms.ts injetado no prompt</span>
+1. ESTRUTURA OBRIGATÓRIA (SEQUÊNCIA):
+   - Elementos Textuais (NUMERADOS): 1 INTRODUÇÃO, 2 DESENVOLVIMENTO...
+2. REGRAS DE FORMATAÇÃO DE TÍTULOS (QUADRO 17 FIOCRUZ):
+   - SEÇÃO PRIMÁRIA: Letras MAIÚSCULAS e NEGRITO.
+3. REGRA DO PIVOT: Use o formato "TÍTULO PRINCIPAL: subtítulo"
+        </div>
+        <p>O <code>GenesisAI</code> roda com <strong>Temperatura 0.2</strong> (baixíssima criatividade) para atuar como um robô burocrático e retornar apenas o Markdown estrutural.</p>
+
+        <h3>4.2 O Tribunal Acadêmico (FiscalAgent.ts)</h3>
+        <p>Mesmo com o RAG, o sistema não confia cegamente no GenesisAI. Antes de mostrar o sumário ao aluno, o texto passa por um "tribunal" invisível: o <code>FiscalAgent.ts</code>.</p>
+        
+        <div class="highlight-box" style="border-left: 4px solid #f59e0b;">
+            <strong>A Auditoria de Rigor Computado:</strong>
+            <p>O FiscalAgent lê variáveis globais de configuração (<code>SystemConfig.fiscalSensitivity</code> e <code>SystemConfig.rigorFiscal</code>). Se a sensibilidade for maior que 90, ele ativa o <strong>Rigor Extremo</strong>.</p>
+            <p>O prompt do FiscalAgent cruza o sumário gerado com o <code>FORBIDDEN_TERMS_CONTEXT</code> (uma Blacklist de palavras informais como "coisas", "legal", "bacana"). A instrução é clara:</p>
+            <div class="code-block">
+<span class="comment">// Instrução do FiscalAgent</span>
+O TEMA contém palavras da Blacklist? Algum título usa linguagem coloquial?
+Se SIM para qualquer um destes, INDEFIRA IMEDIATAMENTE.
+            </div>
+            <p>A IA Fiscal é forçada a retornar um JSON estrito contendo <code>status</code> (DEFERIDO/INDEFERIDO), <code>score</code>, e <code>feedback</code>. Se o status for <strong>INDEFERIDO</strong>, o código entra em um loop invisível, forçando o <code>GenesisAI</code> a gerar outro sumário até que o Fiscal aprove. Somente com o <code>DEFERIDO</code> o sistema avança para a sanitização.</p>
+        </div>
+
+        <h3>4.3 A Lavanderia de Texto (As 11 Operações de Sanitização)</h3>
+        <p>Você pode pensar que o texto gerado pela IA vai direto para a matemática, mas isso seria um desastre. A IA frequentemente "alucina" metadados, formatações indesejadas e paginações falsas. Para lidar com isso, o <code>AcademicEngine.ts</code> possui um pipeline de sanitização brutal (a função <code>parseChapters</code> e <code>clean</code>), que executa pelo menos 11 operações de correção em milissegundos antes de qualquer cálculo:</p>
+
+        <div class="highlight-box" style="border-left: 4px solid #ef4444;">
+            <strong>O Pipeline de Correção (Filtros e Regex):</strong>
+            <ol>
+                <li><strong>Remoção de Markdown (A função <code>clean</code>):</strong> A IA insiste em usar negritos e itálicos do Markdown. O código executa <code>.replace(/\*\*/g, '').replace(/#/g, '')</code> para arrancar todos os asteriscos, hashtags e sublinhados.</li>
+                <li><strong>Expurgo de Metadados ABNT:</strong> A IA às vezes tenta explicar o sumário. O código usa Regex <code>.replace(/\(ELEMENTO.*?\)/gi, '')</code> e <code>.replace(/\(PÓS-TEXTUAL.*?\)/gi, '')</code> para apagar textos como "(ELEMENTO OBRIGATÓRIO)" que a IA injeta indevidamente.</li>
+                <li><strong>Aniquilação de Paginação Falsa:</strong> A IA tenta adivinhar as páginas. O código usa <code>.replace(/PÁGINA\s*[\d\-\s]+/gi, '')</code> e <code>.replace(/\([\d\-\s]+\)/g, '')</code> para deletar qualquer tentativa da IA de dizer "Página 10-12".</li>
+                <li><strong>Remoção de Bullets:</strong> Se a IA usar listas (<code>-</code> ou <code>•</code>), o código corta isso no início da linha com <code>.replace(/^[-•]\s*/, '')</code>.</li>
+                <li><strong>A Regex Mestra de Extração:</strong> Após limpar o lixo, ele usa <code>/^([\d.]+)\s+(.*?)(?:\.{2,})?\s*(\d*)$/</code>. Isso separa perfeitamente o "Número do Capítulo" (grupo 1) do "Título" (grupo 2), ignorando completamente pontilhados (<code>\.{2,}</code>) e números no final da linha (grupo 3).</li>
+                <li><strong>Normalização de Subtítulos (Dois Pontos):</strong> A IA costuma errar o espaçamento em subtítulos. O código aplica <code>.replace(/\s+:\s+/g, ': ')</code>, transformando "Título : Subtítulo" no formato correto "Título: Subtítulo".</li>
+                <li><strong>Resgate de Conclusão Sem Número:</strong> Se a IA gerar "CONSIDERAÇÕES FINAIS" sem um número de capítulo, o código tem um <code>else if</code> específico para capturar essa string e forçá-la como Nível 1.</li>
+                <li><strong>Força Bruta nas Referências (Nível 0):</strong> A ABNT dita que "REFERÊNCIAS" não tem numeração. O código intercepta essa palavra e força <code>level: 0</code> e <code>number: ''</code>.</li>
+                <li><strong>Isolamento do Miolo (Filtro de Desenvolvimento):</strong> Antes de calcular as páginas, o código usa um <code>.filter</code> para excluir Introdução, Conclusão e Referências, garantindo que a matemática (vista na próxima seção) se aplique APENAS aos capítulos teóricos.</li>
+                <li><strong>Estilização ABNT por Nível (Quadro 17 Fiocruz):</strong> A função <code>getSectionStyle</code> mapeia a profundidade do capítulo (ex: 1.1.1 é nível 3) e aplica regras CSS estritas: Nível 1 (Negrito, Caixa Alta), Nível 2 (Normal, Caixa Alta), Nível 3 (Negrito, Caixa Baixa), Nível 4 (Normal, Caixa Baixa), Nível 5 (Itálico).</li>
+                <li><strong>Correção de Peso das Referências:</strong> Na hora de renderizar, o código tem um <code>if</code> específico: <code>if (ch.title.toUpperCase() === 'REFERÊNCIAS') { finalWeight = 'normal'; }</code>, sobrescrevendo a regra do Nível 1 para obedecer à norma exata.</li>
+            </ol>
+        </div>
+        <p>Sem essas 11 operações invisíveis, o sumário seria uma bagunça de asteriscos, páginas erradas e formatações inconsistentes. O sistema não confia na IA; ele a higieniza completamente.</p>
+
+        <h3>4.4 A Matemática da Paginação (A Fórmula do Intervalo P)</h3>
+        <p>Com o Markdown aprovado, o <code>AcademicEngine.ts</code> entra em ação. Aqui reside o coração matemático do sistema: as funções <code>calculateVolume(pages)</code> e <code>repaginate()</code>. O sistema não chuta as páginas; ele usa proporções exatas baseadas no intervalo <strong>P</strong> (Total de Páginas).</p>
+        
+        <div class="highlight-box" style="border-left: 4px solid #8b5cf6;">
+            <strong>1. O Cálculo de Volume Proporcional:</strong>
+            <p>O sistema primeiro trava o valor de P entre 15 e 22 (<code>Math.max(15, Math.min(22, pages))</code>). Em seguida, ele fatia esse total em três blocos usando porcentagens fixas:</p>
+            <ul>
+                <li><strong>Introdução:</strong> Recebe <strong>8,5%</strong> do total de páginas, arredondado para cima (<code>Math.ceil(P * 0.085)</code>). Ex: Em um TCC de 20 páginas, a introdução ganha 2 páginas (inicia na pág 1, vai até a 2).</li>
+                <li><strong>Conclusão:</strong> Recebe <strong>7%</strong> do que sobrou após tirar a introdução (<code>Math.ceil((P - introCount) * 0.07)</code>). Ex: Sobraram 18 páginas, 7% disso dá 2 páginas (inicia na pág 19, vai até a 20).</li>
+                <li><strong>Desenvolvimento (O Miolo):</strong> Fica com o resto exato da subtração (<code>P - (introCount + concCount)</code>). Ex: 20 - 4 = 16 páginas disponíveis para a teoria.</li>
+            </ul>
+        </div>
+
+        <div class="highlight-box" style="border-left: 4px solid #8b5cf6;">
+            <strong>2. A Repaginação Dinâmica (O Incremento):</strong>
+            <p>Com os blocos definidos, a função <code>repaginate()</code> distribui os capítulos de desenvolvimento dentro do seu bloco específico (ex: da página 3 até a 18). Como ela faz isso?</p>
+            <div class="code-block">
+const pageBudget = devEnd - currentVirtualPage; <span class="comment">// Ex: 16 páginas disponíveis</span>
+const incrementPerItem = Math.max(0.4, pageBudget / totalItems); <span class="comment">// Divide as páginas pelos tópicos</span>
+            </div>
+            <p><strong>A Regra de Ouro do Nível 1:</strong> O sistema divide as páginas disponíveis pelo número de tópicos gerados pela IA (<code>incrementPerItem</code>), garantindo um mínimo de 0.4 páginas por tópico. No entanto, há uma regra de formatação ABNT estrita no código:</p>
+            <div class="code-block">
+if (ch.level === 1 && currentVirtualPage > vol.intervals.development.start) {
+    currentVirtualPage = Math.ceil(currentVirtualPage);
+}
+            </div>
+            <p>Isso significa que Capítulos Principais (ex: "2 REVISÃO DE LITERATURA", nível 1) <strong>sempre</strong> são forçados a começar em uma página nova e inteira (usando <code>Math.ceil</code>), enquanto subcapítulos (ex: "2.1 Conceitos", nível 2) recebem frações matemáticas e podem começar no meio de uma página (usando <code>Math.floor</code> para exibição no sumário).</p>
+        </div>
+        
+        <p>O motor usa a Expressão Regular (Regex) <code>/^([\d.]+)\s+(.*?)(?:\.{2,})?\s*(\d*)$/</code> para extrair o número do capítulo e o título, e então aplica a matemática acima para gerar o número exato da página que aparecerá no sumário.</p>
+
+        <h3>4.5 A Quebra de Simetria (O Algoritmo Anti-Gêmeos vs. Box-Muller)</h3>
+        <p>Se a matemática do incremento fosse aplicada de forma pura, o sumário sofreria de um problema grave: a <strong>simetria visual perfeita</strong>. Todos os capítulos teriam exatamente a mesma quantidade de páginas (ex: Capítulo 1 com 4 páginas, Capítulo 2 com 4 páginas, Capítulo 3 com 4 páginas). Em design acadêmico, isso é um sinal claro de conteúdo gerado artificialmente. Para resolver isso, o sistema implementa o algoritmo "Anti-Gêmeos".</p>
+        
+        <div class="highlight-box" style="border-left: 4px solid #10b981;">
+            <strong>O Algoritmo Anti-Gêmeos (Determinístico)</strong>
+            <p>O sistema precisa criar uma variação de páginas para dar um aspecto orgânico e humano ao sumário, mas sem usar aleatoriedade pura (como <code>Math.random()</code>), que faria o sumário mudar de tamanho a cada clique, destruindo a confiança do usuário.</p>
+            <div class="code-block">
+<span class="comment">// A Geração da Semente (Seed) baseada no Título</span>
+const seed = (str: string) =&gt; {
+    let h = 0;
+    for (let i = 0; i &lt; str.length; i++) h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+    return Math.abs(h);
+};
+
+<span class="comment">// A Variação Matemática</span>
+let variation = 0;
+if (ch.level === 1) variation = (seed(ch.title) % 2);
+            </div>
+            <p><strong>Como funciona:</strong> A função <code>seed</code> transforma o texto do título em um número único (um Hash). Se o título for "Introdução", a seed pode ser 12345. O operador <code>% 2</code> (módulo) pega esse número e retorna o resto da divisão por 2, que só pode ser <strong>0 ou 1</strong>. O sistema então soma essa variação (0 ou 1) ao cálculo da página. Isso faz com que alguns capítulos "pulem" uma página extra, quebrando a simetria de forma 100% reprodutível e controlável.</p>
+        </div>
+
+        <div class="highlight-box" style="border-left: 4px solid #ef4444;">
+            <strong>Por que não usar o Método Box-Muller (Harmonizer Complexo)?</strong>
+            <p>Durante o desenvolvimento, cogitou-se usar a Transformada de Box-Muller, um algoritmo estatístico avançado que gera uma Distribuição Normal (Curva de Sino) usando <code>Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v)</code>. Embora excelente para simulações científicas, ele foi descartado por dois motivos:</p>
+            <ol>
+                <li><strong>Caos e Imprevisibilidade:</strong> Por depender de <code>Math.random()</code>, o Box-Muller faria com que o mesmo sumário mudasse de tamanho a cada renderização, criando uma sensação de instabilidade.</li>
+                <li><strong>Complexidade Desnecessária:</strong> O método Box-Muller aplica pesos exponenciais (1.0, 0.5, 0.25) e variações contínuas (ex: +0.045 páginas). O nosso método "Anti-Gêmeos" é um ilusionista elegante: ele finge ser aleatório para o usuário, mas por baixo dos panos é uma matemática rígida e simples (0 ou 1), garantindo que o layout nunca quebre de forma inesperada. Menos processamento, zero caos e fácil manutenção.</li>
+            </ol>
+        </div>
+
+        <h2>5. A RENDERIZAÇÃO INDESTRUTÍVEL DO SUMÁRIO</h2>
+        <p>Finalmente, o sistema precisa mostrar o sumário para o aluno aprovar. Aqui reside uma das soluções de engenharia mais brilhantes do frontend para lidar com falhas da IA.</p>
+        
+        <h3>5.1 O Problema</h3>
+        <p>Se a IA gerou um título de capítulo gigantesco (ex: "Contribuições de Piaget e Vygotsky para o desenvolvimento infantil"), um sumário tradicional em HTML quebraria, empurrando os pontilhados e o número da página para a linha de baixo, destruindo a formatação ABNT.</p>
+
+        <h3>5.2 A Solução: O Truque do CSS Grid</h3>
+        <p>A função <code>renderTOC</code> no <code>AcademicEngine.ts</code> não corta a string. Ela usa CSS avançado para absorver o erro.</p>
+        <div class="code-block">
+&lt;div style="display:grid; grid-template-columns: 48px 1fr 22px; align-items: end;"&gt;
+    &lt;div style="align-self:start;"&gt;${ch.number}&lt;/div&gt;
+    
+    &lt;div style="position:relative; overflow:hidden; width:100%;"&gt;
+        &lt;div style="position:absolute; bottom:5px; width:100%; border-bottom:1px dotted #000; z-index:1;"&gt;&lt;/div&gt;
+        &lt;span style="background:#fff; position:relative; z-index:2; padding-right:2px;"&gt;
+            ${displayTitle}
+        &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div style="align-self:end; background:#fff; position:relative; z-index:2;"&gt;${ch.page}&lt;/div&gt;
+&lt;/div&gt;
+        </div>
+        <p><strong>Como o código se auto-corrige visualmente:</strong></p>
+        <ol>
+            <li>O sumário é um Grid de 3 colunas. A coluna do meio (título) ocupa o espaço flexível (<code>1fr</code>).</li>
+            <li>A linha pontilhada não é texto, é uma borda inferior posicionada de forma absoluta no fundo (<code>bottom: 5px</code>) com <code>z-index: 1</code>.</li>
+            <li>O texto do título fica dentro de um <code>&lt;span&gt;</code> com fundo branco (<code>background: #fff</code>) e <code>z-index: 2</code> (por cima da linha).</li>
+            <li><strong>A Mágica:</strong> Se o título for longo e quebrar para a segunda linha, o fundo branco do texto <strong>cobre e esconde</strong> a linha pontilhada na linha de cima. A linha pontilhada só aparece no espaço vazio que sobra na última linha do texto. O número da página (coluna 3) fica perfeitamente alinhado embaixo (<code>align-self: end</code>).</li>
+        </ol>
+        <p>O aluno vê um sumário perfeito. Ele clica em "Aprovar Estrutura". Fim do Livro 1.</p>
+
+    </div>
+</body>
+</html>

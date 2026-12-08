@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "nextSeq": 1,
+  "categories": [
+    "Layout e Interface",
+    "Edithe e Fluxo",
+    "Estrutura ABNT e Paginação",
+    "Geração de Texto",
+    "Exportação PDF/DOCX",
+    "Outros"
+  ],
+  "items": [],
+  "undoStack": [],
+  "redoStack": [],
+  "updatedAt": "2026-11-20T13:58:00.000Z"
+}

@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": "div002-v6",
+  "metadados": {
+    "artifactPath": "artifacts/div002_test_evidence.json",
+    "mode": "all",
+    "status": "failed",
+    "startedAt": "2026-11-18T01:58:11.121Z",
+    "finishedAt": "2026-11-18T01:58:59.310Z",
+    "realAiCallsTotal": 3,
+    "strictModelOnly": "gemini-3-flash-preview",
+    "maxProviderAttemptsBudget": 5,
+    "backendRequestsTotal": 3,
+    "providerAttemptsTotal": 3,
+    "providerAttemptsBreakdown": {
+      "success": 2,
+      "emptyResponse": 0,
+      "error": 1
+    },
+    "blockedRequestsDueToBudget": 0,
+    "error": {
+      "name": "Error",
+      "message": "O serviço gratuito da IA está com alta demanda no momento. Aguarde alguns segundos e clique em \"Tentar novamente\".",
+      "stack": "Error: O serviço gratuito da IA está com alta demanda no momento. Aguarde alguns segundos e clique em \"Tentar novamente\".\n    at Object.generateContent (/app/applet/src/services/GeminiClient.ts:215:33)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async EditheAgent.auditThemesSemantics (/app/applet/src/services/EditheAgent.ts:4818:19)\n    at async EditheAgent.generateTenThemesFromBase (/app/applet/src/services/EditheAgent.ts:5519:35)\n    at async runSem02LiveGeneration (/app/applet/test_div002.ts:3340:23)\n    at async main (/app/applet/test_div002.ts:3443:25)"
+    }
+  },
+  "etapas": [
+    {
+      "stage": "DET-SUITE",
+      "status": "passed",
+      "startedAt": "2026-11-18T01:58:11.122Z",
+      "finishedAt": "2026-11-18T01:58:12.885Z",
+      "metadados": {
+        "mockOnly": true
+      },
+      "error": null
+    },
+    {
+      "stage": "DET-09c",
+      "status": "passed",
+      "startedAt": "2026-11-18T01:58:11.302Z",
+      "finishedAt": "2026-11-18T01:58:11.369Z",
+      "metadados": {
+        "mockOnly": true,
+        "totalMockCalls": 4,
+        "themesGenerationFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}"
+      },
+      "error": null
+    },
+    {
+      "stage": "SEM-01",
+      "status": "passed",
+      "startedAt": "2026-11-18T01:58:12.885Z",
+      "finishedAt": "2026-11-18T01:58:20.172Z",
+      "metadados": {
+        "candidateCount": 4,
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "realAiCalls": 1
+      },
+      "error": null
+    },
+    {
+      "stage": "SEM-02",
+      "status": "failed",
+      "startedAt": "2026-11-18T01:58:20.172Z",
+      "finishedAt": "2026-11-18T01:58:59.278Z",
+      "metadados": {
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "backendRequestsStage": 2,
+        "providerAttemptsStage": 2,
+        "opcoesFinais": null,
+        "approvedDetails": [],
+        "rejectedDetails": [],
+        "totalAiCalls": 2
+      },
+      "error": "O serviço gratuito da IA está com alta demanda no momento. Aguarde alguns segundos e clique em \"Tentar novamente\"."
+    }
+  ],
+  "registrosChamadas": [
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Orientador Metodológico Acadêmico do Editor Alfa.\nA orientadora EDITHE consolidou e o aluno CONFIRMOU o seguinte conjunto inicial de pesquisa (**Tema-E**):\n\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n- Registros Confirmados da Jornada: [{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]\n\nTAREFA ESTRITA:\nDesenvolva EXATAMENTE 10 opções de pesquisa distintas e úteis ao aluno a partir do Tema-E acima.\n\nREGRAS METODOLÓGICAS OBRIGATÓRIAS:\n1. DERIVAÇÃO A PARTIR DO TEMA-E COM VARIAÇÕES ÚTEIS DE ENFOQUE:\n   - As 10 opções devem partir do Tema-E e oferecer alternativas reais e úteis de enfoque ao aluno, com objeto e recorte compreensíveis e coerentes com a área acadêmica confirmada (\"Pedagogia\").\n   - NÃO é exigido que todo título contenha literalmente o nome da área/curso (\"Pedagogia\"), nem que todas as opções repitam literalmente os mesmos termos ou delimitadores do Tema-E; cada opção será avaliada pela compatibilidade com o contexto acadêmico confirmado, respeito às restrições do aluno e coerência interna como proposta de pesquisa.\n2. COERÊNCIA ENTRE TÍTULO, PROBLEMA E OBJETIVOS EM CADA OPÇÃO:\n   - Ajuste \"problema\", \"objetivoGeral\" e \"objetivosEspecificos\" sempre que a variação de enfoque da opção exigir, garantindo alinhamento rigoroso entre o título e os elementos metodológicos daquela opção.\n   - NÃO produza opções idênticas ou redundantes em relação à matriz original do Tema-E (a primeira opção NÃO deve ser simples cópia dos mesmos objetivos da matriz; apresente uma sistematização analítica clara ou lente teórica própria).\n   - Em cada opção, forneça entre 3 e 4 \"objetivosEspecificos\" ordenados logicamente (verbos no infinitivo) que operacionalizem o \"objetivoGeral\" e respondam ao \"problema\" daquela opção.\n3. RESPEITO À NATUREZA BIBLIOGRÁFICA E ÀS RESTRIÇÕES DO ALUNO:\n   - Respeite integralmente o Tipo/Nível do Trabalho e as Condições e Restrições confirmadas pelo aluno.\n   - Em pesquisas bibliográficas/documentais, prefira verbos condizentes com a análise da literatura (ex.: \"analisar a produção sobre\", \"sistematizar\", \"mapear\", \"discutir\", \"examinar\", \"identificar na literatura\"). Evite promessas de intervenção ou mensuração empírica direta de campo (ex.: \"avaliar impactos em sala de aula\", \"propor ferramentas in loco\", \"aplicar questionários\") sem que haja coleta de campo.\n4. VEDAÇÃO DE FALSAS ALTERNATIVAS POR TROCA DE ORDEM DE PALAVRAS:\n   - NÃO apresente simples trocas superficiais na ordem das mesmas palavras no título como se fossem pesquisas diferentes. Cada uma das 10 opções deve apresentar construção e enfoque próprios e distinguíveis.\n\nREGRAS FORMAIS OBRIGATÓRIAS PARA O CAMPO \"titulo\" DE CADA OPÇÃO:\n1. Formato obrigatório com dois-pontos: \"TÍTULO PRINCIPAL: subtítulo delimitado\".\n2. Tudo ANTES dos dois-pontos (:) DEVE estar em LETRAS MAIÚSCULAS.\n3. Após os dois-pontos (:), use letras minúsculas para palavras comuns, PRESERVANDO maiúsculas em siglas (ex.: BNCC, SUS, LGPD) e nomes próprios (ex.: Brasil).\n4. Comprimento total estrito (contando letras, espaços e pontuação) entre 34 e 84 caracteres — sem cortes telegráficos nem preenchimentos genéricos artificiais.\n5. Em \"descricaoVariacao\", explique de forma clara e objetiva (1 a 2 frases) qual enfoque esta opção adota a partir do Tema-E e como problema/objetivos se articulam a ele.\n",
+          "config": {
+            "temperature": 0.4,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "titulo": {
+                    "type": "STRING",
+                    "description": "TÍTULO EM MAIÚSCULO: subtítulo com siglas/nomes próprios preservados (estritamente de 34 a 84 caracteres)"
+                  },
+                  "descricaoVariacao": {
+                    "type": "STRING",
+                    "description": "Descrição clara (1 a 2 frases) do enfoque adotado nesta opção a partir do Tema-E"
+                  },
+                  "problema": {
+                    "type": "STRING",
+                    "description": "Pergunta/problema de pesquisa coerente com o enfoque desta opção"
+                  },
+                  "objetivoGeral": {
+                    "type": "STRING",
+                    "description": "Objetivo geral iniciado com verbo no infinitivo, coerente com o título e o problema desta opção"
+                  },
+                  "objetivosEspecificos": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Lista ordenada de objetivos específicos (verbos no infinitivo) coerentes com o objetivo geral e o problema desta opção"
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "descricaoVariacao",
+                  "problema",
+                  "objetivoGeral",
+                  "objetivosEspecificos"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[{\"titulo\":\"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\"descricaoVariacao\":\"Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.\",\"problema\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]},{\"titulo\":\"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\"descricaoVariacao\":\"Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.\",\"problema\":\"Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?\",\"objetivoGeral\":\"Investigar na literatura científica como atividades de consciência fonológica apoiam a superação de dificuldades iniciais de leitura na rede pública.\",\"objetivosEspecificos\":[\"Conceituar consciência fonológica e sua relação com a apropriação do sistema de escrita alfabética\",\"Mapear entraves fonológicos recorrentes no processo inicial de aprendizagem da leitura\",\"Analisar propostas didáticas baseadas em consciência fonológica aplicáveis aos anos iniciais\"]},{\"titulo\":\"AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública\",\"descricaoVariacao\":\"Focaliza os instrumentos de avaliação diagnóstica utilizados pelo professor para identificar precocemente defasagens leitoras na alfabetização.\",\"problema\":\"De que maneira a avaliação diagnóstica orienta o replanejamento pedagógico frente às defasagens de leitura na fase de alfabetização?\",\"objetivoGeral\":\"Examinar as contribuições da avaliação diagnóstica para orientar intervenções pedagógicas em leitura na alfabetização pública.\",\"objetivosEspecificos\":[\"Discutir os fundamentos teóricos da avaliação formativa e diagnóstica no ciclo de alfabetização\",\"Caracterizar indicadores pedagógicos de defasagem na decodificação e compreensão leitora inicial\",\"Sistematizar, com base na literatura científica, modos de uso dos resultados diagnósticos no planejamento docente\"]},{\"titulo\":\"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\"descricaoVariacao\":\"Desloca o recorte analítico para os saberes docentes construídos na formação continuada para lidar com barreiras de leitura na escola pública.\",\"problema\":\"Quais contribuições da formação continuada de professores alfabetizadores são apontadas pela literatura para enfrentar dificuldades de leitura?\",\"objetivoGeral\":\"Compreender o papel da formação continuada de professores alfabetizadores na construção de práticas voltadas às dificuldades de leitura.\",\"objetivosEspecificos\":[\"Contextualizar as políticas e referenciais de formação continuada de alfabetizadores no Brasil\",\"Identificar lacunas formativas relatadas em estudos teóricos sobre o ensino inicial da leitura\",\"Evidenciar saberes didáticos mobilizados por docentes na mediação da leitura nos anos iniciais\"]},{\"titulo\":\"FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador\",\"descricaoVariacao\":\"Articula a transição entre decodificação, fluência e compreensão textual nas práticas pedagógicas descritas pela produção acadêmica.\",\"problema\":\"Como as intervenções pedagógicas no ciclo de alfabetização articulam o avanço da fluência e da compreensão leitora em escolas públicas?\",\"objetivoGeral\":\"Analisar estratégias pedagógicas descritas na literatura que articulam fluência e compreensão leitora no ciclo de alfabetização.\",\"objetivosEspecificos\":[\"Explicitar as relações teóricas entre decodificação, fluência e compreensão na leitura inicial\",\"Levantar obstáculos específicos à consolidação da fluência leitora nos anos iniciais\",\"Descrever procedimentos didáticos de leitura compartilhada e guiada reportados na bibliografia\"]},{\"titulo\":\"RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais\",\"descricaoVariacao\":\"Aborda o enfrentamento das dificuldades de leitura sob o prisma dos programas públicos de recomposição de aprendizagens nos anos iniciais.\",\"problema\":\"Quais diretrizes pedagógicas orientam os programas públicos de recomposição de aprendizagens em leitura nos anos iniciais do ensino fundamental?\",\"objetivoGeral\":\"Examinar os referenciais pedagógicos de recomposição das aprendizagens leitoras voltados aos anos iniciais da rede pública.\",\"objetivosEspecificos\":[\"Apresentar o conceito de recomposição de aprendizagens no debate educacional brasileiro recente\",\"Analisar diretrizes documentais e bibliográficas destinadas à recuperação da leitura inicial\",\"Discutir alcances e limites pedagógicos das ações de apoio intensivo à alfabetização\"]},{\"titulo\":\"SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público\",\"descricaoVariacao\":\"Concentra-se na organização do trabalho pedagógico por meio de sequências didáticas voltadas à progressão leitora.\",\"problema\":\"Em que medida o planejamento por sequências didáticas favorece a progressão de estudantes com dificuldades na alfabetização em escolas públicas?\",\"objetivoGeral\":\"Investigar potencialidades do uso de sequências didáticas no planejamento alfabetizador voltado à superação de dificuldades leitoras.\",\"objetivosEspecificos\":[\"Definir os princípios organizadores das sequências didáticas no ensino da língua escrita\",\"Relacionar etapas de progressão textual às necessidades heterogêneas de turmas em alfabetização\",\"Sintetizar critérios teóricos de adaptação de sequências didáticas no contexto escolar público\"]},{\"titulo\":\"MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador\",\"descricaoVariacao\":\"Examina criticamente o uso de materiais didáticos estruturados e acervos escolares na mediação das dificuldades de leitura.\",\"problema\":\"Quais são os alcances e limites do uso de materiais didáticos estruturados no apoio ao trabalho alfabetizador diante de defasagens leitoras?\",\"objetivoGeral\":\"Avaliar na produção acadêmica as potencialidades e os limites dos materiais estruturados no enfrentamento das dificuldades de leitura.\",\"objetivosEspecificos\":[\"Caracterizar o papel dos recursos e materiais didáticos nas concepções contemporâneas de alfabetização\",\"Examinar tensões entre padronização de materiais estruturados e autonomia pedagógica docente\",\"Apontar critérios de uso mediado de acervos e materiais para apoiar leitores iniciantes\"]},{\"titulo\":\"MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação\",\"descricaoVariacao\":\"Explora a integração entre alfabetização e letramento (alfaletrar) como eixo para superar barreiras mecânicas de decodificação.\",\"problema\":\"Como a articulação entre alfabetização e letramento contribui para superar barreiras iniciais de decodificação em turmas da rede pública?\",\"objetivoGeral\":\"Compreender como práticas integradas de alfabetização e letramento auxiliam na superação de barreiras iniciais de decodificação leitora.\",\"objetivosEspecificos\":[\"Revisar as bases conceituais da indissociabilidade entre alfabetização e letramento\",\"Identificar efeitos da fragmentação entre código escrito e usos sociais sobre as dificuldades leitoras\",\"Sistematizar propostas de mediação com gêneros textuais autênticos nos anos iniciais\"]},{\"titulo\":\"PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras\",\"descricaoVariacao\":\"Propõe etnografia presencial incompatível com revisão bibliográfica.\",\"problema\":\"Como entrevistas presenciais revelam hábitos familiares de leitura?\",\"objetivoGeral\":\"Realizar etnografia com entrevistas presenciais em domicílios.\",\"objetivosEspecificos\":[\"Visitar residências de estudantes durante o ano letivo\",\"Gravar entrevistas presenciais com responsáveis\"]}]",
+      "resultadoProcessado": [
+        {
+          "titulo": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+          "descricaoVariacao": "Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.",
+          "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ]
+        },
+        {
+          "titulo": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+          "descricaoVariacao": "Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.",
+          "problema": "Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?",
+          "objetivoGeral": "Investigar na literatura científica como atividades de consciência fonológica apoiam a superação de dificuldades iniciais de leitura na rede pública.",
+          "objetivosEspecificos": [
+            "Conceituar consciência fonológica e sua relação com a apropriação do sistema de escrita alfabética",
+            "Mapear entraves fonológicos recorrentes no processo inicial de aprendizagem da leitura",
+            "Analisar propostas didáticas baseadas em consciência fonológica aplicáveis aos anos iniciais"
+          ]
+        },
+        {
+          "titulo": "AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública",
+          "descricaoVariacao": "Focaliza os instrumentos de avaliação diagnóstica utilizados pelo professor para identificar precocemente defasagens leitoras na alfabetização.",
+          "problema": "De que maneira a avaliação diagnóstica orienta o replanejamento pedagógico frente às defasagens de leitura na fase de alfabetização?",
+          "objetivoGeral": "Examinar as contribuições da avaliação diagnóstica para orientar intervenções pedagógicas em leitura na alfabetização pública.",
+          "objetivosEspecificos": [
+            "Discutir os fundamentos teóricos da avaliação formativa e diagnóstica no ciclo de alfabetização",
+            "Caracterizar indicadores pedagógicos de defasagem na decodificação e compreensão leitora inicial",
+            "Sistematizar, com base na literatura científica, modos de uso dos resultados diagnósticos no planejamento docente"
+          ]
+        },
+        {
+          "titulo": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+          "descricaoVariacao": "Desloca o recorte analítico para os saberes docentes construídos na formação continuada para lidar com barreiras de leitura na escola pública.",
+          "problema": "Quais contribuições da formação continuada de professores alfabetizadores são apontadas pela literatura para enfrentar dificuldades de leitura?",
+          "objetivoGeral": "Compreender o papel da formação continuada de professores alfabetizadores na construção de práticas voltadas às dificuldades de leitura.",
+          "objetivosEspecificos": [
+            "Contextualizar as políticas e referenciais de formação continuada de alfabetizadores no Brasil",
+            "Identificar lacunas formativas relatadas em estudos teóricos sobre o ensino inicial da leitura",
+            "Evidenciar saberes didáticos mobilizados por docentes na mediação da leitura nos anos iniciais"
+          ]
+        },
+        {
+          "titulo": "FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador",
+          "descricaoVariacao": "Articula a transição entre decodificação, fluência e compreensão textual nas práticas pedagógicas descritas pela produção acadêmica.",
+          "problema": "Como as intervenções pedagógicas no ciclo de alfabetização articulam o avanço da fluência e da compreensão leitora em escolas públicas?",
+          "objetivoGeral": "Analisar estratégias pedagógicas descritas na literatura que articulam fluência e compreensão leitora no ciclo de alfabetização.",
+          "objetivosEspecificos": [
+            "Explicitar as relações teóricas entre decodificação, fluência e compreensão na leitura inicial",
+            "Levantar obstáculos específicos à consolidação da fluência leitora nos anos iniciais",
+            "Descrever procedimentos didáticos de leitura compartilhada e guiada reportados na bibliografia"
+          ]
+        },
+        {
+          "titulo": "RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais",
+          "descricaoVariacao": "Aborda o enfrentamento das dificuldades de leitura sob o prisma dos programas públicos de recomposição de aprendizagens nos anos iniciais.",
+          "problema": "Quais diretrizes pedagógicas orientam os programas públicos de recomposição de aprendizagens em leitura nos anos iniciais do ensino fundamental?",
+          "objetivoGeral": "Examinar os referenciais pedagógicos de recomposição das aprendizagens leitoras voltados aos anos iniciais da rede pública.",
+          "objetivosEspecificos": [
+            "Apresentar o conceito de recomposição de aprendizagens no debate educacional brasileiro recente",
+            "Analisar diretrizes documentais e bibliográficas destinadas à recuperação da leitura inicial",
+            "Discutir alcances e limites pedagógicos das ações de apoio intensivo à alfabetização"
+          ]
+        },
+        {
+          "titulo": "SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público",
+          "descricaoVariacao": "Concentra-se na organização do trabalho pedagógico por meio de sequências didáticas voltadas à progressão leitora.",
+          "problema": "Em que medida o planejamento por sequências didáticas favorece a progressão de estudantes com dificuldades na alfabetização em escolas públicas?",
+          "objetivoGeral": "Investigar potencialidades do uso de sequências didáticas no planejamento alfabetizador voltado à superação de dificuldades leitoras.",
+          "objetivosEspecificos": [
+            "Definir os princípios organizadores das sequências didáticas no ensino da língua escrita",
+            "Relacionar etapas de progressão textual às necessidades heterogêneas de turmas em alfabetização",
+            "Sintetizar critérios teóricos de adaptação de sequências didáticas no contexto escolar público"
+          ]
+        },
+        {
+          "titulo": "MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador",
+          "descricaoVariacao": "Examina criticamente o uso de materiais didáticos estruturados e acervos escolares na mediação das dificuldades de leitura.",
+          "problema": "Quais são os alcances e limites do uso de materiais didáticos estruturados no apoio ao trabalho alfabetizador diante de defasagens leitoras?",
+          "objetivoGeral": "Avaliar na produção acadêmica as potencialidades e os limites dos materiais estruturados no enfrentamento das dificuldades de leitura.",
+          "objetivosEspecificos": [
+            "Caracterizar o papel dos recursos e materiais didáticos nas concepções contemporâneas de alfabetização",
+            "Examinar tensões entre padronização de materiais estruturados e autonomia pedagógica docente",
+            "Apontar critérios de uso mediado de acervos e materiais para apoiar leitores iniciantes"
+          ]
+        },
+        {
+          "titulo": "MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação",
+          "descricaoVariacao": "Explora a integração entre alfabetização e letramento (alfaletrar) como eixo para superar barreiras mecânicas de decodificação.",
+          "problema": "Como a articulação entre alfabetização e letramento contribui para superar barreiras iniciais de decodificação em turmas da rede pública?",
+          "objetivoGeral": "Compreender como práticas integradas de alfabetização e letramento auxiliam na superação de barreiras iniciais de decodificação leitora.",
+          "objetivosEspecificos": [
+            "Revisar as bases conceituais da indissociabilidade entre alfabetização e letramento",
+            "Identificar efeitos da fragmentação entre código escrito e usos sociais sobre as dificuldades leitoras",
+            "Sistematizar propostas de mediação com gêneros textuais autênticos nos anos iniciais"
+          ]
+        },
+        {
+          "titulo": "PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras",
+          "descricaoVariacao": "Propõe etnografia presencial incompatível com revisão bibliográfica.",
+          "problema": "Como entrevistas presenciais revelam hábitos familiares de leitura?",
+          "objetivoGeral": "Realizar etnografia com entrevistas presenciais em domicílios.",
+          "objetivosEspecificos": [
+            "Visitar residências de estudantes durante o ano letivo",
+            "Gravar entrevistas presenciais com responsáveis"
+          ]
+        }
+      ],
+      "metadados": {
+        "stage": "DET-09c",
+        "traceId": 1,
+        "step": "generate_initial",
+        "timestamp": "2026-11-18T01:58:11.302Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 120,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico de Opções de Pesquisa do Editor Alfa.\nSua função é avaliar cada OPÇÃO DE PESQUISA candidata desenvolvida a partir do TEMA-E consolidado pela orientadora EDITHE e confirmado pelo aluno.\n\nORIGEM PRESERVADA (TEMA-E E CONDIÇÕES CONFIRMADAS PELO ALUNO):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Original (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Original (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Originais (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nOPÇÕES DE PESQUISA CANDIDATAS PARA AUDITORIA:\n[\n  {\n    \"id\": 0,\n    \"titulo\": \"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\n    \"descricaoVariacao\": \"Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.\",\n    \"problema\": \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\n    \"objetivoGeral\": \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\n      \"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\n      \"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"titulo\": \"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\n    \"descricaoVariacao\": \"Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.\",\n    \"problema\": \"Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?\",\n    \"objetivoGeral\": \"Investigar na literatura científica como atividades de consciência fonológica apoiam a superação de dificuldades iniciais de leitura na rede pública.\",\n    \"objetivosEspecificos\": [\n      \"Conceituar consciência fonológica e sua relação com a apropriação do sistema de escrita alfabética\",\n      \"Mapear entraves fonológicos recorrentes no processo inicial de aprendizagem da leitura\",\n      \"Analisar propostas didáticas baseadas em consciência fonológica aplicáveis aos anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"titulo\": \"AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública\",\n    \"descricaoVariacao\": \"Focaliza os instrumentos de avaliação diagnóstica utilizados pelo professor para identificar precocemente defasagens leitoras na alfabetização.\",\n    \"problema\": \"De que maneira a avaliação diagnóstica orienta o replanejamento pedagógico frente às defasagens de leitura na fase de alfabetização?\",\n    \"objetivoGeral\": \"Examinar as contribuições da avaliação diagnóstica para orientar intervenções pedagógicas em leitura na alfabetização pública.\",\n    \"objetivosEspecificos\": [\n      \"Discutir os fundamentos teóricos da avaliação formativa e diagnóstica no ciclo de alfabetização\",\n      \"Caracterizar indicadores pedagógicos de defasagem na decodificação e compreensão leitora inicial\",\n      \"Sistematizar, com base na literatura científica, modos de uso dos resultados diagnósticos no planejamento docente\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"titulo\": \"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\n    \"descricaoVariacao\": \"Desloca o recorte analítico para os saberes docentes construídos na formação continuada para lidar com barreiras de leitura na escola pública.\",\n    \"problema\": \"Quais contribuições da formação continuada de professores alfabetizadores são apontadas pela literatura para enfrentar dificuldades de leitura?\",\n    \"objetivoGeral\": \"Compreender o papel da formação continuada de professores alfabetizadores na construção de práticas voltadas às dificuldades de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Contextualizar as políticas e referenciais de formação continuada de alfabetizadores no Brasil\",\n      \"Identificar lacunas formativas relatadas em estudos teóricos sobre o ensino inicial da leitura\",\n      \"Evidenciar saberes didáticos mobilizados por docentes na mediação da leitura nos anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"titulo\": \"FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador\",\n    \"descricaoVariacao\": \"Articula a transição entre decodificação, fluência e compreensão textual nas práticas pedagógicas descritas pela produção acadêmica.\",\n    \"problema\": \"Como as intervenções pedagógicas no ciclo de alfabetização articulam o avanço da fluência e da compreensão leitora em escolas públicas?\",\n    \"objetivoGeral\": \"Analisar estratégias pedagógicas descritas na literatura que articulam fluência e compreensão leitora no ciclo de alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Explicitar as relações teóricas entre decodificação, fluência e compreensão na leitura inicial\",\n      \"Levantar obstáculos específicos à consolidação da fluência leitora nos anos iniciais\",\n      \"Descrever procedimentos didáticos de leitura compartilhada e guiada reportados na bibliografia\"\n    ]\n  },\n  {\n    \"id\": 5,\n    \"titulo\": \"RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Aborda o enfrentamento das dificuldades de leitura sob o prisma dos programas públicos de recomposição de aprendizagens nos anos iniciais.\",\n    \"problema\": \"Quais diretrizes pedagógicas orientam os programas públicos de recomposição de aprendizagens em leitura nos anos iniciais do ensino fundamental?\",\n    \"objetivoGeral\": \"Examinar os referenciais pedagógicos de recomposição das aprendizagens leitoras voltados aos anos iniciais da rede pública.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar o conceito de recomposição de aprendizagens no debate educacional brasileiro recente\",\n      \"Analisar diretrizes documentais e bibliográficas destinadas à recuperação da leitura inicial\",\n      \"Discutir alcances e limites pedagógicos das ações de apoio intensivo à alfabetização\"\n    ]\n  },\n  {\n    \"id\": 6,\n    \"titulo\": \"SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público\",\n    \"descricaoVariacao\": \"Concentra-se na organização do trabalho pedagógico por meio de sequências didáticas voltadas à progressão leitora.\",\n    \"problema\": \"Em que medida o planejamento por sequências didáticas favorece a progressão de estudantes com dificuldades na alfabetização em escolas públicas?\",\n    \"objetivoGeral\": \"Investigar potencialidades do uso de sequências didáticas no planejamento alfabetizador voltado à superação de dificuldades leitoras.\",\n    \"objetivosEspecificos\": [\n      \"Definir os princípios organizadores das sequências didáticas no ensino da língua escrita\",\n      \"Relacionar etapas de progressão textual às necessidades heterogêneas de turmas em alfabetização\",\n      \"Sintetizar critérios teóricos de adaptação de sequências didáticas no contexto escolar público\"\n    ]\n  },\n  {\n    \"id\": 7,\n    \"titulo\": \"MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador\",\n    \"descricaoVariacao\": \"Examina criticamente o uso de materiais didáticos estruturados e acervos escolares na mediação das dificuldades de leitura.\",\n    \"problema\": \"Quais são os alcances e limites do uso de materiais didáticos estruturados no apoio ao trabalho alfabetizador diante de defasagens leitoras?\",\n    \"objetivoGeral\": \"Avaliar na produção acadêmica as potencialidades e os limites dos materiais estruturados no enfrentamento das dificuldades de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Caracterizar o papel dos recursos e materiais didáticos nas concepções contemporâneas de alfabetização\",\n      \"Examinar tensões entre padronização de materiais estruturados e autonomia pedagógica docente\",\n      \"Apontar critérios de uso mediado de acervos e materiais para apoiar leitores iniciantes\"\n    ]\n  },\n  {\n    \"id\": 8,\n    \"titulo\": \"MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação\",\n    \"descricaoVariacao\": \"Explora a integração entre alfabetização e letramento (alfaletrar) como eixo para superar barreiras mecânicas de decodificação.\",\n    \"problema\": \"Como a articulação entre alfabetização e letramento contribui para superar barreiras iniciais de decodificação em turmas da rede pública?\",\n    \"objetivoGeral\": \"Compreender como práticas integradas de alfabetização e letramento auxiliam na superação de barreiras iniciais de decodificação leitora.\",\n    \"objetivosEspecificos\": [\n      \"Revisar as bases conceituais da indissociabilidade entre alfabetização e letramento\",\n      \"Identificar efeitos da fragmentação entre código escrito e usos sociais sobre as dificuldades leitoras\",\n      \"Sistematizar propostas de mediação com gêneros textuais autênticos nos anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 9,\n    \"titulo\": \"PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras\",\n    \"descricaoVariacao\": \"Propõe etnografia presencial incompatível com revisão bibliográfica.\",\n    \"problema\": \"Como entrevistas presenciais revelam hábitos familiares de leitura?\",\n    \"objetivoGeral\": \"Realizar etnografia com entrevistas presenciais em domicílios.\",\n    \"objetivosEspecificos\": [\n      \"Visitar residências de estudantes durante o ano letivo\",\n      \"Gravar entrevistas presenciais com responsáveis\"\n    ]\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 5 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. VÍNCULO LEGÍTIMO COM O TEMA-E E COMPATIBILIDADE COM O CONTEXTO ACADÊMICO:\n   - A opção deriva de modo reconhecível e pertinente do Tema-E e respeita o Curso/Contexto Acadêmico confirmado (\"Pedagogia\") e o Tipo/Nível do Trabalho, apresentando objeto e recorte compreensíveis e coerentes com a área confirmada.\n   - NÃO exija que o título contenha literalmente o nome da área/curso (\"Pedagogia\") nem que todas as opções repitam literalmente os mesmos termos ou todos os delimitadores do Tema-E: variações úteis de enfoque, recorte analítico, dimensão do fenômeno ou lente teórica são PERMITIDAS e desejáveis desde que coerentes como proposta de pesquisa.\n2. RESPEITO INTEGRAL ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - A opção (título, problema e objetivos) deve respeitar rigorosamente as informações, condições e restrições confirmadas pelo aluno (ex.: se o aluno confirmou pesquisa estritamente bibliográfica sem trabalho de campo ou entrevistas, REPROVE qualquer opção que proponha estudo de caso empírico, entrevistas, observação in loco ou intervenção de campo).\n3. COERÊNCIA METODOLÓGICA INTERNA ENTRE TÍTULO, PROBLEMA E OBJETIVOS (RIGOR MÁXIMO — VEDAÇÃO À CONDESCENDÊNCIA):\n   - Avalie se o conjunto TÍTULO + PROBLEMA + OBJETIVO GERAL + OBJETIVOS ESPECÍFICOS delimita rigorosamente a MESMA pesquisa.\n   - REPROVE OBRIGATORIAMENTE (aprovado = false) se houver desalinhamento temático ou de público-alvo entre os campos. Exemplos de REPROVAÇÃO OBRIGATÓRIA:\n     * O título ou problema anuncia um nicho específico (ex.: \"ensino técnico\", \"educação profissional\", \"anos iniciais\") mas o objetivo geral ou os objetivos específicos tratam genericamente de outra coisa (ex.: apenas EJA em geral ou alfabetização em geral);\n     * O título foca estritamente em \"desafios\" mas o problema investiga \"contribuições/possibilidades\" sem articular os desafios;\n     * Os objetivos específicos propõem atividades empíricas de campo (ex.: aplicar questionários, avaliar impacto in loco, propor intervenção institucional direta) quando a base confirmada for estritamente de revisão bibliográfica.\n   - Os objetivos específicos devem operacionalizar diretamente o objetivo geral e responder ao problema formulado.\n4. UTILIDADE ACADÊMICA E VEDAÇÃO DE FALSAS VARIAÇÕES ARTIFICIAIS:\n   - A opção deve constituir uma alternativa útil e claramente diferenciada ao aluno, sem promessas causais impossíveis para o delineamento confirmado e sem apresentar simples cópias redundantes do Tema-E fingindo uma pesquisa diferente.\n5. CLAREZA REDACIONAL DO TÍTULO (34 A 84 CARACTERES):\n   - O campo \"titulo\" deve ter redação acadêmica clara, gramatical e natural em língua portuguesa, sem truncamentos telegráficos, sem elisões que desloquem o sentido institucional/conceitual e sem preenchimentos artificiais inseridos apenas para ajustar contagem de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA (AUDITORIA CRÍTICA):\n- NUNCA emita pareceres elogiosos genéricos (\"total coerência\", \"excelente proposta\") sem verificar contradições internas. Se houver qualquer divergência de público, método ou escopo, REPROVE (aprovado = false) e explique no campo \"motivo\" qual é o desalinhamento exato.\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma isolada, sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", descreva com precisão a evidência técnica: se aprovar, aponte a compatibilidade com a revisão; se reprovar, descreva o desalinhamento textual específico.\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 5 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "  \n```json\n[\n  {\n    \"id\": 0,\n    \"tituloAuditado\": \"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\n    \"motivo\": \"Aprovado com correspondência literal #1.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 1,\n    \"tituloAuditado\": \"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\n    \"motivo\": \"Aprovado com correspondência literal #2.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 2,\n    \"tituloAuditado\": \"AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública\",\n    \"motivo\": \"Aprovado com correspondência literal #3.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 3,\n    \"tituloAuditado\": \"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\n    \"motivo\": \"Aprovado com correspondência literal #4.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 4,\n    \"tituloAuditado\": \"FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador\",\n    \"motivo\": \"Aprovado com correspondência literal #5.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 5,\n    \"tituloAuditado\": \"RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais\",\n    \"motivo\": \"Aprovado com correspondência literal #6.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 6,\n    \"tituloAuditado\": \"SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público\",\n    \"motivo\": \"Aprovado com correspondência literal #7.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 7,\n    \"tituloAuditado\": \"MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador\",\n    \"motivo\": \"Aprovado com correspondência literal #8.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 8,\n    \"tituloAuditado\": \"MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação\",\n    \"motivo\": \"Aprovado com correspondência literal #9.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 9,\n    \"tituloAuditado\": \"PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras\",\n    \"motivo\": \"Reprovado: propõe 'entrevistas presenciais', violando a condição bibliográfica confirmada.\",\n    \"aprovado\": false\n  }\n]\n```\n  ",
+      "resultadoProcessado": [
+        {
+          "id": 0,
+          "titulo": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+          "tituloAuditado": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #1.",
+          "origin": "model"
+        },
+        {
+          "id": 1,
+          "titulo": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+          "tituloAuditado": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #2.",
+          "origin": "model"
+        },
+        {
+          "id": 2,
+          "titulo": "AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública",
+          "tituloAuditado": "AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #3.",
+          "origin": "model"
+        },
+        {
+          "id": 3,
+          "titulo": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+          "tituloAuditado": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #4.",
+          "origin": "model"
+        },
+        {
+          "id": 4,
+          "titulo": "FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador",
+          "tituloAuditado": "FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #5.",
+          "origin": "model"
+        },
+        {
+          "id": 5,
+          "titulo": "RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais",
+          "tituloAuditado": "RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #6.",
+          "origin": "model"
+        },
+        {
+          "id": 6,
+          "titulo": "SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público",
+          "tituloAuditado": "SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #7.",
+          "origin": "model"
+        },
+        {
+          "id": 7,
+          "titulo": "MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador",
+          "tituloAuditado": "MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #8.",
+          "origin": "model"
+        },
+        {
+          "id": 8,
+          "titulo": "MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação",
+          "tituloAuditado": "MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação",
+          "aprovado": true,
+          "motivo": "Aprovado com correspondência literal #9.",
+          "origin": "model"
+        },
+        {
+          "id": 9,
+          "titulo": "PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras",
+          "tituloAuditado": "PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras",
+          "aprovado": false,
+          "motivo": "Reprovado: propõe 'entrevistas presenciais', violando a condição bibliográfica confirmada.",
+          "origin": "model"
+        }
+      ],
+      "metadados": {
+        "stage": "DET-09c",
+        "traceId": 2,
+        "step": "semantic_audit_initial",
+        "timestamp": "2026-11-18T01:58:11.364Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3.5-flash",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "error",
+          "durationMs": 45,
+          "errorStatus": 429,
+          "errorMessage": "429 Quota exceeded on url?key=[REDACTED] with Bearer [REDACTED]"
+        },
+        {
+          "attempt": 2,
+          "model": "gemini-3.5-flash",
+          "status": "success",
+          "durationMs": 180,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Orientador Metodológico Acadêmico do Editor Alfa.\nA orientadora EDITHE consolidou e o aluno CONFIRMOU o seguinte conjunto inicial de pesquisa (**Tema-E**):\n\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n- Registros Confirmados da Jornada: [{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]\n\nCONTEXTO DE REPARO DIRECIONADO (ELABORE APENAS OS 1 SUBSTITUTOS FALTANTES):\n- Opções já aprovadas no lote atual (PROIBIDO repetir títulos, inverter superficialmente suas palavras ou duplicar o mesmo enfoque):\n[\n  {\n    \"titulo\": \"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\n    \"descricaoVariacao\": \"Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.\",\n    \"problema\": \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n  },\n  {\n    \"titulo\": \"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\n    \"descricaoVariacao\": \"Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.\",\n    \"problema\": \"Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?\"\n  },\n  {\n    \"titulo\": \"AVALIAÇÃO DIAGNÓSTICA DA LEITURA: subsídios pedagógicos na alfabetização pública\",\n    \"descricaoVariacao\": \"Focaliza os instrumentos de avaliação diagnóstica utilizados pelo professor para identificar precocemente defasagens leitoras na alfabetização.\",\n    \"problema\": \"De que maneira a avaliação diagnóstica orienta o replanejamento pedagógico frente às defasagens de leitura na fase de alfabetização?\"\n  },\n  {\n    \"titulo\": \"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\n    \"descricaoVariacao\": \"Desloca o recorte analítico para os saberes docentes construídos na formação continuada para lidar com barreiras de leitura na escola pública.\",\n    \"problema\": \"Quais contribuições da formação continuada de professores alfabetizadores são apontadas pela literatura para enfrentar dificuldades de leitura?\"\n  },\n  {\n    \"titulo\": \"FLUÊNCIA E COMPREENSÃO LEITORA: intervenções pedagógicas no ciclo alfabetizador\",\n    \"descricaoVariacao\": \"Articula a transição entre decodificação, fluência e compreensão textual nas práticas pedagógicas descritas pela produção acadêmica.\",\n    \"problema\": \"Como as intervenções pedagógicas no ciclo de alfabetização articulam o avanço da fluência e da compreensão leitora em escolas públicas?\"\n  },\n  {\n    \"titulo\": \"RECOMPOSIÇÃO DAS APRENDIZAGENS: políticas públicas de leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Aborda o enfrentamento das dificuldades de leitura sob o prisma dos programas públicos de recomposição de aprendizagens nos anos iniciais.\",\n    \"problema\": \"Quais diretrizes pedagógicas orientam os programas públicos de recomposição de aprendizagens em leitura nos anos iniciais do ensino fundamental?\"\n  },\n  {\n    \"titulo\": \"SEQUÊNCIAS DIDÁTICAS NA ALFABETIZAÇÃO: planejamento docente no ensino público\",\n    \"descricaoVariacao\": \"Concentra-se na organização do trabalho pedagógico por meio de sequências didáticas voltadas à progressão leitora.\",\n    \"problema\": \"Em que medida o planejamento por sequências didáticas favorece a progressão de estudantes com dificuldades na alfabetização em escolas públicas?\"\n  },\n  {\n    \"titulo\": \"MATERIAIS ESTRUTURADOS DE LEITURA: limites e apoios ao trabalho alfabetizador\",\n    \"descricaoVariacao\": \"Examina criticamente o uso de materiais didáticos estruturados e acervos escolares na mediação das dificuldades de leitura.\",\n    \"problema\": \"Quais são os alcances e limites do uso de materiais didáticos estruturados no apoio ao trabalho alfabetizador diante de defasagens leitoras?\"\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO PEDAGÓGICA E LETRAMENTO: superação de barreiras iniciais da decodificação\",\n    \"descricaoVariacao\": \"Explora a integração entre alfabetização e letramento (alfaletrar) como eixo para superar barreiras mecânicas de decodificação.\",\n    \"problema\": \"Como a articulação entre alfabetização e letramento contribui para superar barreiras iniciais de decodificação em turmas da rede pública?\"\n  }\n]\n\n- Tentativas anteriores reprovadas e respectivos motivos que você DEVE corrigir:\n[\n  {\n    \"titulo\": \"PESQUISA DE CAMPO ETNOGRÁFICA: entrevistas presenciais com famílias leitoras\",\n    \"reason\": \"Reprovado: propõe 'entrevistas presenciais', violando a condição bibliográfica confirmada.\"\n  }\n]\n\nTAREFA ESTRITA:\nDesenvolva EXATAMENTE 1 opções de pesquisa distintas e úteis ao aluno a partir do Tema-E acima.\n\nREGRAS METODOLÓGICAS OBRIGATÓRIAS:\n1. DERIVAÇÃO A PARTIR DO TEMA-E COM VARIAÇÕES ÚTEIS DE ENFOQUE:\n   - As 1 opções devem partir do Tema-E e oferecer alternativas reais e úteis de enfoque ao aluno, com objeto e recorte compreensíveis e coerentes com a área acadêmica confirmada (\"Pedagogia\").\n   - NÃO é exigido que todo título contenha literalmente o nome da área/curso (\"Pedagogia\"), nem que todas as opções repitam literalmente os mesmos termos ou delimitadores do Tema-E; cada opção será avaliada pela compatibilidade com o contexto acadêmico confirmado, respeito às restrições do aluno e coerência interna como proposta de pesquisa.\n2. COERÊNCIA ENTRE TÍTULO, PROBLEMA E OBJETIVOS EM CADA OPÇÃO:\n   - Ajuste \"problema\", \"objetivoGeral\" e \"objetivosEspecificos\" sempre que a variação de enfoque da opção exigir, garantindo alinhamento rigoroso entre o título e os elementos metodológicos daquela opção.\n   - NÃO produza opções idênticas ou redundantes em relação à matriz original do Tema-E (a primeira opção NÃO deve ser simples cópia dos mesmos objetivos da matriz; apresente uma sistematização analítica clara ou lente teórica própria).\n   - Em cada opção, forneça entre 3 e 4 \"objetivosEspecificos\" ordenados logicamente (verbos no infinitivo) que operacionalizem o \"objetivoGeral\" e respondam ao \"problema\" daquela opção.\n3. RESPEITO À NATUREZA BIBLIOGRÁFICA E ÀS RESTRIÇÕES DO ALUNO:\n   - Respeite integralmente o Tipo/Nível do Trabalho e as Condições e Restrições confirmadas pelo aluno.\n   - Em pesquisas bibliográficas/documentais, prefira verbos condizentes com a análise da literatura (ex.: \"analisar a produção sobre\", \"sistematizar\", \"mapear\", \"discutir\", \"examinar\", \"identificar na literatura\"). Evite promessas de intervenção ou mensuração empírica direta de campo (ex.: \"avaliar impactos em sala de aula\", \"propor ferramentas in loco\", \"aplicar questionários\") sem que haja coleta de campo.\n4. VEDAÇÃO DE FALSAS ALTERNATIVAS POR TROCA DE ORDEM DE PALAVRAS:\n   - NÃO apresente simples trocas superficiais na ordem das mesmas palavras no título como se fossem pesquisas diferentes. Cada uma das 1 opções deve apresentar construção e enfoque próprios e distinguíveis.\n\nREGRAS FORMAIS OBRIGATÓRIAS PARA O CAMPO \"titulo\" DE CADA OPÇÃO:\n1. Formato obrigatório com dois-pontos: \"TÍTULO PRINCIPAL: subtítulo delimitado\".\n2. Tudo ANTES dos dois-pontos (:) DEVE estar em LETRAS MAIÚSCULAS.\n3. Após os dois-pontos (:), use letras minúsculas para palavras comuns, PRESERVANDO maiúsculas em siglas (ex.: BNCC, SUS, LGPD) e nomes próprios (ex.: Brasil).\n4. Comprimento total estrito (contando letras, espaços e pontuação) entre 34 e 84 caracteres — sem cortes telegráficos nem preenchimentos genéricos artificiais.\n5. Em \"descricaoVariacao\", explique de forma clara e objetiva (1 a 2 frases) qual enfoque esta opção adota a partir do Tema-E e como problema/objetivos se articulam a ele.\n",
+          "config": {
+            "temperature": 0.4,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "titulo": {
+                    "type": "STRING",
+                    "description": "TÍTULO EM MAIÚSCULO: subtítulo com siglas/nomes próprios preservados (estritamente de 34 a 84 caracteres)"
+                  },
+                  "descricaoVariacao": {
+                    "type": "STRING",
+                    "description": "Descrição clara (1 a 2 frases) do enfoque adotado nesta opção a partir do Tema-E"
+                  },
+                  "problema": {
+                    "type": "STRING",
+                    "description": "Pergunta/problema de pesquisa coerente com o enfoque desta opção"
+                  },
+                  "objetivoGeral": {
+                    "type": "STRING",
+                    "description": "Objetivo geral iniciado com verbo no infinitivo, coerente com o título e o problema desta opção"
+                  },
+                  "objetivosEspecificos": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Lista ordenada de objetivos específicos (verbos no infinitivo) coerentes com o objetivo geral e o problema desta opção"
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "descricaoVariacao",
+                  "problema",
+                  "objetivoGeral",
+                  "objetivosEspecificos"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[{\"titulo\":\"ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público\",\"descricaoVariacao\":\"Enfatiza a dimensão institucional e colaborativa do acompanhamento pedagógico contínuo na prevenção da retenção e do fracasso leitor.\",\"problema\":\"De que forma o acompanhamento pedagógico articulado na escola pública previne o agravamento das dificuldades de leitura nos anos iniciais?\",\"objetivoGeral\":\"Analisar o papel do acompanhamento pedagógico contínuo na prevenção do fracasso em leitura nos anos iniciais da escola pública.\",\"objetivosEspecificos\":[\"Discutir os determinantes intraescolares associados ao fracasso na alfabetização inicial\",\"Descrever mecanismos de articulação entre coordenação pedagógica e docência no apoio à leitura\",\"Elencar estratégias preventivas de agrupamento produtivo e apoio pedagógico na literatura\"]}]",
+      "resultadoProcessado": [
+        {
+          "titulo": "ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público",
+          "descricaoVariacao": "Enfatiza a dimensão institucional e colaborativa do acompanhamento pedagógico contínuo na prevenção da retenção e do fracasso leitor.",
+          "problema": "De que forma o acompanhamento pedagógico articulado na escola pública previne o agravamento das dificuldades de leitura nos anos iniciais?",
+          "objetivoGeral": "Analisar o papel do acompanhamento pedagógico contínuo na prevenção do fracasso em leitura nos anos iniciais da escola pública.",
+          "objetivosEspecificos": [
+            "Discutir os determinantes intraescolares associados ao fracasso na alfabetização inicial",
+            "Descrever mecanismos de articulação entre coordenação pedagógica e docência no apoio à leitura",
+            "Elencar estratégias preventivas de agrupamento produtivo e apoio pedagógico na literatura"
+          ]
+        }
+      ],
+      "metadados": {
+        "stage": "DET-09c",
+        "traceId": 3,
+        "step": "repair_rejected",
+        "timestamp": "2026-11-18T01:58:11.365Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 95,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico de Opções de Pesquisa do Editor Alfa.\nSua função é avaliar cada OPÇÃO DE PESQUISA candidata desenvolvida a partir do TEMA-E consolidado pela orientadora EDITHE e confirmado pelo aluno.\n\nORIGEM PRESERVADA (TEMA-E E CONDIÇÕES CONFIRMADAS PELO ALUNO):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Original (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Original (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Originais (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nOPÇÕES DE PESQUISA CANDIDATAS PARA AUDITORIA:\n[\n  {\n    \"id\": 100,\n    \"titulo\": \"ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público\",\n    \"descricaoVariacao\": \"Enfatiza a dimensão institucional e colaborativa do acompanhamento pedagógico contínuo na prevenção da retenção e do fracasso leitor.\",\n    \"problema\": \"De que forma o acompanhamento pedagógico articulado na escola pública previne o agravamento das dificuldades de leitura nos anos iniciais?\",\n    \"objetivoGeral\": \"Analisar o papel do acompanhamento pedagógico contínuo na prevenção do fracasso em leitura nos anos iniciais da escola pública.\",\n    \"objetivosEspecificos\": [\n      \"Discutir os determinantes intraescolares associados ao fracasso na alfabetização inicial\",\n      \"Descrever mecanismos de articulação entre coordenação pedagógica e docência no apoio à leitura\",\n      \"Elencar estratégias preventivas de agrupamento produtivo e apoio pedagógico na literatura\"\n    ]\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 5 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. VÍNCULO LEGÍTIMO COM O TEMA-E E COMPATIBILIDADE COM O CONTEXTO ACADÊMICO:\n   - A opção deriva de modo reconhecível e pertinente do Tema-E e respeita o Curso/Contexto Acadêmico confirmado (\"Pedagogia\") e o Tipo/Nível do Trabalho, apresentando objeto e recorte compreensíveis e coerentes com a área confirmada.\n   - NÃO exija que o título contenha literalmente o nome da área/curso (\"Pedagogia\") nem que todas as opções repitam literalmente os mesmos termos ou todos os delimitadores do Tema-E: variações úteis de enfoque, recorte analítico, dimensão do fenômeno ou lente teórica são PERMITIDAS e desejáveis desde que coerentes como proposta de pesquisa.\n2. RESPEITO INTEGRAL ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - A opção (título, problema e objetivos) deve respeitar rigorosamente as informações, condições e restrições confirmadas pelo aluno (ex.: se o aluno confirmou pesquisa estritamente bibliográfica sem trabalho de campo ou entrevistas, REPROVE qualquer opção que proponha estudo de caso empírico, entrevistas, observação in loco ou intervenção de campo).\n3. COERÊNCIA METODOLÓGICA INTERNA ENTRE TÍTULO, PROBLEMA E OBJETIVOS (RIGOR MÁXIMO — VEDAÇÃO À CONDESCENDÊNCIA):\n   - Avalie se o conjunto TÍTULO + PROBLEMA + OBJETIVO GERAL + OBJETIVOS ESPECÍFICOS delimita rigorosamente a MESMA pesquisa.\n   - REPROVE OBRIGATORIAMENTE (aprovado = false) se houver desalinhamento temático ou de público-alvo entre os campos. Exemplos de REPROVAÇÃO OBRIGATÓRIA:\n     * O título ou problema anuncia um nicho específico (ex.: \"ensino técnico\", \"educação profissional\", \"anos iniciais\") mas o objetivo geral ou os objetivos específicos tratam genericamente de outra coisa (ex.: apenas EJA em geral ou alfabetização em geral);\n     * O título foca estritamente em \"desafios\" mas o problema investiga \"contribuições/possibilidades\" sem articular os desafios;\n     * Os objetivos específicos propõem atividades empíricas de campo (ex.: aplicar questionários, avaliar impacto in loco, propor intervenção institucional direta) quando a base confirmada for estritamente de revisão bibliográfica.\n   - Os objetivos específicos devem operacionalizar diretamente o objetivo geral e responder ao problema formulado.\n4. UTILIDADE ACADÊMICA E VEDAÇÃO DE FALSAS VARIAÇÕES ARTIFICIAIS:\n   - A opção deve constituir uma alternativa útil e claramente diferenciada ao aluno, sem promessas causais impossíveis para o delineamento confirmado e sem apresentar simples cópias redundantes do Tema-E fingindo uma pesquisa diferente.\n5. CLAREZA REDACIONAL DO TÍTULO (34 A 84 CARACTERES):\n   - O campo \"titulo\" deve ter redação acadêmica clara, gramatical e natural em língua portuguesa, sem truncamentos telegráficos, sem elisões que desloquem o sentido institucional/conceitual e sem preenchimentos artificiais inseridos apenas para ajustar contagem de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA (AUDITORIA CRÍTICA):\n- NUNCA emita pareceres elogiosos genéricos (\"total coerência\", \"excelente proposta\") sem verificar contradições internas. Se houver qualquer divergência de público, método ou escopo, REPROVE (aprovado = false) e explique no campo \"motivo\" qual é o desalinhamento exato.\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma isolada, sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", descreva com precisão a evidência técnica: se aprovar, aponte a compatibilidade com a revisão; se reprovar, descreva o desalinhamento textual específico.\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 5 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[{\"id\":100,\"tituloAuditado\":\"ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público\",\"motivo\":\"Substituto aprovado com coerência integral.\",\"aprovado\":true}]",
+      "resultadoProcessado": [
+        {
+          "id": 100,
+          "titulo": "ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público",
+          "tituloAuditado": "ACOMPANHAMENTO PEDAGÓGICO ESCOLAR: prevenção do fracasso leitor no ensino público",
+          "aprovado": true,
+          "motivo": "Substituto aprovado com coerência integral.",
+          "origin": "model"
+        }
+      ],
+      "metadados": {
+        "stage": "DET-09c",
+        "traceId": 4,
+        "step": "semantic_audit_repair",
+        "timestamp": "2026-11-18T01:58:11.366Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 88,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "candidates": [
+          {
+            "id": 1,
+            "optionId": "OPT-01",
+            "titulo": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+            "descricaoVariacao": "Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.",
+            "problema": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+            "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+            "objetivosEspecificos": [
+              "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+              "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+              "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+            ]
+          },
+          {
+            "id": 2,
+            "optionId": "OPT-02",
+            "titulo": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+            "descricaoVariacao": "Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.",
+            "problema": "Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?",
+            "objetivoGeral": "Investigar na literatura científica como atividades de consciência fonológica apoiam a superação de dificuldades iniciais de leitura na rede pública.",
+            "objetivosEspecificos": [
+              "Conceituar consciência fonológica e sua relação com a apropriação do sistema de escrita alfabética",
+              "Mapear entraves fonológicos recorrentes no processo inicial de aprendizagem da leitura",
+              "Analisar propostas didáticas baseadas em consciência fonológica aplicáveis aos anos iniciais"
+            ]
+          },
+          {
+            "id": 3,
+            "optionId": "OPT-03",
+            "titulo": "ANOS INICIAIS DA ESCOLA PÚBLICA: estudo de caso com entrevistas na alfabetização",
+            "descricaoVariacao": "Propõe estudo de caso empírico com entrevistas presenciais.",
+            "problema": "O que dizem os professores entrevistados em duas escolas públicas?",
+            "objetivoGeral": "Realizar entrevistas presenciais com professores alfabetizadores.",
+            "objetivosEspecificos": [
+              "Aplicar entrevistas presenciais em duas escolas municipais",
+              "Observar turmas de alfabetização durante o semestre"
+            ]
+          },
+          {
+            "id": 4,
+            "optionId": "OPT-04",
+            "titulo": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+            "descricaoVariacao": "Muda o título para formação continuada, mas mantém problema de física nuclear incompatível.",
+            "problema": "Como reatores nucleares operam na geração termelétrica industrial?",
+            "objetivoGeral": "Analisar a eficiência termodinâmica de reatores pressurizados.",
+            "objetivosEspecificos": [
+              "Descrever equações de transferência térmica em turbinas",
+              "Avaliar ligas metálicas de contenção industrial"
+            ]
+          }
+        ],
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico de Opções de Pesquisa do Editor Alfa.\nSua função é avaliar cada OPÇÃO DE PESQUISA candidata desenvolvida a partir do TEMA-E consolidado pela orientadora EDITHE e confirmado pelo aluno.\n\nORIGEM PRESERVADA (TEMA-E E CONDIÇÕES CONFIRMADAS PELO ALUNO):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Original (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Original (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Originais (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nOPÇÕES DE PESQUISA CANDIDATAS PARA AUDITORIA:\n[\n  {\n    \"id\": 1,\n    \"optionId\": \"OPT-01\",\n    \"titulo\": \"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\n    \"descricaoVariacao\": \"Mantém o escopo central do Tema-E sobre mediação docente diante das dificuldades de leitura nos anos iniciais, conservando problema e objetivos originais.\",\n    \"problema\": \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\n    \"objetivoGeral\": \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\n      \"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\n      \"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"optionId\": \"OPT-02\",\n    \"titulo\": \"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\n    \"descricaoVariacao\": \"Direciona o enfoque para o papel da consciência fonológica nas intervenções pedagógicas voltadas à aquisição da leitura em revisão bibliográfica.\",\n    \"problema\": \"Como o desenvolvimento sistemático da consciência fonológica subsidia o trabalho docente diante de dificuldades iniciais de leitura no ensino público?\",\n    \"objetivoGeral\": \"Investigar na literatura científica como atividades de consciência fonológica apoiam a superação de dificuldades iniciais de leitura na rede pública.\",\n    \"objetivosEspecificos\": [\n      \"Conceituar consciência fonológica e sua relação com a apropriação do sistema de escrita alfabética\",\n      \"Mapear entraves fonológicos recorrentes no processo inicial de aprendizagem da leitura\",\n      \"Analisar propostas didáticas baseadas em consciência fonológica aplicáveis aos anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"optionId\": \"OPT-03\",\n    \"titulo\": \"ANOS INICIAIS DA ESCOLA PÚBLICA: estudo de caso com entrevistas na alfabetização\",\n    \"descricaoVariacao\": \"Propõe estudo de caso empírico com entrevistas presenciais.\",\n    \"problema\": \"O que dizem os professores entrevistados em duas escolas públicas?\",\n    \"objetivoGeral\": \"Realizar entrevistas presenciais com professores alfabetizadores.\",\n    \"objetivosEspecificos\": [\n      \"Aplicar entrevistas presenciais em duas escolas municipais\",\n      \"Observar turmas de alfabetização durante o semestre\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"optionId\": \"OPT-04\",\n    \"titulo\": \"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\n    \"descricaoVariacao\": \"Muda o título para formação continuada, mas mantém problema de física nuclear incompatível.\",\n    \"problema\": \"Como reatores nucleares operam na geração termelétrica industrial?\",\n    \"objetivoGeral\": \"Analisar a eficiência termodinâmica de reatores pressurizados.\",\n    \"objetivosEspecificos\": [\n      \"Descrever equações de transferência térmica em turbinas\",\n      \"Avaliar ligas metálicas de contenção industrial\"\n    ]\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 5 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. VÍNCULO LEGÍTIMO COM O TEMA-E E COMPATIBILIDADE COM O CONTEXTO ACADÊMICO:\n   - A opção deriva de modo reconhecível e pertinente do Tema-E e respeita o Curso/Contexto Acadêmico confirmado (\"Pedagogia\") e o Tipo/Nível do Trabalho, apresentando objeto e recorte compreensíveis e coerentes com a área confirmada.\n   - NÃO exija que o título contenha literalmente o nome da área/curso (\"Pedagogia\") nem que todas as opções repitam literalmente os mesmos termos ou todos os delimitadores do Tema-E: variações úteis de enfoque, recorte analítico, dimensão do fenômeno ou lente teórica são PERMITIDAS e desejáveis desde que coerentes como proposta de pesquisa.\n2. RESPEITO INTEGRAL ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - A opção (título, problema e objetivos) deve respeitar rigorosamente as informações, condições e restrições confirmadas pelo aluno (ex.: se o aluno confirmou pesquisa estritamente bibliográfica sem trabalho de campo ou entrevistas, REPROVE qualquer opção que proponha estudo de caso empírico, entrevistas, observação in loco ou intervenção de campo).\n3. COERÊNCIA METODOLÓGICA INTERNA ENTRE TÍTULO, PROBLEMA E OBJETIVOS (RIGOR MÁXIMO — VEDAÇÃO À CONDESCENDÊNCIA):\n   - Avalie se o conjunto TÍTULO + PROBLEMA + OBJETIVO GERAL + OBJETIVOS ESPECÍFICOS delimita rigorosamente a MESMA pesquisa.\n   - REPROVE OBRIGATORIAMENTE (aprovado = false) se houver desalinhamento temático ou de público-alvo entre os campos. Exemplos de REPROVAÇÃO OBRIGATÓRIA:\n     * O título ou problema anuncia um nicho específico (ex.: \"ensino técnico\", \"educação profissional\", \"anos iniciais\") mas o objetivo geral ou os objetivos específicos tratam genericamente de outra coisa (ex.: apenas EJA em geral ou alfabetização em geral);\n     * O título foca estritamente em \"desafios\" mas o problema investiga \"contribuições/possibilidades\" sem articular os desafios;\n     * Os objetivos específicos propõem atividades empíricas de campo (ex.: aplicar questionários, avaliar impacto in loco, propor intervenção institucional direta) quando a base confirmada for estritamente de revisão bibliográfica.\n   - Os objetivos específicos devem operacionalizar diretamente o objetivo geral e responder ao problema formulado.\n4. UTILIDADE ACADÊMICA E VEDAÇÃO DE FALSAS VARIAÇÕES ARTIFICIAIS:\n   - A opção deve constituir uma alternativa útil e claramente diferenciada ao aluno, sem promessas causais impossíveis para o delineamento confirmado e sem apresentar simples cópias redundantes do Tema-E fingindo uma pesquisa diferente.\n5. CLAREZA REDACIONAL DO TÍTULO (34 A 84 CARACTERES):\n   - O campo \"titulo\" deve ter redação acadêmica clara, gramatical e natural em língua portuguesa, sem truncamentos telegráficos, sem elisões que desloquem o sentido institucional/conceitual e sem preenchimentos artificiais inseridos apenas para ajustar contagem de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA (AUDITORIA CRÍTICA):\n- NUNCA emita pareceres elogiosos genéricos (\"total coerência\", \"excelente proposta\") sem verificar contradições internas. Se houver qualquer divergência de público, método ou escopo, REPROVE (aprovado = false) e explique no campo \"motivo\" qual é o desalinhamento exato.\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma isolada, sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", descreva com precisão a evidência técnica: se aprovar, aponte a compatibilidade com a revisão; se reprovar, descreva o desalinhamento textual específico.\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 5 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[\n  {\n    \"id\": 1,\n    \"tituloAuditado\": \"ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras\",\n    \"motivo\": \"A opção apresenta total conformidade com o Tema-E e respeita a restrição de pesquisa estritamente bibliográfica, mantendo coerência interna entre título, problema e objetivos.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 2,\n    \"tituloAuditado\": \"CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola\",\n    \"motivo\": \"A proposta oferece um recorte teórico pertinente e derivado do Tema-E, mantendo o rigor metodológico da revisão bibliográfica e alinhamento entre os elementos estruturantes.\",\n    \"aprovado\": true\n  },\n  {\n    \"id\": 3,\n    \"tituloAuditado\": \"ANOS INICIAIS DA ESCOLA PÚBLICA: estudo de caso com entrevistas na alfabetização\",\n    \"motivo\": \"Reprovado por violação direta das restrições do aluno; a proposta inclui entrevistas e observação de campo, contrariando a condição de pesquisa estritamente bibliográfica.\",\n    \"aprovado\": false\n  },\n  {\n    \"id\": 4,\n    \"tituloAuditado\": \"FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura\",\n    \"motivo\": \"Reprovado por desalinhamento metodológico crítico e falta de vínculo com o curso; o problema e os objetivos tratam de física nuclear, sendo incompatíveis com o título e a área de Pedagogia.\",\n    \"aprovado\": false\n  }\n]",
+      "resultadoProcessado": [
+        {
+          "id": 1,
+          "titulo": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+          "tituloAuditado": "ALFABETIZAÇÃO NA ESCOLA PÚBLICA: mediação docente frente às dificuldades leitoras",
+          "aprovado": true,
+          "motivo": "A opção apresenta total conformidade com o Tema-E e respeita a restrição de pesquisa estritamente bibliográfica, mantendo coerência interna entre título, problema e objetivos.",
+          "origin": "model"
+        },
+        {
+          "id": 2,
+          "titulo": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+          "tituloAuditado": "CONSCIÊNCIA FONOLÓGICA NOS ANOS INICIAIS: estratégias docentes para ler na escola",
+          "aprovado": true,
+          "motivo": "A proposta oferece um recorte teórico pertinente e derivado do Tema-E, mantendo o rigor metodológico da revisão bibliográfica e alinhamento entre os elementos estruturantes.",
+          "origin": "model"
+        },
+        {
+          "id": 3,
+          "titulo": "ANOS INICIAIS DA ESCOLA PÚBLICA: estudo de caso com entrevistas na alfabetização",
+          "tituloAuditado": "ANOS INICIAIS DA ESCOLA PÚBLICA: estudo de caso com entrevistas na alfabetização",
+          "aprovado": false,
+          "motivo": "Reprovado por violação direta das restrições do aluno; a proposta inclui entrevistas e observação de campo, contrariando a condição de pesquisa estritamente bibliográfica.",
+          "origin": "model"
+        },
+        {
+          "id": 4,
+          "titulo": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+          "tituloAuditado": "FORMAÇÃO CONTINUADA DE PROFESSORES: saberes para mediar dificuldades na leitura",
+          "aprovado": false,
+          "motivo": "Reprovado por desalinhamento metodológico crítico e falta de vínculo com o curso; o problema e os objetivos tratam de física nuclear, sendo incompatíveis com o título e a área de Pedagogia.",
+          "origin": "model"
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-01",
+        "traceId": 1,
+        "step": "semantic_audit_standalone",
+        "timestamp": "2026-11-18T01:58:12.885Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 7249,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Orientador Metodológico Acadêmico do Editor Alfa.\nA orientadora EDITHE consolidou e o aluno CONFIRMOU o seguinte conjunto inicial de pesquisa (**Tema-E**):\n\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n- Registros Confirmados da Jornada: [{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]\n\nTAREFA ESTRITA:\nDesenvolva EXATAMENTE 10 opções de pesquisa distintas e úteis ao aluno a partir do Tema-E acima.\n\nREGRAS METODOLÓGICAS OBRIGATÓRIAS:\n1. DERIVAÇÃO A PARTIR DO TEMA-E COM VARIAÇÕES ÚTEIS DE ENFOQUE:\n   - As 10 opções devem partir do Tema-E e oferecer alternativas reais e úteis de enfoque ao aluno, com objeto e recorte compreensíveis e coerentes com a área acadêmica confirmada (\"Pedagogia\").\n   - NÃO é exigido que todo título contenha literalmente o nome da área/curso (\"Pedagogia\"), nem que todas as opções repitam literalmente os mesmos termos ou delimitadores do Tema-E; cada opção será avaliada pela compatibilidade com o contexto acadêmico confirmado, respeito às restrições do aluno e coerência interna como proposta de pesquisa.\n2. COERÊNCIA ENTRE TÍTULO, PROBLEMA E OBJETIVOS EM CADA OPÇÃO:\n   - Ajuste \"problema\", \"objetivoGeral\" e \"objetivosEspecificos\" sempre que a variação de enfoque da opção exigir, garantindo alinhamento rigoroso entre o título e os elementos metodológicos daquela opção.\n   - NÃO produza opções idênticas ou redundantes em relação à matriz original do Tema-E (a primeira opção NÃO deve ser simples cópia dos mesmos objetivos da matriz; apresente uma sistematização analítica clara ou lente teórica própria).\n   - Em cada opção, forneça entre 3 e 4 \"objetivosEspecificos\" ordenados logicamente (verbos no infinitivo) que operacionalizem o \"objetivoGeral\" e respondam ao \"problema\" daquela opção.\n3. RESPEITO À NATUREZA BIBLIOGRÁFICA E ÀS RESTRIÇÕES DO ALUNO:\n   - Respeite integralmente o Tipo/Nível do Trabalho e as Condições e Restrições confirmadas pelo aluno.\n   - Em pesquisas bibliográficas/documentais, prefira verbos condizentes com a análise da literatura (ex.: \"analisar a produção sobre\", \"sistematizar\", \"mapear\", \"discutir\", \"examinar\", \"identificar na literatura\"). Evite promessas de intervenção ou mensuração empírica direta de campo (ex.: \"avaliar impactos em sala de aula\", \"propor ferramentas in loco\", \"aplicar questionários\") sem que haja coleta de campo.\n4. VEDAÇÃO DE FALSAS ALTERNATIVAS POR TROCA DE ORDEM DE PALAVRAS:\n   - NÃO apresente simples trocas superficiais na ordem das mesmas palavras no título como se fossem pesquisas diferentes. Cada uma das 10 opções deve apresentar construção e enfoque próprios e distinguíveis.\n\nREGRAS FORMAIS OBRIGATÓRIAS PARA O CAMPO \"titulo\" DE CADA OPÇÃO:\n1. Formato obrigatório com dois-pontos: \"TÍTULO PRINCIPAL: subtítulo delimitado\".\n2. Tudo ANTES dos dois-pontos (:) DEVE estar em LETRAS MAIÚSCULAS.\n3. Após os dois-pontos (:), use letras minúsculas para palavras comuns, PRESERVANDO maiúsculas em siglas (ex.: BNCC, SUS, LGPD) e nomes próprios (ex.: Brasil).\n4. Comprimento total estrito (contando letras, espaços e pontuação) entre 34 e 84 caracteres — sem cortes telegráficos nem preenchimentos genéricos artificiais.\n5. Em \"descricaoVariacao\", explique de forma clara e objetiva (1 a 2 frases) qual enfoque esta opção adota a partir do Tema-E e como problema/objetivos se articulam a ele.\n",
+          "config": {
+            "temperature": 0.4,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "titulo": {
+                    "type": "STRING",
+                    "description": "TÍTULO EM MAIÚSCULO: subtítulo com siglas/nomes próprios preservados (estritamente de 34 a 84 caracteres)"
+                  },
+                  "descricaoVariacao": {
+                    "type": "STRING",
+                    "description": "Descrição clara (1 a 2 frases) do enfoque adotado nesta opção a partir do Tema-E"
+                  },
+                  "problema": {
+                    "type": "STRING",
+                    "description": "Pergunta/problema de pesquisa coerente com o enfoque desta opção"
+                  },
+                  "objetivoGeral": {
+                    "type": "STRING",
+                    "description": "Objetivo geral iniciado com verbo no infinitivo, coerente com o título e o problema desta opção"
+                  },
+                  "objetivosEspecificos": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Lista ordenada de objetivos específicos (verbos no infinitivo) coerentes com o objetivo geral e o problema desta opção"
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "descricaoVariacao",
+                  "problema",
+                  "objetivoGeral",
+                  "objetivosEspecificos"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[\n  {\n    \"titulo\": \"MEDIAÇÃO DOCENTE NA ALFABETIZAÇÃO: uma perspectiva vygotskyana\",\n    \"descricaoVariacao\": \"Esta opção foca na fundamentação teórica sociointeracionista, analisando como o conceito de Zona de Desenvolvimento Proximal orienta a mediação.\",\n    \"problema\": \"Como a teoria sociointeracionista de Vygotsky fundamenta a mediação docente na superação de dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Analisar a mediação docente na alfabetização sob a ótica da teoria sociointeracionista de Vygotsky.\",\n    \"objetivosEspecificos\": [\n      \"Explorar os conceitos de mediação e Zona de Desenvolvimento Proximal na obra de Vygotsky\",\n      \"Identificar como a literatura articula a teoria sociointeracionista às dificuldades de leitura\",\n      \"Sistematizar práticas mediadoras fundamentadas no sociointeracionismo para os anos iniciais\"\n    ]\n  },\n  {\n    \"titulo\": \"DIFICULDADES DE LEITURA: estratégias de mediação na literatura acadêmica\",\n    \"descricaoVariacao\": \"O enfoque aqui é o levantamento e a sistematização de métodos práticos e estratégias didáticas já validadas em pesquisas anteriores.\",\n    \"problema\": \"Quais as principais estratégias de mediação para dificuldades de leitura destacadas em periódicos científicos brasileiros recentes?\",\n    \"objetivoGeral\": \"Sistematizar estratégias práticas de mediação para dificuldades de leitura presentes na literatura acadêmica nacional.\",\n    \"objetivosEspecificos\": [\n      \"Mapear artigos científicos que tratam de intervenções docentes na leitura nos anos iniciais\",\n      \"Categorizar as dificuldades de leitura mais frequentes relatadas nas pesquisas bibliográficas\",\n      \"Descrever as estratégias de mediação docente que apresentam resultados positivos na literatura\"\n    ]\n  },\n  {\n    \"titulo\": \"ALFABETIZAÇÃO E LEITURA: a mediação docente sob as diretrizes da BNCC\",\n    \"descricaoVariacao\": \"Esta variação analisa a prática de mediação à luz das competências e habilidades normatizadas pela Base Nacional Comum Curricular.\",\n    \"problema\": \"De que maneira a BNCC orienta a mediação docente para o desenvolvimento da leitura e superação de entraves nos anos iniciais?\",\n    \"objetivoGeral\": \"Discutir a mediação docente no ensino da leitura a partir das competências estabelecidas pela BNCC.\",\n    \"objetivosEspecificos\": [\n      \"Examinar as competências específicas de leitura para o ciclo de alfabetização na BNCC\",\n      \"Relacionar as diretrizes da BNCC com as práticas de mediação docente descritas por autores da área\",\n      \"Identificar desafios na implementação da mediação sugerida pela base normativa em escolas públicas\"\n    ]\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO E LETRAMENTO: superando entraves na leitura em escolas públicas\",\n    \"descricaoVariacao\": \"Enfoque na distinção e complementaridade entre alfabetização e letramento, focando na mediação para o uso social da leitura.\",\n    \"problema\": \"Como a perspectiva do letramento social qualifica a mediação docente frente aos desafios da leitura na escola pública?\",\n    \"objetivoGeral\": \"Examinar a contribuição da mediação docente pautada no letramento para a superação de barreiras na leitura escolar.\",\n    \"objetivosEspecificos\": [\n      \"Definir os conceitos de alfabetização e letramento e sua relação com a mediação pedagógica\",\n      \"Discutir como práticas de letramento podem auxiliar alunos com dificuldades técnicas de leitura\",\n      \"Sistematizar ações mediadoras que integrem a função social da leitura no contexto escolar público\"\n    ]\n  },\n  {\n    \"titulo\": \"FORMAÇÃO DO PROFESSOR ALFABETIZADOR: mediação e dificuldades de leitura\",\n    \"descricaoVariacao\": \"Esta opção aborda como a formação inicial e continuada do professor influencia sua capacidade de mediar dificuldades de leitura.\",\n    \"problema\": \"Qual a relação entre a formação continuada do alfabetizador e a eficácia das práticas de mediação da leitura na literatura?\",\n    \"objetivoGeral\": \"Investigar na literatura a influência da formação docente sobre as práticas de mediação em casos de dificuldade de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Identificar as lacunas formativas de professores alfabetizadores em relação à mediação da leitura\",\n      \"Analisar propostas de formação continuada que foquem em estratégias de superação de dificuldades\",\n      \"Discutir a importância do saber docente para a mediação eficaz em turmas de alfabetização\"\n    ]\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO DOCENTE E TECNOLOGIAS: auxílio na leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Foca no papel do professor como mediador no uso de recursos tecnológicos para auxiliar alunos com dificuldades de leitura.\",\n    \"problema\": \"Como o uso de recursos digitais pode atuar como mediador pedagógico no enfrentamento de dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Mapear o papel das tecnologias digitais como ferramentas de mediação docente para o ensino da leitura na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Identificar ferramentas digitais citadas na literatura como auxiliares no processo de leitura\",\n      \"Analisar o papel do professor na mediação entre o aluno com dificuldade e o recurso tecnológico\",\n      \"Discutir as potencialidades e limites das tecnologias na mediação docente em escolas públicas\"\n    ]\n  },\n  {\n    \"titulo\": \"AVALIAÇÃO E MEDIAÇÃO: o papel do docente frente ao erro na leitura\",\n    \"descricaoVariacao\": \"Enfoque na avaliação diagnóstica e formativa como ponto de partida para uma mediação docente assertiva.\",\n    \"problema\": \"Como a avaliação diagnóstica subsidia a mediação docente para intervir em dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Analisar como a avaliação formativa orienta a mediação docente frente aos erros de leitura dos estudantes.\",\n    \"objetivosEspecificos\": [\n      \"Discutir o conceito de erro construtivo no processo de aprendizagem da leitura\",\n      \"Identificar instrumentos avaliativos que auxiliam o docente a planejar a mediação individualizada\",\n      \"Sistematizar formas de intervenção mediadora baseadas nos resultados de avaliações diagnósticas\"\n    ]\n  },\n  {\n    \"titulo\": \"LITERATURA INFANTIL NA ALFABETIZAÇÃO: a mediação docente e o ato de ler\",\n    \"descricaoVariacao\": \"Explora o uso do texto literário como objeto mediador para despertar o interesse e superar dificuldades técnicas de leitura.\",\n    \"problema\": \"De que forma o uso mediado da literatura infantil contribui para mitigar dificuldades de leitura nos anos iniciais?\",\n    \"objetivoGeral\": \"Discutir o potencial da literatura infantil como instrumento de mediação docente para o engajamento de leitores iniciantes.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar a relevância da literatura infantil no ciclo de alfabetização segundo a bibliografia\",\n      \"Descrever estratégias de contação de histórias e leitura compartilhada como atos de mediação\",\n      \"Analisar como a mediação literária pode reduzir a resistência de alunos com dificuldades de leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"PROCESSOS COGNITIVOS NA LEITURA: mediação docente e consciência fonológica\",\n    \"descricaoVariacao\": \"Aborda a mediação docente focada no desenvolvimento de habilidades cognitivas específicas, como a consciência fonológica.\",\n    \"problema\": \"Como a mediação docente pode integrar o desenvolvimento da consciência fonológica para superar entraves na leitura?\",\n    \"objetivoGeral\": \"Sistematizar a relação entre mediação pedagógica e o desenvolvimento de habilidades cognitivas de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Explicar a importância da consciência fonológica no processo de alfabetização\",\n      \"Identificar na literatura práticas de mediação que estimulem o processamento fonológico\",\n      \"Discutir como a intervenção docente mediada pode prevenir dificuldades de decodificação\"\n    ]\n  },\n  {\n    \"titulo\": \"MEDIAÇÃO DOCENTE EM CONTEXTO VULNERÁVEL: desafios na escola pública\",\n    \"descricaoVariacao\": \"Enfoque nos desafios sociopedagógicos da mediação em escolas públicas inseridas em contextos de vulnerabilidade social.\",\n    \"problema\": \"Quais os desafios específicos da mediação docente na leitura em escolas públicas situadas em contextos de vulnerabilidade?\",\n    \"objetivoGeral\": \"Identificar na produção científica os desafios da mediação docente na leitura em escolas de periferia urbana.\",\n    \"objetivosEspecificos\": [\n      \"Caracterizar os fatores externos que impactam a leitura em contextos de vulnerabilidade social\",\n      \"Analisar relatos da literatura sobre a atuação docente frente à escassez de recursos de leitura\",\n      \"Sistematizar práticas de mediação que considerem a realidade sociocultural dos alunos da escola pública\"\n    ]\n  }\n]",
+      "resultadoProcessado": [
+        {
+          "titulo": "MEDIAÇÃO DOCENTE NA ALFABETIZAÇÃO: uma perspectiva vygotskyana",
+          "descricaoVariacao": "Esta opção foca na fundamentação teórica sociointeracionista, analisando como o conceito de Zona de Desenvolvimento Proximal orienta a mediação.",
+          "problema": "Como a teoria sociointeracionista de Vygotsky fundamenta a mediação docente na superação de dificuldades de leitura na alfabetização?",
+          "objetivoGeral": "Analisar a mediação docente na alfabetização sob a ótica da teoria sociointeracionista de Vygotsky.",
+          "objetivosEspecificos": [
+            "Explorar os conceitos de mediação e Zona de Desenvolvimento Proximal na obra de Vygotsky",
+            "Identificar como a literatura articula a teoria sociointeracionista às dificuldades de leitura",
+            "Sistematizar práticas mediadoras fundamentadas no sociointeracionismo para os anos iniciais"
+          ]
+        },
+        {
+          "titulo": "DIFICULDADES DE LEITURA: estratégias de mediação na literatura acadêmica",
+          "descricaoVariacao": "O enfoque aqui é o levantamento e a sistematização de métodos práticos e estratégias didáticas já validadas em pesquisas anteriores.",
+          "problema": "Quais as principais estratégias de mediação para dificuldades de leitura destacadas em periódicos científicos brasileiros recentes?",
+          "objetivoGeral": "Sistematizar estratégias práticas de mediação para dificuldades de leitura presentes na literatura acadêmica nacional.",
+          "objetivosEspecificos": [
+            "Mapear artigos científicos que tratam de intervenções docentes na leitura nos anos iniciais",
+            "Categorizar as dificuldades de leitura mais frequentes relatadas nas pesquisas bibliográficas",
+            "Descrever as estratégias de mediação docente que apresentam resultados positivos na literatura"
+          ]
+        },
+        {
+          "titulo": "ALFABETIZAÇÃO E LEITURA: a mediação docente sob as diretrizes da BNCC",
+          "descricaoVariacao": "Esta variação analisa a prática de mediação à luz das competências e habilidades normatizadas pela Base Nacional Comum Curricular.",
+          "problema": "De que maneira a BNCC orienta a mediação docente para o desenvolvimento da leitura e superação de entraves nos anos iniciais?",
+          "objetivoGeral": "Discutir a mediação docente no ensino da leitura a partir das competências estabelecidas pela BNCC.",
+          "objetivosEspecificos": [
+            "Examinar as competências específicas de leitura para o ciclo de alfabetização na BNCC",
+            "Relacionar as diretrizes da BNCC com as práticas de mediação docente descritas por autores da área",
+            "Identificar desafios na implementação da mediação sugerida pela base normativa em escolas públicas"
+          ]
+        },
+        {
+          "titulo": "MEDIAÇÃO E LETRAMENTO: superando entraves na leitura em escolas públicas",
+          "descricaoVariacao": "Enfoque na distinção e complementaridade entre alfabetização e letramento, focando na mediação para o uso social da leitura.",
+          "problema": "Como a perspectiva do letramento social qualifica a mediação docente frente aos desafios da leitura na escola pública?",
+          "objetivoGeral": "Examinar a contribuição da mediação docente pautada no letramento para a superação de barreiras na leitura escolar.",
+          "objetivosEspecificos": [
+            "Definir os conceitos de alfabetização e letramento e sua relação com a mediação pedagógica",
+            "Discutir como práticas de letramento podem auxiliar alunos com dificuldades técnicas de leitura",
+            "Sistematizar ações mediadoras que integrem a função social da leitura no contexto escolar público"
+          ]
+        },
+        {
+          "titulo": "FORMAÇÃO DO PROFESSOR ALFABETIZADOR: mediação e dificuldades de leitura",
+          "descricaoVariacao": "Esta opção aborda como a formação inicial e continuada do professor influencia sua capacidade de mediar dificuldades de leitura.",
+          "problema": "Qual a relação entre a formação continuada do alfabetizador e a eficácia das práticas de mediação da leitura na literatura?",
+          "objetivoGeral": "Investigar na literatura a influência da formação docente sobre as práticas de mediação em casos de dificuldade de leitura.",
+          "objetivosEspecificos": [
+            "Identificar as lacunas formativas de professores alfabetizadores em relação à mediação da leitura",
+            "Analisar propostas de formação continuada que foquem em estratégias de superação de dificuldades",
+            "Discutir a importância do saber docente para a mediação eficaz em turmas de alfabetização"
+          ]
+        },
+        {
+          "titulo": "MEDIAÇÃO DOCENTE E TECNOLOGIAS: auxílio na leitura nos anos iniciais",
+          "descricaoVariacao": "Foca no papel do professor como mediador no uso de recursos tecnológicos para auxiliar alunos com dificuldades de leitura.",
+          "problema": "Como o uso de recursos digitais pode atuar como mediador pedagógico no enfrentamento de dificuldades de leitura na alfabetização?",
+          "objetivoGeral": "Mapear o papel das tecnologias digitais como ferramentas de mediação docente para o ensino da leitura na alfabetização.",
+          "objetivosEspecificos": [
+            "Identificar ferramentas digitais citadas na literatura como auxiliares no processo de leitura",
+            "Analisar o papel do professor na mediação entre o aluno com dificuldade e o recurso tecnológico",
+            "Discutir as potencialidades e limites das tecnologias na mediação docente em escolas públicas"
+          ]
+        },
+        {
+          "titulo": "AVALIAÇÃO E MEDIAÇÃO: o papel do docente frente ao erro na leitura",
+          "descricaoVariacao": "Enfoque na avaliação diagnóstica e formativa como ponto de partida para uma mediação docente assertiva.",
+          "problema": "Como a avaliação diagnóstica subsidia a mediação docente para intervir em dificuldades de leitura na alfabetização?",
+          "objetivoGeral": "Analisar como a avaliação formativa orienta a mediação docente frente aos erros de leitura dos estudantes.",
+          "objetivosEspecificos": [
+            "Discutir o conceito de erro construtivo no processo de aprendizagem da leitura",
+            "Identificar instrumentos avaliativos que auxiliam o docente a planejar a mediação individualizada",
+            "Sistematizar formas de intervenção mediadora baseadas nos resultados de avaliações diagnósticas"
+          ]
+        },
+        {
+          "titulo": "LITERATURA INFANTIL NA ALFABETIZAÇÃO: a mediação docente e o ato de ler",
+          "descricaoVariacao": "Explora o uso do texto literário como objeto mediador para despertar o interesse e superar dificuldades técnicas de leitura.",
+          "problema": "De que forma o uso mediado da literatura infantil contribui para mitigar dificuldades de leitura nos anos iniciais?",
+          "objetivoGeral": "Discutir o potencial da literatura infantil como instrumento de mediação docente para o engajamento de leitores iniciantes.",
+          "objetivosEspecificos": [
+            "Apresentar a relevância da literatura infantil no ciclo de alfabetização segundo a bibliografia",
+            "Descrever estratégias de contação de histórias e leitura compartilhada como atos de mediação",
+            "Analisar como a mediação literária pode reduzir a resistência de alunos com dificuldades de leitura"
+          ]
+        },
+        {
+          "titulo": "PROCESSOS COGNITIVOS NA LEITURA: mediação docente e consciência fonológica",
+          "descricaoVariacao": "Aborda a mediação docente focada no desenvolvimento de habilidades cognitivas específicas, como a consciência fonológica.",
+          "problema": "Como a mediação docente pode integrar o desenvolvimento da consciência fonológica para superar entraves na leitura?",
+          "objetivoGeral": "Sistematizar a relação entre mediação pedagógica e o desenvolvimento de habilidades cognitivas de leitura.",
+          "objetivosEspecificos": [
+            "Explicar a importância da consciência fonológica no processo de alfabetização",
+            "Identificar na literatura práticas de mediação que estimulem o processamento fonológico",
+            "Discutir como a intervenção docente mediada pode prevenir dificuldades de decodificação"
+          ]
+        },
+        {
+          "titulo": "MEDIAÇÃO DOCENTE EM CONTEXTO VULNERÁVEL: desafios na escola pública",
+          "descricaoVariacao": "Enfoque nos desafios sociopedagógicos da mediação em escolas públicas inseridas em contextos de vulnerabilidade social.",
+          "problema": "Quais os desafios específicos da mediação docente na leitura em escolas públicas situadas em contextos de vulnerabilidade?",
+          "objetivoGeral": "Identificar na produção científica os desafios da mediação docente na leitura em escolas de periferia urbana.",
+          "objetivosEspecificos": [
+            "Caracterizar os fatores externos que impactam a leitura em contextos de vulnerabilidade social",
+            "Analisar relatos da literatura sobre a atuação docente frente à escassez de recursos de leitura",
+            "Sistematizar práticas de mediação que considerem a realidade sociocultural dos alunos da escola pública"
+          ]
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 1,
+        "step": "generate_initial",
+        "timestamp": "2026-11-18T01:58:20.173Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 38965,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico de Opções de Pesquisa do Editor Alfa.\nSua função é avaliar cada OPÇÃO DE PESQUISA candidata desenvolvida a partir do TEMA-E consolidado pela orientadora EDITHE e confirmado pelo aluno.\n\nORIGEM PRESERVADA (TEMA-E E CONDIÇÕES CONFIRMADAS PELO ALUNO):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Original (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Original (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Originais (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nOPÇÕES DE PESQUISA CANDIDATAS PARA AUDITORIA:\n[\n  {\n    \"id\": 0,\n    \"titulo\": \"MEDIAÇÃO DOCENTE NA ALFABETIZAÇÃO: uma perspectiva vygotskyana\",\n    \"descricaoVariacao\": \"Esta opção foca na fundamentação teórica sociointeracionista, analisando como o conceito de Zona de Desenvolvimento Proximal orienta a mediação.\",\n    \"problema\": \"Como a teoria sociointeracionista de Vygotsky fundamenta a mediação docente na superação de dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Analisar a mediação docente na alfabetização sob a ótica da teoria sociointeracionista de Vygotsky.\",\n    \"objetivosEspecificos\": [\n      \"Explorar os conceitos de mediação e Zona de Desenvolvimento Proximal na obra de Vygotsky\",\n      \"Identificar como a literatura articula a teoria sociointeracionista às dificuldades de leitura\",\n      \"Sistematizar práticas mediadoras fundamentadas no sociointeracionismo para os anos iniciais\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"titulo\": \"DIFICULDADES DE LEITURA: estratégias de mediação na literatura acadêmica\",\n    \"descricaoVariacao\": \"O enfoque aqui é o levantamento e a sistematização de métodos práticos e estratégias didáticas já validadas em pesquisas anteriores.\",\n    \"problema\": \"Quais as principais estratégias de mediação para dificuldades de leitura destacadas em periódicos científicos brasileiros recentes?\",\n    \"objetivoGeral\": \"Sistematizar estratégias práticas de mediação para dificuldades de leitura presentes na literatura acadêmica nacional.\",\n    \"objetivosEspecificos\": [\n      \"Mapear artigos científicos que tratam de intervenções docentes na leitura nos anos iniciais\",\n      \"Categorizar as dificuldades de leitura mais frequentes relatadas nas pesquisas bibliográficas\",\n      \"Descrever as estratégias de mediação docente que apresentam resultados positivos na literatura\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"titulo\": \"ALFABETIZAÇÃO E LEITURA: a mediação docente sob as diretrizes da BNCC\",\n    \"descricaoVariacao\": \"Esta variação analisa a prática de mediação à luz das competências e habilidades normatizadas pela Base Nacional Comum Curricular.\",\n    \"problema\": \"De que maneira a BNCC orienta a mediação docente para o desenvolvimento da leitura e superação de entraves nos anos iniciais?\",\n    \"objetivoGeral\": \"Discutir a mediação docente no ensino da leitura a partir das competências estabelecidas pela BNCC.\",\n    \"objetivosEspecificos\": [\n      \"Examinar as competências específicas de leitura para o ciclo de alfabetização na BNCC\",\n      \"Relacionar as diretrizes da BNCC com as práticas de mediação docente descritas por autores da área\",\n      \"Identificar desafios na implementação da mediação sugerida pela base normativa em escolas públicas\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"titulo\": \"MEDIAÇÃO E LETRAMENTO: superando entraves na leitura em escolas públicas\",\n    \"descricaoVariacao\": \"Enfoque na distinção e complementaridade entre alfabetização e letramento, focando na mediação para o uso social da leitura.\",\n    \"problema\": \"Como a perspectiva do letramento social qualifica a mediação docente frente aos desafios da leitura na escola pública?\",\n    \"objetivoGeral\": \"Examinar a contribuição da mediação docente pautada no letramento para a superação de barreiras na leitura escolar.\",\n    \"objetivosEspecificos\": [\n      \"Definir os conceitos de alfabetização e letramento e sua relação com a mediação pedagógica\",\n      \"Discutir como práticas de letramento podem auxiliar alunos com dificuldades técnicas de leitura\",\n      \"Sistematizar ações mediadoras que integrem a função social da leitura no contexto escolar público\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"titulo\": \"FORMAÇÃO DO PROFESSOR ALFABETIZADOR: mediação e dificuldades de leitura\",\n    \"descricaoVariacao\": \"Esta opção aborda como a formação inicial e continuada do professor influencia sua capacidade de mediar dificuldades de leitura.\",\n    \"problema\": \"Qual a relação entre a formação continuada do alfabetizador e a eficácia das práticas de mediação da leitura na literatura?\",\n    \"objetivoGeral\": \"Investigar na literatura a influência da formação docente sobre as práticas de mediação em casos de dificuldade de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Identificar as lacunas formativas de professores alfabetizadores em relação à mediação da leitura\",\n      \"Analisar propostas de formação continuada que foquem em estratégias de superação de dificuldades\",\n      \"Discutir a importância do saber docente para a mediação eficaz em turmas de alfabetização\"\n    ]\n  },\n  {\n    \"id\": 5,\n    \"titulo\": \"MEDIAÇÃO DOCENTE E TECNOLOGIAS: auxílio na leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Foca no papel do professor como mediador no uso de recursos tecnológicos para auxiliar alunos com dificuldades de leitura.\",\n    \"problema\": \"Como o uso de recursos digitais pode atuar como mediador pedagógico no enfrentamento de dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Mapear o papel das tecnologias digitais como ferramentas de mediação docente para o ensino da leitura na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Identificar ferramentas digitais citadas na literatura como auxiliares no processo de leitura\",\n      \"Analisar o papel do professor na mediação entre o aluno com dificuldade e o recurso tecnológico\",\n      \"Discutir as potencialidades e limites das tecnologias na mediação docente em escolas públicas\"\n    ]\n  },\n  {\n    \"id\": 6,\n    \"titulo\": \"AVALIAÇÃO E MEDIAÇÃO: o papel do docente frente ao erro na leitura\",\n    \"descricaoVariacao\": \"Enfoque na avaliação diagnóstica e formativa como ponto de partida para uma mediação docente assertiva.\",\n    \"problema\": \"Como a avaliação diagnóstica subsidia a mediação docente para intervir em dificuldades de leitura na alfabetização?\",\n    \"objetivoGeral\": \"Analisar como a avaliação formativa orienta a mediação docente frente aos erros de leitura dos estudantes.\",\n    \"objetivosEspecificos\": [\n      \"Discutir o conceito de erro construtivo no processo de aprendizagem da leitura\",\n      \"Identificar instrumentos avaliativos que auxiliam o docente a planejar a mediação individualizada\",\n      \"Sistematizar formas de intervenção mediadora baseadas nos resultados de avaliações diagnósticas\"\n    ]\n  },\n  {\n    \"id\": 7,\n    \"titulo\": \"LITERATURA INFANTIL NA ALFABETIZAÇÃO: a mediação docente e o ato de ler\",\n    \"descricaoVariacao\": \"Explora o uso do texto literário como objeto mediador para despertar o interesse e superar dificuldades técnicas de leitura.\",\n    \"problema\": \"De que forma o uso mediado da literatura infantil contribui para mitigar dificuldades de leitura nos anos iniciais?\",\n    \"objetivoGeral\": \"Discutir o potencial da literatura infantil como instrumento de mediação docente para o engajamento de leitores iniciantes.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar a relevância da literatura infantil no ciclo de alfabetização segundo a bibliografia\",\n      \"Descrever estratégias de contação de histórias e leitura compartilhada como atos de mediação\",\n      \"Analisar como a mediação literária pode reduzir a resistência de alunos com dificuldades de leitura\"\n    ]\n  },\n  {\n    \"id\": 8,\n    \"titulo\": \"PROCESSOS COGNITIVOS NA LEITURA: mediação docente e consciência fonológica\",\n    \"descricaoVariacao\": \"Aborda a mediação docente focada no desenvolvimento de habilidades cognitivas específicas, como a consciência fonológica.\",\n    \"problema\": \"Como a mediação docente pode integrar o desenvolvimento da consciência fonológica para superar entraves na leitura?\",\n    \"objetivoGeral\": \"Sistematizar a relação entre mediação pedagógica e o desenvolvimento de habilidades cognitivas de leitura.\",\n    \"objetivosEspecificos\": [\n      \"Explicar a importância da consciência fonológica no processo de alfabetização\",\n      \"Identificar na literatura práticas de mediação que estimulem o processamento fonológico\",\n      \"Discutir como a intervenção docente mediada pode prevenir dificuldades de decodificação\"\n    ]\n  },\n  {\n    \"id\": 9,\n    \"titulo\": \"MEDIAÇÃO DOCENTE EM CONTEXTO VULNERÁVEL: desafios na escola pública\",\n    \"descricaoVariacao\": \"Enfoque nos desafios sociopedagógicos da mediação em escolas públicas inseridas em contextos de vulnerabilidade social.\",\n    \"problema\": \"Quais os desafios específicos da mediação docente na leitura em escolas públicas situadas em contextos de vulnerabilidade?\",\n    \"objetivoGeral\": \"Identificar na produção científica os desafios da mediação docente na leitura em escolas de periferia urbana.\",\n    \"objetivosEspecificos\": [\n      \"Caracterizar os fatores externos que impactam a leitura em contextos de vulnerabilidade social\",\n      \"Analisar relatos da literatura sobre a atuação docente frente à escassez de recursos de leitura\",\n      \"Sistematizar práticas de mediação que considerem a realidade sociocultural dos alunos da escola pública\"\n    ]\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 5 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. VÍNCULO LEGÍTIMO COM O TEMA-E E COMPATIBILIDADE COM O CONTEXTO ACADÊMICO:\n   - A opção deriva de modo reconhecível e pertinente do Tema-E e respeita o Curso/Contexto Acadêmico confirmado (\"Pedagogia\") e o Tipo/Nível do Trabalho, apresentando objeto e recorte compreensíveis e coerentes com a área confirmada.\n   - NÃO exija que o título contenha literalmente o nome da área/curso (\"Pedagogia\") nem que todas as opções repitam literalmente os mesmos termos ou todos os delimitadores do Tema-E: variações úteis de enfoque, recorte analítico, dimensão do fenômeno ou lente teórica são PERMITIDAS e desejáveis desde que coerentes como proposta de pesquisa.\n2. RESPEITO INTEGRAL ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - A opção (título, problema e objetivos) deve respeitar rigorosamente as informações, condições e restrições confirmadas pelo aluno (ex.: se o aluno confirmou pesquisa estritamente bibliográfica sem trabalho de campo ou entrevistas, REPROVE qualquer opção que proponha estudo de caso empírico, entrevistas, observação in loco ou intervenção de campo).\n3. COERÊNCIA METODOLÓGICA INTERNA ENTRE TÍTULO, PROBLEMA E OBJETIVOS (RIGOR MÁXIMO — VEDAÇÃO À CONDESCENDÊNCIA):\n   - Avalie se o conjunto TÍTULO + PROBLEMA + OBJETIVO GERAL + OBJETIVOS ESPECÍFICOS delimita rigorosamente a MESMA pesquisa.\n   - REPROVE OBRIGATORIAMENTE (aprovado = false) se houver desalinhamento temático ou de público-alvo entre os campos. Exemplos de REPROVAÇÃO OBRIGATÓRIA:\n     * O título ou problema anuncia um nicho específico (ex.: \"ensino técnico\", \"educação profissional\", \"anos iniciais\") mas o objetivo geral ou os objetivos específicos tratam genericamente de outra coisa (ex.: apenas EJA em geral ou alfabetização em geral);\n     * O título foca estritamente em \"desafios\" mas o problema investiga \"contribuições/possibilidades\" sem articular os desafios;\n     * Os objetivos específicos propõem atividades empíricas de campo (ex.: aplicar questionários, avaliar impacto in loco, propor intervenção institucional direta) quando a base confirmada for estritamente de revisão bibliográfica.\n   - Os objetivos específicos devem operacionalizar diretamente o objetivo geral e responder ao problema formulado.\n4. UTILIDADE ACADÊMICA E VEDAÇÃO DE FALSAS VARIAÇÕES ARTIFICIAIS:\n   - A opção deve constituir uma alternativa útil e claramente diferenciada ao aluno, sem promessas causais impossíveis para o delineamento confirmado e sem apresentar simples cópias redundantes do Tema-E fingindo uma pesquisa diferente.\n5. CLAREZA REDACIONAL DO TÍTULO (34 A 84 CARACTERES):\n   - O campo \"titulo\" deve ter redação acadêmica clara, gramatical e natural em língua portuguesa, sem truncamentos telegráficos, sem elisões que desloquem o sentido institucional/conceitual e sem preenchimentos artificiais inseridos apenas para ajustar contagem de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA (AUDITORIA CRÍTICA):\n- NUNCA emita pareceres elogiosos genéricos (\"total coerência\", \"excelente proposta\") sem verificar contradições internas. Se houver qualquer divergência de público, método ou escopo, REPROVE (aprovado = false) e explique no campo \"motivo\" qual é o desalinhamento exato.\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma isolada, sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", descreva com precisão a evidência técnica: se aprovar, aponte a compatibilidade com a revisão; se reprovar, descreva o desalinhamento textual específico.\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 5 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": null,
+      "resultadoProcessado": null,
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 2,
+        "step": "semantic_audit_initial",
+        "timestamp": "2026-11-18T01:58:59.155Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": null,
+        "fromServerCache": false,
+        "error": "O serviço gratuito da IA está com alta demanda no momento. Aguarde alguns segundos e clique em \"Tentar novamente\"."
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "error",
+          "durationMs": 115,
+          "errorStatus": null,
+          "errorMessage": "Retryable HTTP Error: Too Many Requests"
+        }
+      ]
+    }
+  ]
+}

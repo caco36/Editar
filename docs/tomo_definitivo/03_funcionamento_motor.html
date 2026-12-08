@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 3: FUNCIONAMENTO DO MOTOR ACADÊMICO (ACADEMIC ENGINE)</h1>
+        <p>Este capítulo disseca o arquivo <code>/src/logic/AcademicEngine.ts</code> linha por linha. Este arquivo é o núcleo de formatação e paginação do sistema, operando sob o "Protocolo de Sincronia FIOCRUZ" (MPL v1.2).</p>
+
+        <h2>3.1 CONSTANTES GLOBAIS DE CALIBRAGEM</h2>
+        <p>O motor inicia definindo três constantes fundamentais que controlam o volume do trabalho:</p>
+        <div class="code-block">
+export const TEMA_MIN = 34;
+export const TEMA_MAX = 84;
+export const RENDIMENTO_PAG = 2300; <span class="comment">// Caracteres por página</span>
+        </div>
+        <p>A constante <code>RENDIMENTO_PAG</code> (2300 caracteres) é a base matemática para todo o cálculo de paginação virtual do sistema, determinando o volume de texto que a IA precisará gerar posteriormente.</p>
+
+        <h2>3.2 LÓGICA DE CÁLCULO DE VOLUME (calculateVolume)</h2>
+        <p>A função <code>calculateVolume(pages: number)</code> recebe a quantidade de páginas solicitada pelo usuário no frontend e distribui esse volume entre Introdução, Desenvolvimento e Conclusão.</p>
+        <ul>
+            <li><strong>Trava de Segurança:</strong> <code>Math.max(15, Math.min(22, pages))</code>. O sistema força que o trabalho tenha no mínimo 15 e no máximo 22 páginas, ignorando inputs absurdos do usuário.</li>
+            <li><strong>Distribuição Percentual:</strong>
+                <ul>
+                    <li><strong>Introdução:</strong> Recebe 8.5% do total de páginas (arredondado para cima via <code>Math.ceil</code>).</li>
+                    <li><strong>Conclusão:</strong> Recebe 7% do restante das páginas.</li>
+                    <li><strong>Desenvolvimento:</strong> Fica com o saldo exato (Total - Intro - Conclusão).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>3.3 ESTILIZAÇÃO HIERÁRQUICA (getSectionStyle)</h2>
+        <p>Baseado estritamente no Quadro 17 do Manual FIOCRUZ (Pág 129), a função <code>getSectionStyle(level)</code> define o CSS exato para cada nível de título no sumário:</p>
+        <ul>
+            <li><strong>Nível 1 (Ex: 1 INTRODUÇÃO):</strong> Negrito, Caixa Alta (Uppercase).</li>
+            <li><strong>Nível 2 (Ex: 1.1 SUBTÍTULO):</strong> Normal, Caixa Alta.</li>
+            <li><strong>Nível 3 (Ex: 1.1.1 Título):</strong> Negrito, Caixa Baixa (None).</li>
+            <li><strong>Nível 4 (Ex: 1.1.1.1 Título):</strong> Normal, Caixa Baixa.</li>
+            <li><strong>Nível 5 (Ex: 1.1.1.1.1 Título):</strong> Normal, Itálico.</li>
+        </ul>
+
+        <h2>3.4 PARSING E LIMPEZA DE MARKDOWN (parseChapters)</h2>
+        <p>A IA (GenesisAI) gera o sumário em texto bruto (Markdown). A função <code>parseChapters(raw)</code> limpa e estrutura esse texto em um Array de objetos:</p>
+        <ol>
+            <li><strong>Limpeza Inicial (clean):</strong> Remove asteriscos (<code>**</code>, <code>*</code>), hashtags (<code>#</code>) e underlines (<code>__</code>) gerados pela IA.</li>
+            <li><strong>Filtro de Ruído:</strong> Usa Regex para apagar "alucinações" comuns da IA, como <code>(ELEMENTO OBRIGATÓRIO)</code>, <code>(PÓS-TEXTUAL)</code> e a palavra <code>PÁGINA</code>.</li>
+            <li><strong>Extração via Regex:</strong> Aplica a expressão <code>/^([\d.]+)\s+(.*?)(?:\.{2,})?\s*(\d*)$/</code> para capturar três grupos:
+                <ul>
+                    <li><strong>Grupo 1:</strong> O número do capítulo (ex: "1.2"). O nível hierárquico é calculado dividindo a string pelos pontos (<code>split('.').length</code>).</li>
+                    <li><strong>Grupo 2:</strong> O título do capítulo. Aplica-se a "CORREÇÃO 1" documentada no código, que normaliza espaços antes de dois pontos (<code>\s+:\s+</code> para <code>: </code>).</li>
+                    <li><strong>Grupo 3:</strong> A página (se a IA tiver gerado, o que será ignorado pela repaginação).</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>3.5 REPAGINAÇÃO VIRTUAL (repaginate)</h2>
+        <p>Esta função sobrescreve qualquer número de página gerado pela IA, aplicando a matemática estrita do <code>calculateVolume</code>:</p>
+        <ul>
+            <li>A Introdução é forçada para a página inicial do intervalo de introdução.</li>
+            <li>A Conclusão e as Referências são forçadas para seus respectivos intervalos finais.</li>
+            <li>Os capítulos de Desenvolvimento recebem um "orçamento de páginas" (<code>pageBudget</code>). O sistema calcula um incremento por item (<code>incrementPerItem = Math.max(0.4, pageBudget / totalItems)</code>) e vai somando esse valor a cada capítulo, arredondando para baixo (<code>Math.floor</code>) para gerar o número da página no sumário de forma progressiva e realista.</li>
+        </ul>
+
+        <h2>3.6 RENDERIZAÇÃO DINÂMICA DO SUMÁRIO (renderTOC)</h2>
+        <p>A etapa final gera o HTML que será injetado no <code>index.tsx</code> (linhas 723 e 980). A estrutura visual é construída com extrema precisão CSS:</p>
+        <div class="code-block">
+&lt;div style="display:grid; grid-template-columns: <span class="highlight">48px 1fr 22px</span>; gap:2px; margin-bottom:8px; ..."&gt;
+        </div>
+        <ul>
+            <li><strong>Grid Otimizado:</strong> Usa 3 colunas exatas: 48px para o número (ex: "1.1"), 1fr (fração restante) para o título e os pontilhados, e 22px para o número da página.</li>
+            <li><strong>O Truque dos Pontilhados:</strong> O título fica dentro de uma <code>div</code> com <code>position: relative</code> e <code>overflow: hidden</code>. Dentro dela, há uma linha com <code>border-bottom: 1px dotted #000; position: absolute; bottom: 5px; width: 100%; z-index: 1;</code>. O texto do título fica por cima com <code>background: #fff; z-index: 2;</code>. Isso cria a ilusão perfeita de pontilhados preenchendo o espaço vazio até o número da página, independente do tamanho da tela.</li>
+            <li><strong>GIC-010 FIX V4:</strong> O código documenta explicitamente a remoção de uma função antiga chamada <code>preventWidows</code>. Ela criava blocos inquebráveis em títulos longos, forçando quebras de linha prematuras no grid. Sua remoção permitiu que o navegador quebrasse as linhas naturalmente.</li>
+        </ul>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 3</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Constantes globais e RENDIMENTO_PAG documentados.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Matemática exata do calculateVolume explicada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Regex de extração de capítulos detalhada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Lógica de repaginação virtual (incrementPerItem) mapeada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> CSS Grid e truque dos pontilhados do renderTOC dissecados.</div>
+        </div>
+    </div>
+</body>
+</html>

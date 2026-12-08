@@ -1,0 +1,1031 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "id": "etapa_1",
+      "order": 1,
+      "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+      "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+      "status": "validada",
+      "verificationReport": "Etapa 1 validada pelo usuário após entrega dos itens 1.1 a 1.5, build/tsc limpos e bateria determinística + JSDOM E2E 100% aprovada.",
+      "verifiedAt": "2026-11-20T20:50:03.549Z",
+      "items": [
+        {
+          "id": "chk_1_1",
+          "code": "1.1",
+          "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+          "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+          "status": "concluido",
+          "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+          "updatedAt": "2026-11-20T20:43:49.655Z"
+        },
+        {
+          "id": "chk_1_2",
+          "code": "1.2",
+          "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+          "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+          "status": "concluido",
+          "evidenceNote": "Implementado painel no Editor e modal NBR 6023 para busca no acervo RAG (0 tokens), cadastro manual (Livro/Artigo/Site/Legislação), ordenação A-Z e inserção direta da citação no texto. Validado em test_etapa1_quality_tools.ts.",
+          "updatedAt": "2026-11-20T20:43:49.681Z"
+        },
+        {
+          "id": "chk_1_3",
+          "code": "1.3",
+          "title": "Refinamento Pontual pela Edithe",
+          "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+          "status": "concluido",
+          "evidenceNote": "Implementado refinamento pontual pela Edithe (Expandir, Resumir, Tom Acadêmico, Gramática) usando gemini-3-flash-preview com comparação visual Antes x Depois e aceite explícito antes de aplicar. Validado em test_etapa1_quality_tools.ts.",
+          "updatedAt": "2026-11-20T20:43:49.689Z"
+        },
+        {
+          "id": "chk_1_4",
+          "code": "1.4",
+          "title": "Histórico Automático de Versões por Seção",
+          "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+          "status": "concluido",
+          "evidenceNote": "Implementado histórico persistente de versões por seção (snapshots automáticos antes de geração/refinamento, salvamento manual, checkpoint de edição e restauração em 1 clique com backup). Validado em test_etapa1_quality_tools.ts.",
+          "updatedAt": "2026-11-20T20:43:49.696Z"
+        },
+        {
+          "id": "chk_1_5",
+          "code": "1.5",
+          "title": "Checagem de Originalidade / Similaridade Interna",
+          "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+          "status": "concluido",
+          "evidenceNote": "Implementado detector determinístico 0-tokens de similaridade interna (shingles de 7 palavras entre/dentro das seções e alerta de blocos densos sem fonte no Desenvolvimento). Validado em test_etapa1_quality_tools.ts.",
+          "updatedAt": "2026-11-20T20:43:49.702Z"
+        }
+      ]
+    },
+    {
+      "id": "etapa_2",
+      "order": 2,
+      "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+      "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+      "status": "em_andamento",
+      "verificationReport": "",
+      "verifiedAt": null,
+      "items": [
+        {
+          "id": "chk_2_1",
+          "code": "2.1",
+          "title": "Autenticação Real de Usuários",
+          "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        },
+        {
+          "id": "chk_2_2",
+          "code": "2.2",
+          "title": "Persistência de Projetos em Nuvem",
+          "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        },
+        {
+          "id": "chk_2_3",
+          "code": "2.3",
+          "title": "Separação de Perfil (Aluno vs. Administrador)",
+          "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        },
+        {
+          "id": "chk_2_4",
+          "code": "2.4",
+          "title": "Controle de Plano e Cota de IA no Servidor",
+          "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        }
+      ]
+    },
+    {
+      "id": "etapa_3",
+      "order": 3,
+      "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+      "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+      "status": "pendente",
+      "verificationReport": "",
+      "verifiedAt": null,
+      "items": [
+        {
+          "id": "chk_3_1",
+          "code": "3.1",
+          "title": "Auditoria Completa de PDF e DOCX",
+          "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        },
+        {
+          "id": "chk_3_2",
+          "code": "3.2",
+          "title": "Saneamento Final do Painel SILA",
+          "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        },
+        {
+          "id": "chk_3_3",
+          "code": "3.3",
+          "title": "Relatório Final de Liberação para Produção",
+          "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+          "status": "pendente",
+          "evidenceNote": "",
+          "updatedAt": "2026-11-20T20:27:14.543Z"
+        }
+      ]
+    }
+  ],
+  "undoStack": [
+    {
+      "label": "Atualizar item 1.1",
+      "timestamp": "2026-11-20T20:43:49.655Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Atualizar item 1.2",
+      "timestamp": "2026-11-20T20:43:49.681Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "concluido",
+              "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+              "updatedAt": "2026-11-20T20:43:49.655Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Atualizar item 1.3",
+      "timestamp": "2026-11-20T20:43:49.689Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "concluido",
+              "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+              "updatedAt": "2026-11-20T20:43:49.655Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "concluido",
+              "evidenceNote": "Implementado painel no Editor e modal NBR 6023 para busca no acervo RAG (0 tokens), cadastro manual (Livro/Artigo/Site/Legislação), ordenação A-Z e inserção direta da citação no texto. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.681Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Atualizar item 1.4",
+      "timestamp": "2026-11-20T20:43:49.696Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "concluido",
+              "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+              "updatedAt": "2026-11-20T20:43:49.655Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "concluido",
+              "evidenceNote": "Implementado painel no Editor e modal NBR 6023 para busca no acervo RAG (0 tokens), cadastro manual (Livro/Artigo/Site/Legislação), ordenação A-Z e inserção direta da citação no texto. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.681Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "concluido",
+              "evidenceNote": "Implementado refinamento pontual pela Edithe (Expandir, Resumir, Tom Acadêmico, Gramática) usando gemini-3-flash-preview com comparação visual Antes x Depois e aceite explícito antes de aplicar. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.689Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Atualizar item 1.5",
+      "timestamp": "2026-11-20T20:43:49.702Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "concluido",
+              "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+              "updatedAt": "2026-11-20T20:43:49.655Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "concluido",
+              "evidenceNote": "Implementado painel no Editor e modal NBR 6023 para busca no acervo RAG (0 tokens), cadastro manual (Livro/Artigo/Site/Legislação), ordenação A-Z e inserção direta da citação no texto. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.681Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "concluido",
+              "evidenceNote": "Implementado refinamento pontual pela Edithe (Expandir, Resumir, Tom Acadêmico, Gramática) usando gemini-3-flash-preview com comparação visual Antes x Depois e aceite explícito antes de aplicar. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.689Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "concluido",
+              "evidenceNote": "Implementado histórico persistente de versões por seção (snapshots automáticos antes de geração/refinamento, salvamento manual, checkpoint de edição e restauração em 1 clique com backup). Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.696Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Validar etapa_1",
+      "timestamp": "2026-11-20T20:50:03.549Z",
+      "stages": [
+        {
+          "id": "etapa_1",
+          "order": 1,
+          "title": "ETAPA 1 — Qualidade ABNT, Citações e Refinamento no Editor",
+          "objective": "Garantir que o texto gerado, editado e conferido pelo aluno atenda à ABNT antes da exportação.",
+          "status": "em_andamento",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_1_1",
+              "code": "1.1",
+              "title": "Checklist Rigoroso ABNT (Automático / 0 tokens)",
+              "description": "Cruzamento entre citações (AUTOR, ano) no texto e lista de Referências, alerta de citações diretas > 3 linhas, extensão do Resumo (150–500 palavras) e elementos obrigatórios NBR 14724.",
+              "status": "concluido",
+              "evidenceNote": "Implementado motor determinístico 0-tokens (cruzamento citações x referências, citações diretas >3 linhas, NBR 6028 Resumo/Abstract, NBR 14724 e ordenação A-Z). Validado em test_etapa1_quality_tools.ts, tsc --noEmit e vite build.",
+              "updatedAt": "2026-11-20T20:43:49.655Z"
+            },
+            {
+              "id": "chk_1_2",
+              "code": "1.2",
+              "title": "Busca e Inclusão Manual de Referências (NBR 6023)",
+              "description": "Painel no Editor para pesquisar fontes adicionais ou cadastrar manualmente livro/artigo/site e inserir a citação no parágrafo.",
+              "status": "concluido",
+              "evidenceNote": "Implementado painel no Editor e modal NBR 6023 para busca no acervo RAG (0 tokens), cadastro manual (Livro/Artigo/Site/Legislação), ordenação A-Z e inserção direta da citação no texto. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.681Z"
+            },
+            {
+              "id": "chk_1_3",
+              "code": "1.3",
+              "title": "Refinamento Pontual pela Edithe",
+              "description": "Ações por seção/trecho (Expandir, Resumir, Corrigir Tom Acadêmico e Gramática) com comparação Antes x Depois antes de aplicar.",
+              "status": "concluido",
+              "evidenceNote": "Implementado refinamento pontual pela Edithe (Expandir, Resumir, Tom Acadêmico, Gramática) usando gemini-3-flash-preview com comparação visual Antes x Depois e aceite explícito antes de aplicar. Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.689Z"
+            },
+            {
+              "id": "chk_1_4",
+              "code": "1.4",
+              "title": "Histórico Automático de Versões por Seção",
+              "description": "Snapshots automáticos antes de alterações assistidas e restauração de versão anterior com 1 clique.",
+              "status": "concluido",
+              "evidenceNote": "Implementado histórico persistente de versões por seção (snapshots automáticos antes de geração/refinamento, salvamento manual, checkpoint de edição e restauração em 1 clique com backup). Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.696Z"
+            },
+            {
+              "id": "chk_1_5",
+              "code": "1.5",
+              "title": "Checagem de Originalidade / Similaridade Interna",
+              "description": "Detector determinístico de trechos repetidos ou sem atribuição de fonte antes da exportação final.",
+              "status": "concluido",
+              "evidenceNote": "Implementado detector determinístico 0-tokens de similaridade interna (shingles de 7 palavras entre/dentro das seções e alerta de blocos densos sem fonte no Desenvolvimento). Validado em test_etapa1_quality_tools.ts.",
+              "updatedAt": "2026-11-20T20:43:49.702Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_2",
+          "order": 2,
+          "title": "ETAPA 2 — Autenticação, Nuvem e Proteção Admin (PWA + Letra Alfa)",
+          "objective": "Conectar acesso real de assinantes do ecossistema Letra Alfa, persistência segura e bloqueio de ferramentas técnicas ao usuário final.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_2_1",
+              "code": "2.1",
+              "title": "Autenticação Real de Usuários",
+              "description": "Substituição do login simulado por sessão autenticada integrada ao portal Letra Alfa / provedor escolhido.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_2",
+              "code": "2.2",
+              "title": "Persistência de Projetos em Nuvem",
+              "description": "Sincronização segura dos projetos por usuário sem perder o funcionamento offline-first do PWA.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_3",
+              "code": "2.3",
+              "title": "Separação de Perfil (Aluno vs. Administrador)",
+              "description": "Ocultar abas internas de Configurações (Caderno de Erros, Auditoria, Logs, MPL/TSAC) para contas de alunos.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_2_4",
+              "code": "2.4",
+              "title": "Controle de Plano e Cota de IA no Servidor",
+              "description": "Autorização de consumo da API Gemini no backend vinculada ao plano ativo do usuário.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        },
+        {
+          "id": "etapa_3",
+          "order": 3,
+          "title": "ETAPA 3 — Homologação Final de Exportação e Liberação Comercial",
+          "objective": "Validar documentos finais PDF/DOCX, vitrine SILA e emitir relatório final de prontidão.",
+          "status": "pendente",
+          "verificationReport": "",
+          "verifiedAt": null,
+          "items": [
+            {
+              "id": "chk_3_1",
+              "code": "3.1",
+              "title": "Auditoria Completa de PDF e DOCX",
+              "description": "Validação ponta a ponta com capa, logo institucional, ficha catalográfica, resumo/abstract, sumário, referências e Fase 4.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_2",
+              "code": "3.2",
+              "title": "Saneamento Final do Painel SILA",
+              "description": "Conferência de navegação pública, badges de módulos futuros e ausência de links quebrados.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            },
+            {
+              "id": "chk_3_3",
+              "code": "3.3",
+              "title": "Relatório Final de Liberação para Produção",
+              "description": "Bateria integral aprovada e checklist 100% assinado antes de publicar em produção.",
+              "status": "pendente",
+              "evidenceNote": "",
+              "updatedAt": "2026-11-20T20:27:14.543Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-20T20:50:03.549Z"
+}

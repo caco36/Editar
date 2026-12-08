@@ -1,0 +1,99 @@
+{
+  "runId": "e3_matriz_rag__det_2026-11-19T03-26-04-364Z_kkns",
+  "timestamp": "2026-11-19T03:26:04.364Z",
+  "stageId": "etapa_3_matriz_rag_fiscal",
+  "stageLabel": "Etapa 3 · Matriz, RAG & Fiscal",
+  "mode": "deterministico",
+  "sourceMode": "benchmark_opt01",
+  "durationMs": 6,
+  "status": "DESVIO_DETECTADO",
+  "apiCallsMade": 0,
+  "modelUsed": null,
+  "expectedSummary": "Audita entrega 1:1 da MatrizMetodologica, abrangência real de FiscalAgent.auditMatriz e origem das citações (RAG Real vs MOCK local).",
+  "actualSummary": "2/4 critérios aprovados; 2 desvio(s) detectado(s): E3-CITACOES-ORIGEM (Origem e aderência temática das citações coletadas (SearchAgent)); E3-TSAC-REFERENCIAS (Alocação TSAC [S] e geração de Referências ABNT NBR 6023).",
+  "summaryStats": {
+    "totalChecks": 4,
+    "passedCount": 2,
+    "deviationCount": 2,
+    "criticalCount": 1
+  },
+  "inputsSnapshot": {
+    "sourceMode": "benchmark_opt01",
+    "course": "Pedagogia",
+    "theme": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+    "matrizPresente": true,
+    "matrizCountOk": true,
+    "citationsSampleCount": 5
+  },
+  "checks": [
+    {
+      "code": "E3-MATRIZ-1PARA1",
+      "label": "Fidelidade 1:1 da MatrizMetodologica entregue ao motor",
+      "category": "Ponte EDITHE -> Sumário",
+      "expected": "Matriz idêntica (1:1) à opção confirmada / base consolidada, sem regeneração silenciosa.",
+      "actual": "1:1 confirmada (3 objetivos)",
+      "passed": true,
+      "severity": "ok",
+      "detail": "Vínculo 1:1 com OPT-01: tema=true, problema=true, objGeral=true, objsEspecificos=true. Tema-E preservado separadamente=\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"",
+      "targetModule": "EditheMatrixBridge.ts"
+    },
+    {
+      "code": "E3-FISCAL-MATRIZ-COBERTURA",
+      "label": "Cobertura real da auditoria FiscalAgent.auditMatriz",
+      "category": "Auditoria Fiscal",
+      "expected": "Aprovar matriz válida (3–5 objetivos aderentes) e indeferir matriz desconexa ou com objetivos duplicados.",
+      "actual": "Matriz ativa=\"DEFERIDO\" (score=100) | Teste matriz desconexa=\"INDEFERIDO\" | Teste duplicidade=\"INDEFERIDO\".",
+      "passed": true,
+      "severity": "ok",
+      "detail": "FiscalAgent.auditMatriz valida completude, ausência de duplicidade, blacklist e aderência temática ao curso \"Pedagogia\" sem custo extra de API.",
+      "targetModule": "FiscalAgent.ts"
+    },
+    {
+      "code": "E3-CITACOES-ORIGEM",
+      "label": "Origem e aderência temática das citações coletadas (SearchAgent)",
+      "category": "Busca Bibliográfica (RAG)",
+      "expected": "Citações reais e verificadas aderentes ao curso \"Pedagogia\" com referência ABNT NBR 6023.",
+      "actual": "DESVIO: Citações simuladas/MOCK de Marketing/Administração (KOTLER, PORTER, CHRISTENSEN, SOLOMON, NONAKA) usadas em trabalho de \"Pedagogia\"!",
+      "passed": false,
+      "severity": "critico",
+      "detail": "Na evidência OPT-01 e no fallback offline de SearchAgent.ts, os itens mock são de Administração/Marketing (KOTLER/PORTER/CHRISTENSEN) e não validam Pedagogia nem geram REFERÊNCIAS NBR 6023.",
+      "targetModule": "SearchAgent.ts"
+    },
+    {
+      "code": "E3-TSAC-REFERENCIAS",
+      "label": "Alocação TSAC [S] e geração de Referências ABNT NBR 6023",
+      "category": "Preparação TSAC",
+      "expected": "Todas as seções de desenvolvimento mapeadas com citações e lista REFERÊNCIAS NBR 6023 preenchida (> 0).",
+      "actual": "Seções mapeadas=16 | Referências ABNT NBR 6023 geradas=0",
+      "passed": false,
+      "severity": "desvio",
+      "detail": "Lista abntReferencesNbr6023 ficou vazia (0 referências) porque citações sem abntReferenceNbr6023 não alimentam a seção REFERÊNCIAS.",
+      "targetModule": "Orchestrator.ts"
+    }
+  ],
+  "rawOutput": {
+    "matrizUsada": {
+      "tema": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+      "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+      "objetivo_geral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+      "objetivos_especificos": [
+        "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+        "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+        "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+      ]
+    },
+    "fiscalAudit": {
+      "status": "DEFERIDO",
+      "score": 100,
+      "feedback": "Matriz Metodológica validada com sucesso para Pedagogia: problema, objetivo geral e 3 objetivos específicos distintos e aderentes ao tema."
+    },
+    "ragSummary": {
+      "citationsCount": 5,
+      "isMockFallback": true,
+      "devSectionsMapped": 16,
+      "abntReferencesCount": 0
+    }
+  },
+  "errorMessage": null,
+  "linkedErrorRecordId": null
+}

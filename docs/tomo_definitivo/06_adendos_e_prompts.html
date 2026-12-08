@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 6</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+        .observacao-box { border: 2px dashed #3b82f6; background-color: #eff6ff; padding: 20px; margin-top: 25px; margin-bottom: 25px; border-radius: 8px; }
+        .observacao-box h4 { margin-top: 0; color: #1d4ed8; font-size: 13pt; text-transform: uppercase; }
+        .prompt-container { background-color: #1e293b; color: #f8fafc; padding: 15px; border-radius: 5px; font-family: 'Courier New', Courier, monospace; font-size: 10pt; margin-top: 10px; margin-bottom: 10px; white-space: pre-wrap; }
+        .lang-label { font-weight: bold; color: #60a5fa; margin-bottom: 5px; display: block; }
+        .instrucao-manual { font-style: italic; color: #475569; font-size: 11pt; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 6: ADENDOS, OBSERVAÇÕES E PROMPTS VISUAIS</h1>
+        <p>Este capítulo finaliza o Tomo com observações gerais sobre a infraestrutura e fornece os prompts exatos para a geração de diagramas visuais externos, que deverão ser inseridos manualmente nesta documentação para facilitar a didática.</p>
+
+        <h2>6.1 OBSERVAÇÕES GERAIS DO SISTEMA</h2>
+        <p>O sistema atual, apesar de funcional em sua prova de conceito, não está pronto para produção comercial em larga escala. A falta de um banco de dados (dependência de localStorage) e a ausência de um backend dedicado são os maiores impeditivos. O código não foi alterado durante a confecção deste Tomo, preservando o estado original para estudo.</p>
+
+        <h2>6.2 PROMPTS PARA MAPAS MENTAIS (JORNADA)</h2>
+        <div class="observacao-box">
+            <h4>OBSERVAÇÃO: MAPA MENTAL DA JORNADA DO USUÁRIO</h4>
+            <span class="lang-label">[PROMPT EM PORTUGUÊS]</span>
+            <div class="prompt-container">Crie um mapa mental detalhado mostrando a jornada do usuário em um aplicativo mobile-first para criação de TCC. O fluxo deve começar em uma tela de 'Onboarding', passar por 4 passos simples de configuração (Disciplina, Tema, Páginas, Gerar), encontrar um 'Paywall' (Bloqueio de Pagamento), seguir para uma tela de 'Carregamento da IA' e terminar na tela de 'Edição e Exportação'.</div>
+            <span class="lang-label">[PROMPT IN ENGLISH]</span>
+            <div class="prompt-container">Create a detailed mind map showing the user journey in a mobile-first web application for thesis creation. The flow must start at an 'Onboarding' screen, go through 4 simple setup steps (Discipline, Topic, Pages, Generate), hit a 'Paywall', proceed to an 'AI Loading' screen, and end at the 'Editing and Export' screen.</div>
+            <p class="instrucao-manual">➔ [ESPAÇO RESERVADO PARA INSERÇÃO MANUAL DA IMAGEM DO MAPA MENTAL]</p>
+        </div>
+
+        <h2>6.3 PROMPTS PARA DIAGRAMAS DE ARQUITETURA</h2>
+        <div class="observacao-box">
+            <h4>OBSERVAÇÃO: DIAGRAMA DE ARQUITETURA DE SOFTWARE</h4>
+            <span class="lang-label">[PROMPT EM PORTUGUÊS]</span>
+            <div class="prompt-container">Um diagrama de arquitetura de software moderno e isométrico. Deve mostrar três blocos principais interligados: 1) Um site WordPress com WooCommerce, 2) Um servidor Backend Node.js seguro, e 3) Um WebApp React em um smartphone. O servidor Node.js deve ter uma seta apontando para a 'Google Gemini API'.</div>
+            <span class="lang-label">[PROMPT IN ENGLISH]</span>
+            <div class="prompt-container">A modern, isometric software architecture diagram. It must show three main interconnected blocks: 1) A WordPress site with WooCommerce, 2) A secure Node.js Backend server, and 3) A React WebApp on a smartphone. The Node.js server must have an arrow pointing to the 'Google Gemini API'.</div>
+            <p class="instrucao-manual">➔ [ESPAÇO RESERVADO PARA INSERÇÃO MANUAL DO DIAGRAMA DE ARQUITETURA]</p>
+        </div>
+
+        <h2>6.4 PROMPTS PARA FLUXOGRAMAS DE IA</h2>
+        <div class="observacao-box">
+            <h4>OBSERVAÇÃO: FLUXOGRAMA DA ORQUESTRAÇÃO DE AGENTES</h4>
+            <span class="lang-label">[PROMPT EM PORTUGUÊS]</span>
+            <div class="prompt-container">Fluxograma detalhado mostrando a orquestração de agentes de Inteligência Artificial. Um nó central 'Orchestrator' distribui tarefas para: 'GenesisAI' (Estrutura), 'FiscalAgent' (Auditoria), 'SearchAgent' (Citações) e 'WritingAgent' (Redação). Inclua nós de decisão para validação de erros.</div>
+            <span class="lang-label">[PROMPT IN ENGLISH]</span>
+            <div class="prompt-container">Detailed flowchart showing the orchestration of Artificial Intelligence agents. A central 'Orchestrator' node distributes tasks to: 'GenesisAI' (Structure), 'FiscalAgent' (Auditing), 'SearchAgent' (Citations), and 'WritingAgent' (Drafting). Include decision nodes for error validation.</div>
+            <p class="instrucao-manual">➔ [ESPAÇO RESERVADO PARA INSERÇÃO MANUAL DO FLUXOGRAMA DE AGENTES]</p>
+        </div>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 6</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Observações gerais documentadas.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Prompts bilíngues para Mapa Mental criados.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Prompts bilíngues para Arquitetura criados.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Prompts bilíngues para Fluxograma de Agentes criados.</div>
+        </div>
+    </div>
+</body>
+</html>

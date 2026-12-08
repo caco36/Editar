@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaTeX ABNT &amp; Editor de Equações — Letra Alfa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'none'
+  },
+  svg: { fontCache: 'none' },
+  startup: { typeset: false }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --n900:#070D18;--n850:#0A1120;--n800:#0D1626;--n750:#111E33;--n700:#16263F;--n600:#1D3050;--n500:#274063;
+  --line:#22354F;--line2:#1A2A42;
+  --amber:#F59E0B;--amber6:#D97706;--amber7:#B45309;
+  --blue:#3B82F6;--blue6:#2563EB;--emerald:#10B981;--emerald7:#047857;
+  --cyan:#06B6D4;--cyan7:#0E7490;--red:#EF4444;--red7:#B91C1C;
+  --ok:#6EE7B7;--warn:#FCD34D;--info:#93C5FD;--dan:#FCA5A5;--cy:#67E8F9;
+  --txt:#E8EFF9;--dim:#9FB0C7;--mute:#7E92AD;
+  --surface:var(--n750);--chrome:var(--n800);
+  --sh2:0 8px 24px -6px rgba(0,0,0,.55);--sh3:0 24px 60px -12px rgba(0,0,0,.72);
+  --ff:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+html[data-theme="light"]{
+  --n900:#E8EDF5;--n850:#EDF1F8;--n800:#F3F5F9;--n750:#FFFFFF;--n700:#E7EDF6;--n600:#D6DFEC;--n500:#C2CFE2;
+  --line:#CBD6E6;--line2:#DFE7F2;--txt:#101E36;--dim:#3F5372;--mute:#5A6B85;
+  --surface:#FFFFFF;--chrome:#F3F5F9;
+  --ok:#047857;--warn:#B45309;--info:#1D4ED8;--dan:#B91C1C;--cy:#0E7490;
+  --sh2:0 8px 24px -8px rgba(20,40,80,.18);--sh3:0 24px 60px -14px rgba(20,40,80,.26);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--ff);background:var(--n900);color:var(--txt);font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:1px;border-radius:5px}
+*{scrollbar-width:thin;scrollbar-color:var(--cyan7) var(--n850)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--n850)}
+::-webkit-scrollbar-thumb{background:var(--cyan7);border-radius:8px}
+
+#app{display:flex;flex-direction:column;height:100vh}
+
+/* Topbar */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 12px;
+  background:linear-gradient(90deg,var(--n900),var(--n800) 50%,var(--n750));
+  border-bottom:1px solid var(--line);position:relative;flex-wrap:wrap;
+}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue6),var(--amber),var(--emerald))}
+.brand{display:flex;align-items:center;gap:8px;padding-right:10px;border-right:1px solid var(--line);flex-shrink:0}
+.brand-badge{
+  width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:14px;
+  background:linear-gradient(135deg,var(--cyan7),var(--blue6));color:#fff;font-family:var(--mono);
+}
+.brand b{font-size:12.5px;color:var(--cy);display:block;line-height:1.1;white-space:nowrap}
+.brand small{font-size:10px;color:var(--mute);display:block;white-space:nowrap}
+body.is-embedded .brand{display:none!important}
+
+/* Module Tabs */
+.mod-tabs{display:inline-flex;gap:4px;padding:3px;border-radius:8px;background:var(--n850);border:1px solid var(--line);flex-shrink:0}
+.mod-tab{
+  height:26px;padding:0 11px;border-radius:6px;font-size:11.5px;font-weight:700;color:var(--dim);
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;transition:.15s;
+}
+.mod-tab:hover{color:var(--txt);background:var(--n700)}
+.mod-tab.on{background:linear-gradient(135deg,var(--cyan7),var(--blue6));color:#fff}
+
+/* Visible Mode Switch: Uso Avulso vs Integrado ao Editor Alfa */
+.mode-switch{
+  display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:8px;
+  background:var(--n850);border:1px solid var(--line);flex-shrink:0;
+}
+.mode-opt{
+  height:26px;padding:0 10px;border-radius:6px;font-size:11px;font-weight:700;color:var(--dim);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:.15s;
+}
+.mode-opt:hover{color:var(--txt);background:var(--n700)}
+.mode-opt.on[data-mode="standalone"]{background:linear-gradient(135deg,var(--blue6),#1d4ed8);color:#fff}
+.mode-opt.on[data-mode="integrated"]{background:linear-gradient(135deg,var(--amber6),var(--amber7));color:#fff}
+
+.top-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.btn{
+  height:30px;padding:0 10px;border-radius:7px;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid var(--line);background:var(--n700);color:var(--txt);
+  transition:.15s;white-space:nowrap;flex-shrink:0;
+}
+.btn:hover{background:var(--n600);border-color:var(--n500)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.acc{background:linear-gradient(180deg,var(--amber6),var(--amber7));border-color:var(--amber7);color:#fff}
+.btn.gr{background:linear-gradient(180deg,var(--emerald),var(--emerald7));border-color:var(--emerald7);color:#fff}
+.btn.bl{background:linear-gradient(180deg,var(--blue),var(--blue6));border-color:var(--blue6);color:#fff}
+.btn.cy{background:linear-gradient(180deg,var(--cyan),var(--cyan7));border-color:var(--cyan7);color:#fff}
+.btn.dgr{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:var(--dan)}
+.btn.dgr:hover{background:var(--red7);color:#fff}
+.btn.sm{height:28px;min-height:28px;padding:0 9px;font-size:11px}
+.btn-focus-alfa{
+  height:30px;padding:0 13px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#2563eb;color:#fff;border:none;
+  box-shadow:0 3px 10px rgba(37,99,235,.38);white-space:nowrap;flex-shrink:0;transition:.15s;
+}
+.btn-focus-alfa:hover{background:#1d4ed8;transform:translateY(-1px)}
+body.focus .topbar,body.focus .sidebar,body.focus .subbar,body.focus .palette-card{display:none!important}
+body.focus .workspace{background:#070d18}
+body.focus .eq-main{max-width:860px;width:100%;margin:34px auto 0;padding:24px}
+body.focus .doc-preview-pane{background:#070d18;padding:44px 28px}
+body.focus .doc-split{grid-template-columns:1fr}
+body.focus .doc-editor-pane{display:none!important}
+.fexit{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1250;display:none;
+  background:#0d1626;border:1px solid #2563eb;border-radius:20px;padding:6px 16px;
+  font-size:11.5px;font-weight:700;color:#93c5fd;box-shadow:0 10px 26px rgba(0,0,0,.55);cursor:pointer;
+}
+.fexit:hover{background:#1d4ed8;color:#fff}
+body.focus .fexit{display:inline-flex;align-items:center;gap:6px}
+
+/* Panels */
+.panels{flex:1;min-height:0;display:flex;overflow:hidden}
+.panel{display:none;flex:1;min-height:0;width:100%}
+.panel.on{display:flex}
+
+/* Sidebar */
+.sidebar{
+  width:328px;flex:0 0 328px;background:var(--surface);border-right:1px solid var(--line);
+  padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;min-height:0;
+}
+.sidebar>*{flex-shrink:0}
+.sb-sec{
+  font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cy);
+  padding-bottom:4px;border-bottom:1px solid var(--line);margin-top:2px;
+}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;text-transform:uppercase;color:var(--mute);font-weight:700;letter-spacing:.04em}
+.fg input,.fg select,.fg textarea{
+  background:var(--n850);border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:var(--txt);font-size:12px;outline:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--cyan)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.row-act{display:flex;gap:5px;flex-wrap:wrap}
+.row-act .btn{flex:1}
+.chk-row{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);cursor:pointer;padding:2px 0}
+.chk-row input{accent-color:var(--cyan);width:14px;height:14px}
+
+.preset-list{
+  flex:0 0 215px;height:215px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:3px;
+}
+.preset-item{
+  flex:0 0 auto;min-height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 9px;background:var(--n850);border:1px solid var(--line);border-radius:7px;
+  font-size:11.5px;font-weight:600;color:var(--dim);text-align:left;transition:.14s;width:100%;
+}
+.preset-item:hover,.preset-item.on{border-color:var(--cyan);background:var(--n700);color:var(--txt)}
+.preset-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.preset-tag{font-family:var(--mono);font-size:10px;color:var(--warn);flex-shrink:0}
+
+.saved-list{display:flex;flex-direction:column;gap:5px;max-height:150px;overflow-y:auto}
+.saved-row{
+  display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--n850);border:1px solid var(--line);
+  border-radius:7px;font-size:11px;
+}
+.saved-row button.load{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt);font-weight:600}
+.saved-row button.load:hover{color:var(--cy)}
+
+/* Main Workspaces */
+.workspace{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--n900)}
+.subbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:7px 14px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim);
+}
+.subbar strong{color:var(--txt)}
+.eq-main{
+  flex:1;min-height:0;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px;
+}
+
+/* Symbol Palette */
+.palette-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.pal-cats{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:7px}
+.pal-cat{
+  height:25px;padding:0 9px;border-radius:6px;font-size:11px;font-weight:700;color:var(--dim);
+  border:1px solid transparent;transition:.14s;white-space:nowrap;
+}
+.pal-cat:hover{color:var(--txt);background:var(--n700)}
+.pal-cat.on{background:rgba(6,182,212,.18);border-color:rgba(6,182,212,.5);color:var(--cy)}
+.pal-grid{display:flex;flex-wrap:wrap;gap:5px}
+.sym-btn{
+  min-width:44px;height:34px;padding:0 9px;border-radius:7px;background:var(--n850);border:1px solid var(--line);
+  color:var(--txt);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.12s;
+}
+.sym-btn:hover{border-color:var(--cyan);background:var(--n700);color:var(--cy)}
+.sym-btn small{font-family:var(--mono);font-size:10px;color:var(--mute)}
+
+/* LaTeX Code Input */
+.code-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;
+}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim)}
+.tex-area{
+  width:100%;min-height:92px;max-height:170px;resize:vertical;padding:10px 12px;border-radius:8px;
+  background:var(--n900);border:1px solid var(--line);color:#E2E8F0;font-family:var(--mono);font-size:13px;line-height:1.5;outline:none;
+}
+html[data-theme="light"] .tex-area{background:#F8FAFC;color:#0F172A}
+.tex-area:focus{border-color:var(--cyan)}
+
+/* White ABNT Preview Paper */
+.paper-card{
+  background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;border-radius:10px;padding:24px 28px;
+  box-shadow:var(--sh2);display:flex;flex-direction:column;align-items:center;gap:12px;min-height:170px;
+}
+.paper-cap{font-family:"Times New Roman",Georgia,serif;font-size:14px;font-weight:700;color:#0f172a;text-align:center}
+.paper-eq-row{
+  width:100%;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:10px;min-height:74px;
+}
+.paper-eq-stage{display:flex;align-items:center;justify-content:center;overflow-x:auto;padding:6px 0;color:#0f172a}
+.paper-eq-stage svg{max-width:100%;height:auto}
+.paper-eq-num{
+  font-family:"Times New Roman",Georgia,serif;font-size:15px;font-weight:400;color:#0f172a;text-align:right;font-variant-numeric:tabular-nums;
+}
+.paper-src{font-family:"Times New Roman",Georgia,serif;font-size:12px;color:#334155;text-align:center}
+.eq-err{font-family:var(--mono);font-size:11.5px;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;padding:6px 10px;border-radius:6px;display:none}
+
+/* Tab 2: Document Split */
+.doc-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.doc-editor-pane{
+  display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--n850);
+}
+.doc-pane-head{
+  flex:0 0 auto;padding:7px 12px;background:var(--chrome);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;
+}
+.doc-tex-area{
+  flex:1;width:100%;resize:none;border:none;outline:none;padding:14px;background:transparent;
+  color:#E2E8F0;font-family:var(--mono);font-size:12.5px;line-height:1.58;overflow-y:auto;
+}
+html[data-theme="light"] .doc-tex-area{color:#0F172A;background:#FFFFFF}
+.doc-preview-pane{
+  overflow-y:auto;padding:22px;background:radial-gradient(circle at 30% 10%,rgba(6,182,212,.07),transparent 45%),var(--n900);
+  display:flex;justify-content:center;align-items:flex-start;
+}
+.a4-sheet{
+  width:100%;max-width:740px;background:#ffffff;color:#0f172a;border-radius:8px;box-shadow:var(--sh3);
+  padding:36px 42px;font-family:"Times New Roman",Georgia,serif;font-size:13.5px;line-height:1.58;
+}
+.a4-sheet .a4-inst{text-align:center;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:#334155;margin-bottom:8px}
+.a4-sheet .a4-title{text-align:center;font-weight:700;text-transform:uppercase;font-size:16px;line-height:1.3;margin-bottom:6px;color:#0f172a}
+.a4-sheet .a4-auth{text-align:center;font-size:13px;color:#1e293b;margin-bottom:4px}
+.a4-sheet .a4-meta{text-align:center;font-size:11.5px;color:#475569;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid #cbd5e1}
+.a4-sheet h2{font-size:14px;font-weight:700;text-transform:uppercase;margin:16px 0 8px 0;color:#0f172a}
+.a4-sheet h3{font-size:13.5px;font-weight:700;margin:12px 0 6px 0;color:#1e293b}
+.a4-sheet p{text-align:justify;text-indent:1.25cm;margin-bottom:8px}
+.a4-sheet p.noindent{text-indent:0}
+.a4-sheet blockquote{
+  margin:10px 0 10px 4cm;font-size:11.5px;line-height:1.35;text-align:justify;color:#1e293b;
+  border-left:2px solid #94a3b8;padding-left:10px;
+}
+.a4-sheet .a4-eq-wrap{
+  display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:12px 0;gap:6px;
+}
+.a4-sheet .a4-eq-math{display:flex;justify-content:center;overflow-x:auto}
+.a4-sheet .a4-eq-num{text-align:right;font-size:13px}
+.a4-sheet .a4-tbl-wrap{margin:14px 0;overflow-x:auto}
+.a4-sheet .a4-tbl-cap{font-size:12px;font-weight:700;text-align:center;margin-bottom:5px}
+.a4-sheet table{width:100%;border-collapse:collapse;font-size:12px}
+.a4-sheet th,.a4-sheet td{padding:5px 8px;border-bottom:1px solid #cbd5e1;text-align:center}
+.a4-sheet thead th{border-top:2px solid #000;border-bottom:1.5px solid #000;font-weight:700}
+.a4-sheet tbody tr:last-child td{border-bottom:2px solid #000}
+
+/* Modal + Toast */
+.scrim{position:fixed;inset:0;z-index:1300;background:rgba(4,9,20,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.scrim.on{display:flex}
+.dlg{width:100%;max-width:500px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh3);overflow:hidden}
+.dlg.wide{max-width:760px}
+.hlp-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;flex-wrap:wrap}
+.hlp-tab{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--n850);color:var(--dim);font-size:11.5px;font-weight:700;cursor:pointer}
+.hlp-tab.on{background:#0e7490;border-color:#06b6d4;color:#fff}
+.hlp-item{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--n850);font-size:12px;line-height:1.45;color:var(--dim)}
+.hlp-item b{color:var(--txt);display:block;margin-bottom:2px}
+.hlp-code{margin:6px 0 0;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--n900);color:#e2e8f0;font-family:var(--mono);font-size:11px;overflow:auto;white-space:pre}
+.dlg-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--cy)}
+.dlg-b{padding:14px 16px;display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto}
+.dlg-f{padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:var(--n800)}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1400;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{
+  pointer-events:auto;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:9px;
+  background:var(--n800);border:1px solid var(--line);color:var(--txt);box-shadow:var(--sh2);font-size:12px;font-weight:600;
+}
+.toast.ok{border-color:rgba(16,185,129,.55);color:var(--ok)}
+.toast.warn{border-color:rgba(245,158,11,.55);color:var(--warn)}
+.toast.info{border-color:rgba(6,182,212,.55);color:var(--cy)}
+
+@media(max-width:1020px){
+  .sidebar{width:280px;flex:0 0 280px}
+  .doc-split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .doc-editor-pane{border-right:none;border-bottom:1px solid var(--line)}
+}
+@media(max-width:780px){
+  .panel.on{flex-direction:column;overflow-y:auto}
+  .sidebar{width:100%;flex:0 0 auto;border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+<script src="/tools/pdf-reader.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">Σ</div>
+      <div>
+        <b>LATEX ABNT · abnTeX2</b>
+        <small>Equações &amp; Código .tex · 0 tokens</small>
+      </div>
+    </div>
+
+    <div class="mod-tabs" role="tablist" aria-label="Módulos LaTeX ABNT">
+      <button type="button" class="mod-tab on" data-mod="equacoes">∑ Equações ABNT</button>
+      <button type="button" class="mod-tab" data-mod="doc">📄 Documento .tex</button>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Modo de uso da ferramenta">
+      <button type="button" class="mode-opt on" data-mode="standalone" title="Trabalhar de forma independente sem alterar o projeto do Editor Alfa">🔓 Uso Avulso</button>
+      <button type="button" class="mode-opt" data-mode="integrated" title="Conectar ao TCC atual do Editor Alfa e trocar fórmulas e texto diretamente">🔗 Integrado ao Alfa</button>
+    </div>
+
+    <div class="top-group">
+      <button type="button" class="btn sm bl" id="btnNewLatex" title="Iniciar nova equação ou documento LaTeX em branco">✨ Novo</button>
+      <button type="button" class="btn sm" id="btnImportFile" title="Importar arquivo .pdf, .tex, .docx, .txt, .md ou .html">📂 Importar</button>
+      <input type="file" id="lxImportFile" accept=".pdf,.tex,.txt,.md,.html,.htm,.docx" hidden>
+      <button type="button" class="btn sm acc" id="btnImportAlfa" style="display:none" title="Importar metadados e capítulos do TCC atual para .tex (0 tokens)">📥 Importar TCC</button>
+      <button type="button" class="btn sm gr" id="btnPullTable" title="Converter a última tabela da Planilha Pro para código LaTeX Booktabs">📊 Puxar Tabela</button>
+      <button type="button" class="btn sm bl" id="btnSendWord" title="Enviar equação renderizada em alta resolução (3x PNG) para o Word ABNT">🚀 Word ABNT</button>
+      <button type="button" class="btn sm cy" id="btnSendSlides" title="Enviar equação renderizada em alta resolução para os Slides TCC">📽️ Slides</button>
+      <button type="button" class="btn sm" id="btnSendAlfa" style="display:none" title="Inserir bloco LaTeX/equação formatada no capítulo atual do Editor Alfa">⇄ Inserir no TCC</button>
+    </div>
+
+    <div class="top-right">
+      <button type="button" class="btn sm" id="btnHelpLatex" title="Guia Rápido LaTeX ABNT">❓ Ajuda</button>
+      <button type="button" class="btn sm" id="btnTheme" title="Alternar tema">◐ Tema</button>
+      <a class="btn sm" id="btnPopout" href="/tools/latex-abnt.html" target="_blank" rel="noopener noreferrer" title="Abrir em aba separada como aplicativo avulso">↗ Aba Avulsa</a>
+      <button type="button" class="btn-focus-alfa" id="btnFocus" title="Modo Foco (F11)">⛶ Focar</button>
+    </div>
+  </header>
+  <button type="button" class="fexit" id="fexit">Modo Foco · F11 ou Esc para sair</button>
+
+  <div class="panels">
+    <!-- ABA 1: EDITOR VISUAL DE EQUAÇÕES ABNT -->
+    <section class="panel on" id="panel-equacoes">
+      <aside class="sidebar">
+        <div class="sb-sec">📐 Identificação ABNT da Equação</div>
+        <div class="grid-2">
+          <div class="fg"><label>Numeração</label><input id="eqNum" value="(1)" placeholder="(1)"></div>
+          <div class="fg">
+            <label>Exibir Número</label>
+            <label class="chk-row" style="margin-top:4px"><input type="checkbox" id="eqShowNum" checked><span>À direita (ABNT)</span></label>
+          </div>
+        </div>
+        <div class="fg"><label>Título / Descrição (Opcional)</label><input id="eqCaption" value="Equação 1 — Fórmula resolutiva da equação quadrática"></div>
+        <div class="fg"><label>Fonte (ABNT NBR 14724)</label><input id="eqSource" value="Fonte: Elaborado pelo autor (2026)."></div>
+
+        <div class="sb-sec">📚 Fórmulas Prontas (10 Modelos)</div>
+        <div class="preset-list" id="eqPresets"></div>
+
+        <div class="sb-sec">💾 Equações Salvas no Projeto</div>
+        <div class="row-act">
+          <button type="button" class="btn sm cy" id="btnSaveEq">+ Salvar Fórmula Atual</button>
+        </div>
+        <div class="saved-list" id="eqSavedList"></div>
+      </aside>
+
+      <main class="workspace">
+        <div class="subbar">
+          <div><strong id="eqModeBadge">Modo Avulso</strong> · Editor Visual LaTeX ABNT · Renderização SVG + 3x PNG</div>
+          <div class="row-act">
+            <button type="button" class="btn sm gr" id="btnExpPng">🖼️ PNG 3x</button>
+            <button type="button" class="btn sm" id="btnExpSvg">📐 SVG</button>
+            <button type="button" class="btn sm" id="btnCopyEqTex">📋 Copiar LaTeX</button>
+            <button type="button" class="btn sm cy" id="btnInsertToDoc">➕ Inserir na Aba .tex</button>
+          </div>
+        </div>
+
+        <div class="eq-main">
+          <div class="palette-card">
+            <div class="pal-cats" id="palCats"></div>
+            <div class="pal-grid" id="palGrid"></div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span><strong>Código LaTeX da Equação</strong> (clique nos botões acima para inserir no cursor)</span>
+              <button type="button" class="btn sm" id="btnClearEq">Limpar</button>
+            </div>
+            <textarea class="tex-area" id="eqTexInput" spellcheck="false" placeholder="Ex: x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></textarea>
+            <div class="eq-err" id="eqErrorBox"></div>
+          </div>
+
+          <div class="paper-card" id="eqPaperCard">
+            <div class="paper-cap" id="eqPreviewCap"></div>
+            <div class="paper-eq-row">
+              <div></div>
+              <div class="paper-eq-stage" id="eqPreviewStage"></div>
+              <div class="paper-eq-num" id="eqPreviewNum">(1)</div>
+            </div>
+            <div class="paper-src" id="eqPreviewSrc"></div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ABA 2: DOCUMENTO LATEX / abnTeX2 (.tex) -->
+    <section class="panel" id="panel-doc">
+      <aside class="sidebar">
+        <div class="sb-sec">📄 Modelos Acadêmicos (.tex)</div>
+        <div class="row-act">
+          <button type="button" class="btn sm" data-doc-tpl="abntex2">TCC abnTeX2</button>
+          <button type="button" class="btn sm" data-doc-tpl="artigo">Artigo ABNT</button>
+          <button type="button" class="btn sm" data-doc-tpl="projeto">Projeto Pesquisa</button>
+        </div>
+
+        <div class="sb-sec">⚙️ Preâmbulo Rápido</div>
+        <div class="grid-2">
+          <div class="fg">
+            <label>Classe</label>
+            <select id="docClass">
+              <option value="abntex2">abntex2</option>
+              <option value="article">article</option>
+              <option value="report">report</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Fonte</label>
+            <select id="docFontSize">
+              <option value="12pt">12pt (ABNT)</option>
+              <option value="11pt">11pt</option>
+              <option value="10pt">10pt</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sb-sec">🔗 Integração SILA (0 Tokens)</div>
+        <button type="button" class="btn sm acc" id="btnDocImportAlfa">📥 Montar .tex do TCC (Editor Alfa)</button>
+        <button type="button" class="btn sm gr" id="btnDocPullTable">📊 Inserir Tabela da Planilha Pro</button>
+        <button type="button" class="btn sm cy" id="btnDocPullEq">∑ Inserir Equação da Aba 1</button>
+
+        <div class="sb-sec">💾 Exportação (Overleaf / PDF)</div>
+        <div class="row-act">
+          <button type="button" class="btn sm bl" id="btnExpTex">💾 Baixar .tex</button>
+          <button type="button" class="btn sm" id="btnCopyTex">📋 Copiar .tex</button>
+        </div>
+        <button type="button" class="btn sm gr" id="btnExpDocPdf">📄 Exportar PDF Formatado</button>
+      </aside>
+
+      <main class="workspace">
+        <div class="doc-split">
+          <div class="doc-editor-pane">
+            <div class="doc-pane-head">
+              <strong>Editor Código LaTeX (.tex)</strong>
+              <span id="docStats">0 linhas · 0 caracteres</span>
+            </div>
+            <textarea class="doc-tex-area" id="docTexInput" spellcheck="false"></textarea>
+          </div>
+          <div class="doc-preview-pane">
+            <article class="a4-sheet" id="docPreviewA4"></article>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+</div>
+
+<div class="scrim" id="scrim">
+  <div class="dlg" role="dialog" aria-modal="true">
+    <div class="dlg-h"><span id="dlgT">Diálogo</span><button type="button" class="btn sm" id="dlgClose">✕</button></div>
+    <div class="dlg-b" id="dlgB"></div>
+    <div class="dlg-f" id="dlgF"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return(r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var Q=new URLSearchParams(window.location.search);
+var IS_EMBED=Q.get('embed')==='1';
+var IS_DEMO_LOCKED=Q.get('demo')==='1';
+if(IS_EMBED)document.body.classList.add('is-embedded');
+
+var MODE_KEY='alfa_latex_mode_v1';
+var STANDALONE_KEY='alfa_latex_standalone_v1';
+var INTEGRATED_KEY='alfa_latex_integrated_v1';
+
+var appMode=(function(){
+  try{
+    var saved=localStorage.getItem(MODE_KEY);
+    if(saved==='integrated'||saved==='standalone')return saved;
+  }catch(e){}
+  return IS_EMBED?'integrated':'standalone';
+})();
+
+var eqChannel=null;
+var silaChannel=null;
+try{if(typeof BroadcastChannel!=='undefined'){
+  eqChannel=new BroadcastChannel('editor-alfa-planilha');
+  silaChannel=new BroadcastChannel('editor-alfa-sila');
+}}catch(e){}
+
+function toast(msg,type){
+  var box=$('#toasts');
+  var el=document.createElement('div');
+  el.className='toast '+(type||'info');
+  el.textContent=msg;
+  box.appendChild(el);
+  setTimeout(function(){el.style.opacity='0';el.style.transition='.2s';setTimeout(function(){el.remove();},220);},3800);
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function downloadBlob(name,content,mime){
+  var b=content instanceof Blob?content:new Blob([content],{type:mime||'text/plain;charset=utf-8'});
+  var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u);},1500);
+}
+function printHtmlViaHiddenFrame(htmlDoc){
+  var old=$('#print-hidden-iframe');if(old)old.remove();
+  var f=document.createElement('iframe');f.id='print-hidden-iframe';
+  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(f);
+  f.onload=function(){try{f.contentWindow.focus();f.contentWindow.print();}catch(e){toast('Use Ctrl+P para salvar em PDF.','info');}};
+  f.srcdoc=htmlDoc;
+}
+
+/* 10 Academic Formula Presets */
+var EQ_PRESETS=[
+  {id:'bhaskara',name:'Equação Quadrática (Bhaskara)',tag:'Álgebra',tex:'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}',cap:'Equação 1 — Fórmula resolutiva da equação do segundo grau',num:'(1)'},
+  {id:'desvio',name:'Desvio Padrão Amostral (s)',tag:'Estatística',tex:'s = \\sqrt{\\frac{1}{n - 1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2}',cap:'Equação 2 — Desvio padrão amostral',num:'(2)'},
+  {id:'pearson',name:'Correlação Linear de Pearson (r)',tag:'Estatística',tex:'r = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\sum_{i=1}^{n} (y_i - \\bar{y})^2}}',cap:'Equação 3 — Coeficiente de correlação de Pearson',num:'(3)'},
+  {id:'regressao',name:'Regressão Linear Múltipla',tag:'Econometria',tex:'Y_i = \\beta_0 + \\beta_1 X_{1i} + \\beta_2 X_{2i} + \\varepsilon_i',cap:'Equação 4 — Modelo de regressão linear múltipla',num:'(4)'},
+  {id:'quiquadrado',name:'Teste Qui-Quadrado (χ²)',tag:'Estatística',tex:'\\chi^2 = \\sum_{i=1}^{k} \\frac{(O_i - E_i)^2}{E_i}',cap:'Equação 5 — Estatística Qui-Quadrado de aderência',num:'(5)'},
+  {id:'bayes',name:'Teorema de Bayes',tag:'Probabilidade',tex:'P(A \\mid B) = \\frac{P(B \\mid A) \\cdot P(A)}{P(B)}',cap:'Equação 6 — Probabilidade condicional de Bayes',num:'(6)'},
+  {id:'integral',name:'Integral Definida (Teorema Fundamental)',tag:'Cálculo',tex:'\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)',cap:'Equação 7 — Teorema Fundamental do Cálculo',num:'(7)'},
+  {id:'matriz',name:'Sistema Linear / Matriz 3×3',tag:'Álgebra Linear',tex:'\\mathbf{A}\\mathbf{x} = \\begin{bmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{bmatrix} \\begin{bmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{bmatrix} = \\begin{bmatrix} b_1 \\\\ b_2 \\\\ b_3 \\end{bmatrix}',cap:'Equação 8 — Representação matricial do sistema linear',num:'(8)'},
+  {id:'fourier',name:'Transformada Discreta de Fourier',tag:'Engenharia',tex:'X_k = \\sum_{n=0}^{N-1} x_n \\cdot e^{-i 2\\pi k n / N}',cap:'Equação 9 — Transformada Discreta de Fourier (DFT)',num:'(9)'},
+  {id:'quimica',name:'Equação dos Gases Ideais / Equilíbrio',tag:'Química',tex:'P \\cdot V = n \\cdot R \\cdot T \\quad \\text{e} \\quad K_c = \\frac{[C]^c [D]^d}{[A]^a [B]^b}',cap:'Equação 10 — Relação dos gases ideais e constante de equilíbrio',num:'(10)'}
+];
+
+/* Categorized Symbol Palette */
+var PALETTES={
+  basicos:{label:'Básicos',items:[
+    {lbl:'a/b',tex:'\\frac{a}{b}',hint:'Fração'},
+    {lbl:'√x',tex:'\\sqrt{x}',hint:'Raiz quadrada'},
+    {lbl:'ⁿ√x',tex:'\\sqrt[n]{x}',hint:'Raiz n-ésima'},
+    {lbl:'xⁿ',tex:'x^{n}',hint:'Potência'},
+    {lbl:'xᵢ',tex:'x_{i}',hint:'Subscrito'},
+    {lbl:'±',tex:'\\pm ',hint:'Mais ou menos'},
+    {lbl:'·',tex:'\\cdot ',hint:'Multiplicação'},
+    {lbl:'×',tex:'\\times ',hint:'Produto'},
+    {lbl:'≈',tex:'\\approx ',hint:'Aproximado'},
+    {lbl:'≠',tex:'\\neq ',hint:'Diferente'},
+    {lbl:'≤',tex:'\\leq ',hint:'Menor ou igual'},
+    {lbl:'≥',tex:'\\geq ',hint:'Maior ou igual'},
+    {lbl:'( )',tex:'\\left( x \\right)',hint:'Parênteses ajustáveis'}
+  ]},
+  calculo:{label:'Cálculo',items:[
+    {lbl:'∫ₐᵇ',tex:'\\int_{a}^{b} f(x)\\,dx',hint:'Integral definida'},
+    {lbl:'∬',tex:'\\iint_{D} f(x,y)\\,dA',hint:'Integral dupla'},
+    {lbl:'lim',tex:'\\lim_{x \\to \\infty} ',hint:'Limite'},
+    {lbl:'dy/dx',tex:'\\frac{dy}{dx}',hint:'Derivada'},
+    {lbl:'∂f/∂x',tex:'\\frac{\\partial f}{\\partial x}',hint:'Derivada parcial'},
+    {lbl:'∇',tex:'\\nabla f',hint:'Gradiente'},
+    {lbl:'∑',tex:'\\sum_{i=1}^{n} x_i',hint:'Somatório'},
+    {lbl:'∏',tex:'\\prod_{i=1}^{n} x_i',hint:'Produtório'},
+    {lbl:'∞',tex:'\\infty',hint:'Infinito'},
+    {lbl:'→',tex:'\\to ',hint:'Tende a'}
+  ]},
+  estatistica:{label:'Estatística',items:[
+    {lbl:'x̄',tex:'\\bar{x}',hint:'Média amostral'},
+    {lbl:'μ',tex:'\\mu',hint:'Média populacional'},
+    {lbl:'σ²',tex:'\\sigma^2',hint:'Variância'},
+    {lbl:'χ²',tex:'\\chi^2',hint:'Qui-quadrado'},
+    {lbl:'P(A|B)',tex:'P(A \\mid B)',hint:'Probabilidade condicional'},
+    {lbl:'H₀/H₁',tex:'H_0: \\mu = \\mu_0',hint:'Hipótese nula'},
+    {lbl:'n!',tex:'\\binom{n}{k} = \\frac{n!}{k!(n-k)!}',hint:'Combinação'},
+    {lbl:'𝒩(μ,σ)',tex:'\\mathcal{N}(\\mu, \\sigma^2)',hint:'Distribuição Normal'},
+    {lbl:'ŷ',tex:'\\hat{y} = \\beta_0 + \\beta_1 x',hint:'Valor estimado'}
+  ]},
+  matrizes:{label:'Matrizes & Sistemas',items:[
+    {lbl:'[2×2]',tex:'\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}',hint:'Matriz 2x2'},
+    {lbl:'[3×3]',tex:'\\begin{bmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{bmatrix}',hint:'Matriz 3x3'},
+    {lbl:'{Sistema}',tex:'\\begin{cases} x + y = 10 \\\\ 2x - y = 2 \\end{cases}',hint:'Sistema de equações'},
+    {lbl:'det|A|',tex:'\\det(\\mathbf{A}) = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}',hint:'Determinante'},
+    {lbl:'Aᵀ',tex:'\\mathbf{A}^{\\mathsf{T}}',hint:'Transposta'},
+    {lbl:'A⁻¹',tex:'\\mathbf{A}^{-1}',hint:'Inversa'},
+    {lbl:'‖v‖',tex:'\\|\\mathbf{v}\\|_2',hint:'Norma Euclidiana'}
+  ]},
+  gregas:{label:'Gregas & Lógica',items:[
+    {lbl:'α',tex:'\\alpha',hint:'Alfa'},{lbl:'β',tex:'\\beta',hint:'Beta'},
+    {lbl:'γ',tex:'\\gamma',hint:'Gama'},{lbl:'δ / Δ',tex:'\\Delta ',hint:'Delta'},
+    {lbl:'ε',tex:'\\varepsilon',hint:'Épsilon'},{lbl:'θ',tex:'\\theta',hint:'Teta'},
+    {lbl:'λ',tex:'\\lambda',hint:'Lambda'},{lbl:'π',tex:'\\pi',hint:'Pi'},
+    {lbl:'ρ',tex:'\\rho',hint:'Rô'},{lbl:'Σ',tex:'\\Sigma',hint:'Sigma maiúsculo'},
+    {lbl:'φ',tex:'\\phi',hint:'Fi'},{lbl:'ω / Ω',tex:'\\Omega',hint:'Ômega'},
+    {lbl:'∀',tex:'\\forall ',hint:'Para todo'},{lbl:'∃',tex:'\\exists ',hint:'Existe'},
+    {lbl:'∈',tex:'\\in ',hint:'Pertence'},{lbl:'⇒',tex:'\\Rightarrow ',hint:'Implica'}
+  ]}
+};
+
+var DOC_TEMPLATES={
+  abntex2:function(cls,fs){
+    return '\\documentclass['+(fs||'12pt')+', oneside, a4paper, brazil]{'+(cls||'abntex2')+'}\n'+
+      '\\usepackage[T1]{fontenc}\n'+
+      '\\usepackage[utf8]{inputenc}\n'+
+      '\\usepackage{amsmath, amssymb, booktabs, graphicx}\n\n'+
+      '\\titulo{TÍTULO DO TRABALHO ACADÊMICO EM CONFORMIDADE COM A ABNT}\n'+
+      '\\autor{NOME COMPLETO DO AUTOR}\n'+
+      '\\local{Cidade — UF}\n'+
+      '\\data{2026}\n'+
+      '\\instituicao{UNIVERSIDADE EXEMPLO — FACULDADE DE CIÊNCIAS EXATAS}\n\n'+
+      '\\begin{document}\n\n'+
+      '\\begin{resumo}\n'+
+      'Este trabalho apresenta uma análise estruturada segundo as diretrizes da ABNT NBR 14724 utilizando a classe abnTeX2.\n'+
+      '\\end{resumo}\n\n'+
+      '\\section{INTRODUÇÃO}\n'+
+      'A modelagem matemática desempenha papel central na validação quantitativa de hipóteses científicas. A equação fundamental adotada neste estudo é expressa por:\n\n'+
+      '\\begin{equation}\n'+
+      'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n'+
+      '\\end{equation}\n\n'+
+      '\\section{FUNDAMENTAÇÃO TEÓRICA}\n'+
+      'Segundo a literatura científica, o rigor metodológico assegura a reprodutibilidade dos resultados empíricos.\n\n'+
+      '\\begin{citacao}\n'+
+      'A clareza na notação simbólica reduz ambiguidades interpretativas e fortalece a argumentação quantitativa em textos acadêmicos.\n'+
+      '\\end{citacao}\n\n'+
+      '\\subsection{Análise estatística dos dados}\n'+
+      'Para estimativa da dispersão amostral, considerou-se o desvio padrão $s = \\sqrt{\\frac{1}{n-1}\\sum (x_i - \\bar{x})^2}$.\n\n'+
+      '\\section{CONSIDERAÇÕES FINAIS}\n'+
+      'Os resultados confirmam a adequação do modelo proposto para os parâmetros analisados.\n\n'+
+      '\\end{document}';
+  },
+  artigo:function(cls,fs){
+    return '\\documentclass['+(fs||'12pt')+', a4paper]{'+(cls==='abntex2'?'article':(cls||'article'))+'}\n'+
+      '\\usepackage[utf8]{inputenc}\n'+
+      '\\usepackage[brazil]{babel}\n'+
+      '\\usepackage{amsmath, amssymb, booktabs}\n\n'+
+      '\\titulo{ARTIGO CIENTÍFICO: MODELAGEM E ANÁLISE QUANTITATIVA (NBR 6022)}\n'+
+      '\\autor{Pesquisador(a) Principal}\n'+
+      '\\instituicao{Programa de Pós-Graduação}\n'+
+      '\\data{2026}\n\n'+
+      '\\begin{document}\n\n'+
+      '\\begin{resumo}\n'+
+      'Resumo estruturado apresentando objetivo, método, resultados principais e conclusão conforme ABNT NBR 6022.\n'+
+      '\\end{resumo}\n\n'+
+      '\\section{INTRODUÇÃO}\n'+
+      'Contextualização do problema de pesquisa e definição dos objetivos do artigo.\n\n'+
+      '\\section{METODOLOGIA}\n'+
+      'A correlação linear entre as variáveis foi verificada pelo coeficiente $r$ de Pearson:\n'+
+      '\\begin{equation}\n'+
+      'r = \\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\sum_{i=1}^{n} (y_i - \\bar{y})^2}}\n'+
+      '\\end{equation}\n\n'+
+      '\\section{RESULTADOS E DISCUSSÃO}\n'+
+      'Discussão crítica dos achados com base nos dados observados.\n\n'+
+      '\\section{CONCLUSÃO}\n'+
+      'Síntese das contribuições científicas e sugestões para trabalhos futuros.\n\n'+
+      '\\end{document}';
+  },
+  projeto:function(cls,fs){
+    return '\\documentclass['+(fs||'12pt')+', a4paper]{'+(cls||'abntex2')+'}\n'+
+      '\\usepackage[utf8]{inputenc}\n'+
+      '\\usepackage{amsmath, amssymb, booktabs}\n\n'+
+      '\\titulo{PROJETO DE PESQUISA ACADÊMICA (NBR 15287)}\n'+
+      '\\autor{Autor(a) do Projeto}\n'+
+      '\\instituicao{Departamento Acadêmico}\n'+
+      '\\data{2026}\n\n'+
+      '\\begin{document}\n\n'+
+      '\\section{TEMA E PROBLEMA DE PESQUISA}\n'+
+      'Delimitação clara da questão norteadora da investigação.\n\n'+
+      '\\section{OBJETIVOS}\n'+
+      '\\subsection{Objetivo Geral}\n'+
+      'Analisar os fatores determinantes do fenômeno estudado.\n'+
+      '\\subsection{Objetivos Específicos}\n'+
+      'Mapear variáveis, aplicar modelagem matemática e validar resultados.\n\n'+
+      '\\section{PROCEDIMENTOS METODOLÓGICOS}\n'+
+      'Descrição da amostra, instrumentos de coleta e tratamento estatístico.\n\n'+
+      '\\end{document}';
+  }
+};
+
+function defaultState(){
+  return {
+    activeMod:'equacoes',
+    palCat:'basicos',
+    eq:{
+      tex:EQ_PRESETS[0].tex,
+      num:'(1)',
+      showNum:true,
+      caption:EQ_PRESETS[0].cap,
+      source:'Fonte: Elaborado pelo autor (2026).'
+    },
+    savedEqs:[],
+    doc:{
+      cls:'abntex2',
+      fontSize:'12pt',
+      tex:DOC_TEMPLATES.abntex2('abntex2','12pt')
+    }
+  };
+}
+
+function loadState(mode){
+  var key=mode==='integrated'?INTEGRATED_KEY:STANDALONE_KEY;
+  try{
+    var raw=localStorage.getItem(key);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      if(parsed&&parsed.eq&&parsed.doc){
+        if(!Array.isArray(parsed.savedEqs))parsed.savedEqs=[];
+        return parsed;
+      }
+    }
+  }catch(e){}
+  return defaultState();
+}
+
+var state=loadState(appMode);
+
+function saveState(){
+  var key=appMode==='integrated'?INTEGRATED_KEY:STANDALONE_KEY;
+  try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+  emitState();
+}
+
+/* MathJax SVG Helper */
+function renderTexToSvgEl(tex,displayMode){
+  var clean=String(tex||'').trim();
+  if(!clean)return null;
+  if(window.MathJax&&typeof window.MathJax.tex2svg==='function'){
+    try{
+      var node=window.MathJax.tex2svg(clean,{display:displayMode!==false});
+      var svg=node?node.querySelector('svg'):null;
+      if(svg)return svg;
+    }catch(e){return {error:e.message||'Erro na sintaxe LaTeX'};}
+  }
+  return {pending:true};
+}
+
+function renderEquationPreview(){
+  var stage=$('#eqPreviewStage');
+  var cap=$('#eqPreviewCap');
+  var num=$('#eqPreviewNum');
+  var src=$('#eqPreviewSrc');
+  var errBox=$('#eqErrorBox');
+
+  cap.textContent=state.eq.caption||'';
+  cap.style.display=state.eq.caption?'block':'none';
+  num.textContent=state.eq.showNum?(state.eq.num||'(1)'):'';
+  src.textContent=state.eq.source||'';
+  src.style.display=state.eq.source?'block':'none';
+
+  var tex=String(state.eq.tex||'').trim();
+  if(!tex){
+    stage.innerHTML='<span style="color:#64748b;font-style:italic">Digite ou selecione uma fórmula acima...</span>';
+    errBox.style.display='none';
+    return;
+  }
+  var res=renderTexToSvgEl(tex,true);
+  if(res&&res.nodeName&&res.nodeName.toLowerCase()==='svg'){
+    res.style.fontSize='22px';
+    res.style.color='#0f172a';
+    stage.innerHTML='';
+    stage.appendChild(res);
+    errBox.style.display='none';
+  }else if(res&&res.error){
+    errBox.textContent='Sintaxe LaTeX: '+res.error;
+    errBox.style.display='block';
+  }else{
+    stage.innerHTML='<code style="font-family:var(--mono);font-size:15px;color:#0f172a">'+esc(tex)+'</code>';
+    errBox.style.display='none';
+  }
+}
+
+/* Convert current MathJax SVG + optional ABNT (1) into 3x PNG DataURL */
+function renderEquationToPngDataUrl(cb){
+  var svgEl=$('#eqPreviewStage svg');
+  if(!svgEl){
+    // Fallback canvas render if MathJax CDN didn't load offline
+    var cv=document.createElement('canvas');
+    cv.width=1200;cv.height=280;
+    var ctx=cv.getContext('2d');
+    ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle='#0f172a';ctx.font='bold 26px "JetBrains Mono", monospace';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(String(state.eq.tex||'').slice(0,72),560,140);
+    if(state.eq.showNum&&state.eq.num){
+      ctx.font='28px "Times New Roman", serif';ctx.textAlign='right';
+      ctx.fillText(state.eq.num,1150,140);
+    }
+    cb(cv.toDataURL('image/png'));
+    return;
+  }
+  var clone=svgEl.cloneNode(true);
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  clone.style.color='#0f172a';
+  clone.style.background='#ffffff';
+  var rect=svgEl.getBoundingClientRect();
+  var baseW=Math.max(180,Math.round(rect.width||320));
+  var baseH=Math.max(54,Math.round(rect.height||80));
+  clone.setAttribute('width',String(baseW));
+  clone.setAttribute('height',String(baseH));
+  var svgXml=new XMLSerializer().serializeToString(clone);
+  var blob=new Blob([svgXml],{type:'image/svg+xml;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var img=new Image();
+  img.onload=function(){
+    var scale=3;
+    var padX=90,padY=34,numSpace=state.eq.showNum?90:24;
+    var w=(baseW+padX*2+numSpace)*scale;
+    var h=(baseH+padY*2)*scale;
+    var canvas=document.createElement('canvas');
+    canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext('2d');
+    ctx.fillStyle='#ffffff';
+    ctx.fillRect(0,0,w,h);
+    ctx.drawImage(img,padX*scale,padY*scale,baseW*scale,baseH*scale);
+    if(state.eq.showNum&&state.eq.num){
+      ctx.fillStyle='#0f172a';
+      ctx.font=(20*scale)+'px "Times New Roman", Georgia, serif';
+      ctx.textAlign='right';
+      ctx.textBaseline='middle';
+      ctx.fillText(state.eq.num,w-(26*scale),h/2);
+    }
+    URL.revokeObjectURL(url);
+    cb(canvas.toDataURL('image/png'));
+  };
+  img.onerror=function(){
+    URL.revokeObjectURL(url);
+    cb('');
+  };
+  img.src=url;
+}
+
+/* Parse & Render Tab 2 .tex Document Preview */
+function parseLatexTableHtml(block){
+  var capM=block.match(/\\caption\{([^}]*)\}/);
+  var srcM=block.match(/\\fonte\{([^}]*)\}/)||block.match(/Fonte:\s*([^\n}]+)/);
+  var rows=block.split(/\\\\/).map(function(r){
+    return r.replace(/\\(toprule|midrule|bottomrule|hline|centering|begin\{[^}]*\}|end\{[^}]*\}|caption\{[^}]*\}|label\{[^}]*\}|fonte\{[^}]*\})(\[[^\]]*\])?(\{[^}]*\})?/g,'').trim();
+  }).filter(function(r){return r.indexOf('&')>-1;});
+  if(!rows.length)return '';
+  var html='<div class="a4-tbl-wrap">';
+  if(capM)html+='<div class="a4-tbl-cap">'+esc(capM[1])+'</div>';
+  html+='<table><thead><tr>'+rows[0].split('&').map(function(c){return '<th>'+esc(c.replace(/\\textbf\{([^}]*)\}/g,'$1').trim())+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.slice(1).forEach(function(r){
+    html+='<tr>'+r.split('&').map(function(c){return '<td>'+esc(c.replace(/\\textbf\{([^}]*)\}/g,'$1').trim())+'</td>';}).join('')+'</tr>';
+  });
+  html+='</tbody></table>';
+  if(srcM)html+='<div style="font-size:11px;color:#475569;margin-top:4px;text-align:center">'+esc(srcM[1])+'</div>';
+  return html+'</div>';
+}
+
+function renderInlineMathText(txt){
+  var escaped=esc(txt);
+  return escaped.replace(/\$([^$]+)\$/g,function(_,inner){
+    var clean=inner.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+    var svg=renderTexToSvgEl(clean,false);
+    if(svg&&svg.outerHTML)return '<span style="vertical-align:middle">'+svg.outerHTML+'</span>';
+    return '<code>'+esc(clean)+'</code>';
+  });
+}
+
+function renderDocumentPreview(){
+  var src=String($('#docTexInput').value||'');
+  var lines=src.split(/\r?\n/);
+  $('#docStats').textContent=lines.length+' linhas · '+src.length+' caracteres';
+
+  var extractTag=function(tag){
+    var m=src.match(new RegExp('\\\\'+tag+'\\{([^}]*)\\}'));
+    return m?m[1].trim():'';
+  };
+  var inst=extractTag('instituicao');
+  var title=extractTag('titulo')||'Documento Acadêmico LaTeX';
+  var autor=extractTag('autor');
+  var local=extractTag('local');
+  var data=extractTag('data');
+
+  var bodyMatch=src.match(/\\begin\{document\}([\s\S]*?)\\end\{document\}/);
+  var body=bodyMatch?bodyMatch[1]:src;
+
+  var eqCount=0;
+  // Replace environments with structured placeholders
+  body=body.replace(/\\begin\{equation\*?\}([\s\S]*?)\\end\{equation\*?\}/g,function(_,eq){
+    eqCount++;
+    var n=eqCount;
+    var svg=renderTexToSvgEl(eq.trim(),true);
+    var mathHtml=(svg&&svg.outerHTML)?svg.outerHTML:'<code>'+esc(eq.trim())+'</code>';
+    return '\n@@BLOCK:<div class="a4-eq-wrap"><div></div><div class="a4-eq-math">'+mathHtml+'</div><div class="a4-eq-num">('+n+')</div></div>@@\n';
+  });
+  body=body.replace(/\$\$([\s\S]*?)\$\$/g,function(_,eq){
+    eqCount++;
+    var svg=renderTexToSvgEl(eq.trim(),true);
+    var mathHtml=(svg&&svg.outerHTML)?svg.outerHTML:'<code>'+esc(eq.trim())+'</code>';
+    return '\n@@BLOCK:<div class="a4-eq-wrap"><div></div><div class="a4-eq-math">'+mathHtml+'</div><div class="a4-eq-num">('+eqCount+')</div></div>@@\n';
+  });
+  body=body.replace(/\\begin\{table\}[\s\S]*?\\end\{table\}/g,function(tbl){
+    return '\n@@BLOCK:'+parseLatexTableHtml(tbl)+'@@\n';
+  });
+  body=body.replace(/\\begin\{citacao\}([\s\S]*?)\\end\{citacao\}/g,function(_,qt){
+    return '\n@@BLOCK:<blockquote>'+renderInlineMathText(qt.trim())+'</blockquote>@@\n';
+  });
+  body=body.replace(/\\begin\{resumo\}([\s\S]*?)\\end\{resumo\}/g,function(_,rs){
+    return '\n@@BLOCK:<h2>RESUMO</h2><p class="noindent">'+renderInlineMathText(rs.trim())+'</p>@@\n';
+  });
+
+  var out=[];
+  if(inst)out.push('<div class="a4-inst">'+esc(inst)+'</div>');
+  out.push('<div class="a4-title">'+esc(title)+'</div>');
+  if(autor)out.push('<div class="a4-auth">'+esc(autor)+'</div>');
+  if(local||data)out.push('<div class="a4-meta">'+esc([local,data].filter(Boolean).join(' · '))+'</div>');
+
+  var secIdx=0,subIdx=0;
+  body.split(/\n{2,}/).forEach(function(chunk){
+    var c=chunk.trim();
+    if(!c)return;
+    c.split(/\r?\n/).forEach(function(ln){
+      var s=ln.trim();
+      if(!s||s.indexOf('%')===0)return;
+      if(s.indexOf('@@BLOCK:')===0&&s.slice(-2)==='@@'){
+        out.push(s.slice(8,-2));return;
+      }
+      var sm=s.match(/^\\section\*?\{([^}]*)\}/);
+      if(sm){secIdx++;subIdx=0;out.push('<h2>'+secIdx+' '+esc(sm[1])+'</h2>');return;}
+      var sbm=s.match(/^\\subsection\*?\{([^}]*)\}/);
+      if(sbm){subIdx++;out.push('<h3>'+secIdx+'.'+subIdx+' '+esc(sbm[1])+'</h3>');return;}
+      if(s.charAt(0)==='\\')return;
+      out.push('<p>'+renderInlineMathText(s)+'</p>');
+    });
+  });
+
+  $('#docPreviewA4').innerHTML=out.join('\n');
+}
+
+/* Render Presets, Palette & Saved Eqs */
+function renderPresets(){
+  var box=$('#eqPresets');
+  box.innerHTML=EQ_PRESETS.map(function(p){
+    var on=state.eq.tex===p.tex?' on':'';
+    return '<button type="button" class="preset-item'+on+'" data-preset="'+p.id+'"><span>'+esc(p.name)+'</span><span class="preset-tag">'+esc(p.tag)+'</span></button>';
+  }).join('');
+  $$('[data-preset]',box).forEach(function(b){
+    b.onclick=function(){
+      var p=EQ_PRESETS.find(function(x){return x.id===b.getAttribute('data-preset');});
+      if(!p)return;
+      state.eq.tex=p.tex;state.eq.caption=p.cap;state.eq.num=p.num;
+      syncEqInputs();renderEquationPreview();renderPresets();saveState();
+      toast('Modelo "'+p.name+'" carregado.','ok');
+    };
+  });
+}
+
+function renderPalette(){
+  var cats=$('#palCats'),grid=$('#palGrid');
+  cats.innerHTML=Object.keys(PALETTES).map(function(k){
+    return '<button type="button" class="pal-cat'+(state.palCat===k?' on':'')+'" data-cat="'+k+'">'+esc(PALETTES[k].label)+'</button>';
+  }).join('');
+  $$('[data-cat]',cats).forEach(function(b){
+    b.onclick=function(){state.palCat=b.getAttribute('data-cat');renderPalette();saveState();};
+  });
+  var list=(PALETTES[state.palCat]||PALETTES.basicos).items;
+  grid.innerHTML=list.map(function(it,idx){
+    return '<button type="button" class="sym-btn" data-sym="'+idx+'" title="'+esc(it.hint+' ('+it.tex+')')+'">'+esc(it.lbl)+'</button>';
+  }).join('');
+  $$('[data-sym]',grid).forEach(function(b){
+    b.onclick=function(){
+      var item=list[Number(b.getAttribute('data-sym'))];
+      if(item)insertAtCursor($('#eqTexInput'),item.tex);
+    };
+  });
+}
+
+function renderSavedEqs(){
+  var box=$('#eqSavedList');
+  if(!state.savedEqs.length){
+    box.innerHTML='<div style="font-size:11px;color:var(--mute);padding:4px 2px">Nenhuma fórmula salva ainda.</div>';
+    return;
+  }
+  box.innerHTML=state.savedEqs.map(function(s,idx){
+    return '<div class="saved-row"><button type="button" class="load" data-load-eq="'+idx+'">'+esc((s.num||'')+' '+(s.caption||s.tex))+'</button><button type="button" class="btn sm dgr" data-del-eq="'+idx+'">×</button></div>';
+  }).join('');
+  $$('[data-load-eq]',box).forEach(function(b){
+    b.onclick=function(){
+      var item=state.savedEqs[Number(b.getAttribute('data-load-eq'))];
+      if(!item)return;
+      state.eq=Object.assign({},state.eq,item);
+      syncEqInputs();renderEquationPreview();saveState();
+      toast('Fórmula carregada do projeto.','info');
+    };
+  });
+  $$('[data-del-eq]',box).forEach(function(b){
+    b.onclick=function(){
+      state.savedEqs.splice(Number(b.getAttribute('data-del-eq')),1);
+      renderSavedEqs();saveState();
+    };
+  });
+}
+
+function insertAtCursor(el,snippet){
+  var start=el.selectionStart||0,end=el.selectionEnd||0,val=el.value||'';
+  el.value=val.slice(0,start)+snippet+val.slice(end);
+  el.focus();
+  var pos=start+snippet.length;
+  try{el.setSelectionRange(pos,pos);}catch(e){}
+  state.eq.tex=el.value;
+  renderEquationPreview();saveState();
+}
+
+function syncEqInputs(){
+  $('#eqTexInput').value=state.eq.tex||'';
+  $('#eqNum').value=state.eq.num||'(1)';
+  $('#eqShowNum').checked=state.eq.showNum!==false;
+  $('#eqCaption').value=state.eq.caption||'';
+  $('#eqSource').value=state.eq.source||'';
+}
+
+function syncDocInputs(){
+  $('#docClass').value=state.doc.cls||'abntex2';
+  $('#docFontSize').value=state.doc.fontSize||'12pt';
+  $('#docTexInput').value=state.doc.tex||'';
+}
+
+function switchModTab(mod){
+  state.activeMod=mod==='doc'?'doc':'equacoes';
+  $$('[data-mod]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-mod')===state.activeMod);});
+  $('#panel-equacoes').classList.toggle('on',state.activeMod==='equacoes');
+  $('#panel-doc').classList.toggle('on',state.activeMod==='doc');
+  if(state.activeMod==='doc')renderDocumentPreview();
+  else renderEquationPreview();
+  saveState();
+}
+
+/* Mode Switching: Uso Avulso vs Integrado ao Editor Alfa */
+function setMode(mode,silent){
+  appMode=mode==='integrated'?'integrated':'standalone';
+  try{localStorage.setItem(MODE_KEY,appMode);}catch(e){}
+  $$('.mode-opt').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-mode')===appMode);});
+  var isInt=appMode==='integrated';
+  $('#btnImportAlfa').style.display=isInt?'inline-flex':'none';
+  $('#btnSendAlfa').style.display=isInt?'inline-flex':'none';
+  $('#eqModeBadge').textContent=isInt?'Integrado ao Editor Alfa':'Uso Avulso (independente)';
+  if(!silent){
+    state=loadState(appMode);
+    switchModTab(state.activeMod||'equacoes');
+    syncEqInputs();syncDocInputs();
+    renderPresets();renderPalette();renderSavedEqs();
+    renderEquationPreview();renderDocumentPreview();
+    toast(isInt?'Modo Integrado ao Editor Alfa ativado.':'Modo Avulso ativado (projeto independente).','info');
+  }
+  emitState();
+}
+
+/* Parse Planilha Pro HTML table into Booktabs LaTeX */
+function pullTableFromPlanilha(){
+  try{
+    var raw=localStorage.getItem('alfa_planilha_last_export');
+    if(!raw){toast('Nenhuma tabela/gráfico exportado da Planilha Pro ainda.','warn');return;}
+    var parsed=JSON.parse(raw);
+    var d=parsed.dados||parsed;
+    if(!d.html){
+      toast('O último export da Planilha foi um gráfico (PNG). Exporte uma Tabela para converter em LaTeX.','warn');
+      return;
+    }
+    var tmp=document.createElement('div');tmp.innerHTML=d.html;
+    var trs=$$('tr',tmp);
+    if(!trs.length){toast('Tabela da Planilha está vazia.','warn');return;}
+    var cols=$$('th,td',trs[0]).length||2;
+    var align='l'+'c'.repeat(Math.max(1,cols-1));
+    var texLines=[
+      '\\begin{table}[htbp]',
+      '\\centering',
+      '\\caption{'+(d.title||'Tabela importada da Planilha Pro')+'}',
+      '\\begin{tabular}{'+align+'}',
+      '\\toprule'
+    ];
+    trs.forEach(function(tr,idx){
+      var cells=$$('th,td',tr).map(function(c){return c.textContent.trim().replace(/[&%$#_{}]/g,function(m){return '\\'+m;});});
+      texLines.push((idx===0?cells.map(function(c){return '\\textbf{'+c+'}';}):cells).join(' & ')+' \\\\');
+      if(idx===0)texLines.push('\\midrule');
+    });
+    texLines.push('\\bottomrule');
+    texLines.push('\\end{tabular}');
+    if(d.source)texLines.push('\\fonte{'+d.source+'}');
+    texLines.push('\\end{table}');
+    var texBlock=texLines.join('\n');
+    insertTableIntoDoc(texBlock);
+    switchModTab('doc');
+    toast('Tabela da Planilha Pro convertida para LaTeX Booktabs e inserida no documento!','ok');
+  }catch(e){toast('Não foi possível ler a tabela da Planilha Pro.','warn');}
+}
+
+function insertTableIntoDoc(texBlock){
+  var ta=$('#docTexInput');
+  var cur=ta.value||'';
+  var idx=cur.lastIndexOf('\\end{document}');
+  if(idx>-1){
+    ta.value=cur.slice(0,idx)+texBlock+'\n\n'+cur.slice(idx);
+  }else{
+    ta.value=cur+'\n\n'+texBlock;
+  }
+  state.doc.tex=ta.value;
+  renderDocumentPreview();saveState();
+}
+
+function insertCurrentEqIntoDoc(){
+  var tex=String(state.eq.tex||'').trim();
+  if(!tex){toast('Digite uma equação antes de inserir.','warn');return;}
+  var block='\\begin{equation}\n'+tex+'\n\\end{equation}';
+  insertTableIntoDoc(block);
+  switchModTab('doc');
+  toast('Equação inserida no documento .tex!','ok');
+}
+
+/* Import TCC snapshot from Editor Alfa (0 API tokens) */
+function importAlfaSnapshotToTex(payload){
+  if(!payload)return;
+  var title=payload.title||'TRABALHO DE CONCLUSÃO DE CURSO';
+  var subtitle=payload.subtitle?': '+payload.subtitle:'';
+  var author=payload.author||'Autor(a)';
+  var inst=payload.institution||'Instituição de Ensino Superior';
+  var city=payload.city||'Brasil';
+  var year=payload.year||'2026';
+  var chapters=Array.isArray(payload.chapters)?payload.chapters:[];
+
+  var lines=[
+    '\\documentclass['+(state.doc.fontSize||'12pt')+', oneside, a4paper, brazil]{'+(state.doc.cls||'abntex2')+'}',
+    '\\usepackage[T1]{fontenc}',
+    '\\usepackage[utf8]{inputenc}',
+    '\\usepackage{amsmath, amssymb, booktabs, graphicx}',
+    '',
+    '\\titulo{'+title+subtitle+'}',
+    '\\autor{'+author+'}',
+    '\\instituicao{'+inst+'}',
+    '\\local{'+city+'}',
+    '\\data{'+year+'}',
+    '',
+    '\\begin{document}',
+    ''
+  ];
+
+  chapters.forEach(function(ch){
+    var h=String(ch.heading||'').trim();
+    var txt=String(ch.text||'').trim();
+    if(!h)return;
+    var norm=h.toLowerCase();
+    if(norm.indexOf('resumo')===0){
+      lines.push('\\begin{resumo}');
+      lines.push(txt||'Resumo do trabalho acadêmico.');
+      lines.push('\\end{resumo}\n');
+      return;
+    }
+    var cleanH=h.replace(/^\d+(?:\.\d+)*\s*/,'').trim()||h;
+    if(/^\d+\.\d+/.test(h))lines.push('\\subsection{'+cleanH+'}');
+    else lines.push('\\section{'+cleanH+'}');
+    lines.push(txt||'Conteúdo da seção em desenvolvimento.');
+    lines.push('');
+  });
+
+  lines.push('\\end{document}');
+  state.doc.tex=lines.join('\n');
+  $('#docTexInput').value=state.doc.tex;
+  switchModTab('doc');
+  saveState();
+  toast('TCC "'+title+'" convertido para código LaTeX (.tex) com 0 tokens!','ok');
+}
+
+function requestAlfaSnapshot(){
+  try{
+    var raw=localStorage.getItem('alfa_sila_project_snapshot');
+    if(raw){
+      var snap=JSON.parse(raw);
+      if(snap&&snap.title){importAlfaSnapshotToTex(snap);}
+    }
+  }catch(e){}
+  if(IS_EMBED&&window.parent&&window.parent!==window){
+    try{window.parent.postMessage({source:'latex-abnt',type:'REQUEST_ALFA_SNAPSHOT'},window.location.origin);}catch(e){}
+  }
+  if(silaChannel){
+    try{silaChannel.postMessage({source:'latex-abnt',type:'REQUEST_ALFA_SNAPSHOT'});}catch(e){}
+  }
+}
+
+/* Send rendered equation to Word ABNT & Slides TCC & Editor Alfa */
+function sendEquationTo(target){
+  renderEquationToPngDataUrl(function(dataUrl){
+    if(!dataUrl){toast('Não foi possível renderizar a equação em PNG.','warn');return;}
+    var dados={
+      imgDataUrl:dataUrl,
+      title:state.eq.caption||('Equação '+(state.eq.num||'(1)')),
+      source:state.eq.source||'Fonte: Elaborado pelo autor (2026).',
+      note:'LaTeX: '+String(state.eq.tex||'').trim(),
+      tex:String(state.eq.tex||'').trim(),
+      timestamp:Date.now()
+    };
+    try{localStorage.setItem('alfa_planilha_last_export',JSON.stringify({tipo:'INSERIR_FIGURA',dados:dados}));}catch(e){}
+    if(eqChannel){try{eqChannel.postMessage({tipo:'INSERIR_FIGURA',dados:dados});}catch(e){}}
+    if(IS_EMBED&&window.parent&&window.parent!==window){
+      var msgType=target==='slides'?'LATEX_TO_SLIDES':'LATEX_TO_WORD';
+      try{window.parent.postMessage({source:'latex-abnt',type:msgType,msgType:'INSERIR_FIGURA',dados:dados},window.location.origin);}catch(e){}
+    }
+    toast(target==='slides'?'Equação enviada para os Slides TCC!':'Equação 3x PNG enviada para o Word ABNT!','ok');
+  });
+}
+
+function pushLatexToAlfa(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: inserção no TCC real bloqueada.','warn');return;}
+  var isEq=state.activeMod==='equacoes';
+  var title=isEq?(state.eq.caption||'Equação ABNT '+(state.eq.num||'(1)')):'Trecho LaTeX abnTeX2';
+  var summary=isEq
+    ? ((state.eq.caption?state.eq.caption+'\n':'')+'$$ '+String(state.eq.tex||'').trim()+' $$   '+(state.eq.showNum?(state.eq.num||'(1)'):'')+(state.eq.source?'\n'+state.eq.source:''))
+    : String($('#docTexInput').value||'').slice(0,2200);
+  var payload={title:title,plainSummary:summary,timestamp:Date.now()};
+  if(IS_EMBED&&window.parent&&window.parent!==window){
+    try{window.parent.postMessage({source:'latex-abnt',type:'LATEX_TO_ALFA',payload:payload},window.location.origin);}catch(e){}
+  }
+  if(silaChannel){try{silaChannel.postMessage({type:'LATEX_TO_ALFA',payload:payload});}catch(e){}}
+  toast('Conteúdo LaTeX enviado para o capítulo atual do Editor Alfa!','ok');
+}
+
+/* Events */
+$$('[data-mod]').forEach(function(b){b.onclick=function(){switchModTab(b.getAttribute('data-mod'));};});
+$$('.mode-opt').forEach(function(b){b.onclick=function(){setMode(b.getAttribute('data-mode'),false);};});
+$('#btnTheme').onclick=function(){
+  var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+};
+
+$('#eqTexInput').oninput=function(){state.eq.tex=this.value;renderEquationPreview();saveState();};
+$('#eqNum').oninput=function(){state.eq.num=this.value;renderEquationPreview();saveState();};
+$('#eqShowNum').onchange=function(){state.eq.showNum=this.checked;renderEquationPreview();saveState();};
+$('#eqCaption').oninput=function(){state.eq.caption=this.value;renderEquationPreview();saveState();};
+$('#eqSource').oninput=function(){state.eq.source=this.value;renderEquationPreview();saveState();};
+$('#btnClearEq').onclick=function(){state.eq.tex='';$('#eqTexInput').value='';renderEquationPreview();saveState();};
+
+$('#btnSaveEq').onclick=function(){
+  var t=String(state.eq.tex||'').trim();
+  if(!t){toast('Digite uma equação antes de salvar.','warn');return;}
+  state.savedEqs.unshift({tex:t,num:state.eq.num,showNum:state.eq.showNum,caption:state.eq.caption,source:state.eq.source});
+  if(state.savedEqs.length>25)state.savedEqs.pop();
+  renderSavedEqs();saveState();
+  toast('Equação salva na biblioteca do projeto!','ok');
+};
+
+$('#btnExpPng').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  renderEquationToPngDataUrl(function(url){
+    if(!url){toast('Erro ao gerar imagem PNG.','warn');return;}
+    var a=document.createElement('a');a.href=url;a.download='equacao-abnt.png';document.body.appendChild(a);a.click();a.remove();
+    toast('Equação exportada em PNG 3x (alta resolução)!','ok');
+  });
+};
+
+$('#btnExpSvg').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  var svg=$('#eqPreviewStage svg');
+  if(!svg){toast('SVG disponível após carregamento do renderizador matemático.','warn');return;}
+  var cl=svg.cloneNode(true);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  downloadBlob('equacao-abnt.svg',new XMLSerializer().serializeToString(cl),'image/svg+xml;charset=utf-8');
+  toast('Arquivo .SVG vetorial baixado!','ok');
+};
+
+$('#btnCopyEqTex').onclick=function(){
+  var txt=String(state.eq.tex||'').trim();
+  if(!txt)return;
+  navigator.clipboard.writeText(txt).then(function(){toast('Código LaTeX copiado!','ok');}).catch(function(){toast('Selecione e copie com Ctrl+C.','info');});
+};
+
+$('#btnInsertToDoc').onclick=insertCurrentEqIntoDoc;
+$('#btnDocPullEq').onclick=insertCurrentEqIntoDoc;
+$('#btnPullTable').onclick=pullTableFromPlanilha;
+$('#btnDocPullTable').onclick=pullTableFromPlanilha;
+$('#btnImportAlfa').onclick=requestAlfaSnapshot;
+$('#btnDocImportAlfa').onclick=requestAlfaSnapshot;
+$('#btnSendWord').onclick=function(){sendEquationTo('word');};
+$('#btnSendSlides').onclick=function(){sendEquationTo('slides');};
+$('#btnSendAlfa').onclick=pushLatexToAlfa;
+
+$$('[data-doc-tpl]').forEach(function(b){
+  b.onclick=function(){
+    var k=b.getAttribute('data-doc-tpl');
+    var fn=DOC_TEMPLATES[k]||DOC_TEMPLATES.abntex2;
+    state.doc.tex=fn($('#docClass').value,$('#docFontSize').value);
+    $('#docTexInput').value=state.doc.tex;
+    renderDocumentPreview();saveState();
+    toast('Modelo LaTeX "'+b.textContent+'" carregado!','ok');
+  };
+});
+$('#docClass').onchange=function(){
+  state.doc.cls=this.value;
+  state.doc.tex=String($('#docTexInput').value||'').replace(/\\documentclass\[[^\]]*\]\{[^}]*\}/,'\\documentclass['+(state.doc.fontSize||'12pt')+', a4paper]{'+state.doc.cls+'}');
+  $('#docTexInput').value=state.doc.tex;renderDocumentPreview();saveState();
+};
+$('#docFontSize').onchange=function(){
+  state.doc.fontSize=this.value;
+  state.doc.tex=String($('#docTexInput').value||'').replace(/\\documentclass\[[^\]]*\]\{([^}]*)\}/,'\\documentclass['+state.doc.fontSize+', a4paper]{$1}');
+  $('#docTexInput').value=state.doc.tex;renderDocumentPreview();saveState();
+};
+$('#docTexInput').oninput=function(){state.doc.tex=this.value;renderDocumentPreview();saveState();};
+
+$('#btnExpTex').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  downloadBlob('documento-abntex2.tex',String($('#docTexInput').value||''),'text/plain;charset=utf-8');
+  toast('Arquivo .tex pronto para o Overleaf baixado!','ok');
+};
+$('#btnCopyTex').onclick=function(){
+  navigator.clipboard.writeText(String($('#docTexInput').value||'')).then(function(){toast('Código .tex completo copiado!','ok');}).catch(function(){toast('Copie com Ctrl+C.','info');});
+};
+$('#btnExpDocPdf').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  var sheet=$('#docPreviewA4').innerHTML;
+  var docHtml='<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>@page{size:A4;margin:25mm 20mm 20mm 30mm}body{font-family:"Times New Roman",Georgia,serif;font-size:12pt;line-height:1.5;color:#000}.a4-inst{text-align:center;font-weight:700;text-transform:uppercase;margin-bottom:8px}.a4-title{text-align:center;font-weight:700;text-transform:uppercase;font-size:14pt;margin-bottom:6px}.a4-auth,.a4-meta{text-align:center;margin-bottom:14px}h2{font-size:12pt;text-transform:uppercase;margin:16px 0 8px}h3{font-size:12pt;margin:12px 0 6px}p{text-align:justify;text-indent:1.25cm;margin-bottom:8px}p.noindent{text-indent:0}blockquote{margin:10px 0 10px 4cm;font-size:10pt;line-height:1.2}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:10.5pt}th,td{padding:4px 6px;border-bottom:1px solid #ccc;text-align:center}thead th{border-top:2px solid #000;border-bottom:1.5px solid #000}.a4-eq-wrap{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:10px 0}.a4-eq-math{text-align:center}.a4-eq-num{text-align:right}</style></head><body>'+sheet+'</body></html>';
+  printHtmlViaHiddenFrame(docHtml);
+};
+
+/* SILA Messages Bridge */
+var isFocus=false;
+function setFocus(v){
+  isFocus=Boolean(v);
+  document.body.classList.toggle('focus',isFocus);
+  emitState();
+}
+$('#btnFocus').onclick=function(){this.blur();setFocus(!isFocus);};
+$('#fexit').onclick=function(){setFocus(false);};
+document.addEventListener('keydown',function(e){
+  if(e.key==='F11'){e.preventDefault();setFocus(!isFocus);}
+  else if(e.key==='Escape'&&isFocus){setFocus(false);}
+});
+
+function emitState(){
+  if(!IS_EMBED||!window.parent||window.parent===window)return;
+  try{
+    window.parent.postMessage({
+      source:'latex-abnt',
+      type:'LATEX_STATE',
+      mode:appMode,
+      tab:state.activeMod,
+      savedCount:state.savedEqs.length,
+      focus:isFocus
+    },window.location.origin);
+  }catch(e){}
+}
+
+if(silaChannel){
+  silaChannel.onmessage=function(ev){
+    if(ev&&ev.data&&ev.data.type==='ALFA_TO_LATEX'&&ev.data.payload)importAlfaSnapshotToTex(ev.data.payload);
+  };
+}
+
+window.addEventListener('message',function(ev){
+  if(ev.origin!==window.location.origin)return;
+  var d=ev.data;if(!d||d.source!=='editor-alfa')return;
+  if(d.type==='ALFA_TO_LATEX'&&d.payload)importAlfaSnapshotToTex(d.payload);
+  else if(d.type==='LATEX_SWITCH_TAB')switchModTab(d.tab);
+  else if(d.type==='LATEX_ACTION'){
+    if(d.action==='mode-standalone')setMode('standalone',false);
+    else if(d.action==='mode-integrated')setMode('integrated',false);
+    else if(d.action==='focus')setFocus(!isFocus);
+    else if(d.action==='import-alfa')requestAlfaSnapshot();
+    else if(d.action==='pull-table')pullTableFromPlanilha();
+    else if(d.action==='send-word')sendEquationTo('word');
+    else if(d.action==='send-slides')sendEquationTo('slides');
+    else if(d.action==='send-alfa')pushLatexToAlfa();
+    else if(d.action==='exp-png')$('#btnExpPng').click();
+    else if(d.action==='exp-tex')$('#btnExpTex').click();
+    else if(d.action==='exp-pdf')$('#btnExpDocPdf').click();
+  }else if(d.type==='REQUEST_LATEX_STATE')emitState();
+});
+
+function openDlg(title,bodyHtml,footHtml,isWide){
+  var box=$('.dlg',$('#scrim'));if(box)box.classList.toggle('wide',Boolean(isWide));
+  $('#dlgT').textContent=title;$('#dlgB').innerHTML=bodyHtml;
+  $('#dlgF').innerHTML=footHtml||'<button type="button" class="btn sm" data-x>Fechar</button>';
+  $$('[data-x]',$('#dlgF')).forEach(function(b){b.onclick=closeDlg;});
+  $('#scrim').classList.add('on');
+}
+function closeDlg(){$('#scrim').classList.remove('on');}
+$('#dlgClose').onclick=closeDlg;
+$('#scrim').addEventListener('mousedown',function(e){if(e.target===this)closeDlg();});
+
+function readLatexDocxXml(buf){
+  var bytes=new Uint8Array(buf),view=new DataView(buf),eocd=-1;
+  for(var i=bytes.length-22;i>=Math.max(0,bytes.length-65558);i--){
+    if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0)return Promise.resolve('');
+  var cdOffset=view.getUint32(eocd+16,true),cdCount=view.getUint16(eocd+10,true),pos=cdOffset,dec=new TextDecoder('utf-8');
+  for(var n=0;n<cdCount&&pos+46<=bytes.length;n++){
+    if(view.getUint32(pos,true)!==0x02014b50)break;
+    var method=view.getUint16(pos+10,true),compSize=view.getUint32(pos+20,true);
+    var fnameLen=view.getUint16(pos+28,true),extraLen=view.getUint16(pos+30,true),cmtLen=view.getUint16(pos+32,true),lfhOff=view.getUint32(pos+42,true);
+    var fname=dec.decode(bytes.subarray(pos+46,pos+46+fnameLen));
+    pos+=46+fnameLen+extraLen+cmtLen;
+    if(fname!=='word/document.xml')continue;
+    if(lfhOff+30>bytes.length||view.getUint32(lfhOff,true)!==0x04034b50)break;
+    var lfNameLen=view.getUint16(lfhOff+26,true),lfExtraLen=view.getUint16(lfhOff+28,true);
+    var slice=bytes.subarray(lfhOff+30+lfNameLen+lfExtraLen,lfhOff+30+lfNameLen+lfExtraLen+compSize);
+    if(method===0)return Promise.resolve(dec.decode(slice));
+    if(method===8&&typeof DecompressionStream!=='undefined'){
+      return new Response(new Blob([slice]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    }
+  }
+  return Promise.resolve('');
+}
+function convertTextOrHtmlToTex(rawText,fileTitle){
+  var txt=String(rawText||'').trim();
+  if(!txt)return '';
+  if(/\\documentclass|\\begin\{document\}/i.test(txt))return txt;
+  var bodyLines=[];
+  if(/<w:document|<w:body/i.test(txt)){
+    var xdoc=new DOMParser().parseFromString(txt,'application/xml');
+    Array.prototype.slice.call(xdoc.getElementsByTagNameNS('*','p')).forEach(function(p){
+      var ts=Array.prototype.slice.call(p.getElementsByTagNameNS('*','t'));
+      var t=ts.map(function(x){return x.textContent||'';}).join('').trim();
+      if(!t)return;
+      var st=p.getElementsByTagNameNS('*','pStyle')[0];
+      var sv=st?(st.getAttribute('w:val')||st.getAttribute('val')||''):'';
+      if(/heading1|título\s*1|titulo\s*1/i.test(sv)||/^\d+\s+[A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇ]{3,}/.test(t))bodyLines.push('\\section{'+t+'}');
+      else if(/heading2|título\s*2|titulo\s*2/i.test(sv)||/^\d+\.\d+\s+/.test(t))bodyLines.push('\\subsection{'+t+'}');
+      else bodyLines.push(t);
+    });
+  }else if(/<\s*(html|body|h1|h2|p)\b/i.test(txt)){
+    var dp=new DOMParser().parseFromString(txt,'text/html');
+    Array.prototype.slice.call(dp.body.querySelectorAll('h1,h2,h3,p')).forEach(function(el){
+      var t=(el.textContent||'').replace(/\s+/g,' ').trim();if(!t)return;
+      if(el.tagName==='H1')bodyLines.push('\\section{'+t+'}');
+      else if(el.tagName==='H2'||el.tagName==='H3')bodyLines.push('\\subsection{'+t+'}');
+      else bodyLines.push(t);
+    });
+  }else{
+    txt.split(/\r?\n\s*\r?\n|\r?\n/).forEach(function(line){
+      var t=line.trim();if(!t)return;
+      if(/^#{2,3}\s+/.test(t)||/^\d+\.\d+\s+/.test(t))bodyLines.push('\\subsection{'+t.replace(/^#{2,3}\s+/,'')+'}');
+      else if(/^#\s+/.test(t)||/^\d+\s+[A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇ]{3,}/.test(t))bodyLines.push('\\section{'+t.replace(/^#\s+/,'')+'}');
+      else bodyLines.push(t);
+    });
+  }
+  return '\\documentclass['+(state.doc.fontSize||'12pt')+', oneside, a4paper, brazil]{'+(state.doc.cls||'abntex2')+'}\n'+
+    '\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath, amssymb, booktabs}\n\n'+
+    '\\titulo{'+(fileTitle||'TRABALHO IMPORTADO')+'}\n\\autor{Autor}\n\\local{Cidade — UF}\n\\data{2026}\n'+
+    '\\instituicao{Instituição de Ensino}\n\n\\begin{document}\n\n'+
+    bodyLines.join('\n\n')+'\n\n\\end{document}';
+}
+
+$('#btnNewLatex').onclick=function(){
+  openDlg('Novo Projeto LaTeX',
+    '<p style="font-size:12.5px;color:var(--dim);line-height:1.5">Escolha o que deseja reiniciar em branco:</p>'+
+    '<div style="display:flex;flex-direction:column;gap:8px;">'+
+      '<button type="button" class="btn cy" id="dlgNewEqClean">∑ Nova Equação em Branco</button>'+
+      '<button type="button" class="btn bl" id="dlgNewTexBlank">📄 Novo Documento .tex Mínimo (abnTeX2)</button>'+
+      '<button type="button" class="btn acc" id="dlgNewTexSample">📚 Carregar Modelo Completo TCC abnTeX2</button>'+
+    '</div>'
+  );
+  $('#dlgNewEqClean').onclick=function(){
+    state.eq={tex:'',num:'(1)',showNum:true,caption:'Equação 1',source:'Fonte: Elaborado pelo autor (2026).'};
+    syncEqInputs();renderEquationPreview();saveState();switchModTab('equacoes');closeDlg();
+    toast('Editor de equação limpo!','ok');
+  };
+  $('#dlgNewTexBlank').onclick=function(){
+    state.doc.tex='\\documentclass['+(state.doc.fontSize||'12pt')+', oneside, a4paper, brazil]{'+(state.doc.cls||'abntex2')+'}\n\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath, amssymb, booktabs}\n\n\\titulo{NOVO TRABALHO ACADÊMICO}\n\\autor{Seu Nome}\n\\local{Cidade — UF}\n\\data{2026}\n\\instituicao{Sua Instituição}\n\n\\begin{document}\n\n\\section{INTRODUÇÃO}\nComece a escrever seu documento aqui.\n\n\\end{document}';
+    $('#docTexInput').value=state.doc.tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+    toast('Novo documento .tex mínimo criado!','ok');
+  };
+  $('#dlgNewTexSample').onclick=function(){
+    state.doc.tex=DOC_TEMPLATES.abntex2(state.doc.cls,state.doc.fontSize);
+    $('#docTexInput').value=state.doc.tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+    toast('Modelo TCC abnTeX2 carregado!','ok');
+  };
+};
+
+function pdfEscLatex(s){
+  return String(s||'').replace(/\\/g,'\\textbackslash{}').replace(/([%&#_{}$])/g,'\\$1');
+}
+function pdfPagesToLatex(pdfRes,title){
+  if(!pdfRes||!Array.isArray(pdfRes.pages)||!pdfRes.pages.length)return '';
+  var blocks=[],tblIdx=1;
+  pdfRes.pages.forEach(function(pg){
+    var rows=pg.rows||[],i=0;
+    while(i<rows.length){
+      var r=rows[i];
+      if(r.length>=2){
+        var grp=[];
+        while(i<rows.length&&rows[i].length>=2){grp.push(rows[i]);i++;}
+        if(grp.length>=2){
+          var maxCols=grp.reduce(function(m,g){return Math.max(m,g.length);},0);
+          var spec=Array(maxCols).fill('l').join('');
+          var hdr=grp[0],body=grp.slice(1);
+          var hdrLine=Array.from({length:maxCols},function(_,c){return '\\textbf{'+pdfEscLatex(hdr[c]||('Col '+(c+1)))+'}';}).join(' & ')+' \\\\';
+          var bodyLines=body.map(function(row){
+            return Array.from({length:maxCols},function(_,c){return pdfEscLatex(row[c]!=null&&row[c]!==''?row[c]:'---');}).join(' & ')+' \\\\';
+          }).join('\n    ');
+          blocks.push(
+            '\\begin{table}[htbp]\n  \\centering\n  \\caption{Dados extraídos da página '+pg.pageNum+' do PDF}\n  \\begin{tabular}{'+spec+'}\n    \\toprule\n    '+hdrLine+'\n    \\midrule\n    '+bodyLines+'\n    \\bottomrule\n  \\end{tabular}\n\\end{table}'
+          );
+          tblIdx++;
+        }else{
+          var ln=grp[0].join(' ').trim();
+          if(ln)blocks.push(pdfEscLatex(ln));
+        }
+      }else{
+        var txt=String(r[0]||'').trim();
+        if(txt){
+          if(/^\d+(?:\.\d+)*\s+[A-ZÀ-Ú]/.test(txt)&&txt.length<95){
+            blocks.push('\\section{'+pdfEscLatex(txt)+'}');
+          }else{
+            blocks.push(pdfEscLatex(txt));
+          }
+        }
+        i++;
+      }
+    }
+  });
+  if(!blocks.length)return '';
+  return '\\documentclass['+(state.doc.fontSize||'12pt')+', oneside, a4paper, brazil]{'+(state.doc.cls||'abntex2')+'}\n'+
+    '\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath, amssymb, booktabs}\n\n'+
+    '\\titulo{'+pdfEscLatex(String(title||'DOCUMENTO PDF IMPORTADO').toUpperCase())+'}\n'+
+    '\\autor{Importado via Leitor PDF SILA}\n\\local{Brasil}\n\\data{'+new Date().getFullYear()+'}\n\\instituicao{Grupo Letra Alfa}\n\n'+
+    '\\begin{document}\n\n'+blocks.join('\n\n')+'\n\n\\end{document}';
+}
+
+$('#btnImportFile').onclick=function(){
+  openDlg('Importar Trabalho para LaTeX',
+    '<div class="fg"><label>Selecionar arquivo (.pdf, .tex, .docx, .txt, .md, .html)</label>'+
+      '<button type="button" class="btn sm bl" id="dlgLxPick" style="width:100%;justify-content:center;">📂 Escolher Arquivo do Computador</button>'+
+    '</div>'+
+    '<div class="fg"><label>Ou cole código .tex ou texto do trabalho</label>'+
+      '<textarea id="dlgLxPaste" style="min-height:120px" placeholder="Cole código .tex completo ou capítulos em texto puro..."></textarea>'+
+    '</div>',
+    '<button type="button" class="btn sm" data-x>Cancelar</button><button type="button" class="btn sm gr" id="dlgLxRun">Importar para Aba .tex</button>'
+  );
+  $('#dlgLxPick').onclick=function(){$('#lxImportFile').click();};
+  $('#dlgLxRun').onclick=function(){
+    var tex=convertTextOrHtmlToTex($('#dlgLxPaste').value,'TRABALHO IMPORTADO');
+    if(!tex){toast('Cole conteúdo para importar.','warn');return;}
+    state.doc.tex=tex;$('#docTexInput').value=tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+    toast('Conteúdo convertido e carregado na aba .tex!','ok');
+  };
+};
+$('#lxImportFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var title=String(f.name||'').replace(/\.[^.]+$/,'');
+  var lower=String(f.name||'').toLowerCase();
+  if(lower.endsWith('.pdf')){
+    if(!window.AlfaPdfReader||typeof window.AlfaPdfReader.extractPdf!=='function'){
+      toast('Leitor de PDF indisponível neste navegador.','warn');this.value='';return;
+    }
+    toast('Convertendo PDF para LaTeX Booktabs (0 tokens)...','info');
+    var pr=new FileReader();
+    pr.onload=function(){
+      window.AlfaPdfReader.extractPdf(pr.result).then(function(res){
+        var tex=pdfPagesToLatex(res,title);
+        if(!tex){toast('O PDF não contém texto selecionável.','warn');return;}
+        state.doc.tex=tex;$('#docTexInput').value=tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+        toast('Arquivo PDF convertido para LaTeX ABNT!','ok');
+      }).catch(function(err){
+        toast('Erro ao ler PDF: '+(err&&err.message?err.message:'arquivo inválido'),'warn');
+      });
+    };
+    pr.readAsArrayBuffer(f);
+  }else if(lower.endsWith('.docx')){
+    var br=new FileReader();
+    br.onload=function(){
+      readLatexDocxXml(br.result).then(function(xml){
+        var tex=xml?convertTextOrHtmlToTex(xml,title):'';
+        if(!tex){toast('Não foi possível extrair texto do arquivo .docx.','warn');return;}
+        state.doc.tex=tex;$('#docTexInput').value=tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+        toast('Arquivo .docx convertido para LaTeX ABNT!','ok');
+      }).catch(function(){toast('Erro ao ler arquivo .docx.','warn');});
+    };
+    br.readAsArrayBuffer(f);
+  }else{
+    var rd=new FileReader();
+    rd.onload=function(){
+      var tex=convertTextOrHtmlToTex(rd.result,title);
+      if(!tex){toast('Arquivo vazio.','warn');return;}
+      state.doc.tex=tex;$('#docTexInput').value=tex;renderDocumentPreview();saveState();switchModTab('doc');closeDlg();
+      toast('Arquivo "'+f.name+'" importado para LaTeX!','ok');
+    };
+    rd.readAsText(f,'UTF-8');
+  }
+  this.value='';
+});
+
+var LATEX_HELP_MODELS=[
+  {
+    name:'Desvio Padrão Amostral',
+    mode:'equacoes',
+    desc:'Equação estatística pronta com somatório, raiz quadrada e numeração ABNT.',
+    code:'s = \\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n - 1}}'
+  },
+  {
+    name:'Regressão Linear Simples',
+    mode:'equacoes',
+    desc:'Modelo econométrico/estatístico padrão para artigos e dissertações.',
+    code:'\\hat{y}_i = \\beta_0 + \\beta_1 x_i + \\varepsilon_i'
+  },
+  {
+    name:'Tabela Booktabs ABNT (.tex)',
+    mode:'doc',
+    desc:'Estrutura profissional com \\toprule, \\midrule e \\bottomrule para inserir no Documento .tex.',
+    code:'\\begin{table}[htb]\n\\centering\n\\caption{Distribuição dos resultados da amostra}\n\\begin{tabular}{lcc}\n\\toprule\nGrupo & N & Média \\\\\n\\midrule\nControle & 30 & 7,4 \\\\\nExperimental & 30 & 8,9 \\\\\n\\bottomrule\n\\end{tabular}\n\\legend{Fonte: Elaborado pelo autor (2026).}\n\\end{table}'
+  },
+  {
+    name:'Seção + Citação Longa abnTeX2',
+    mode:'doc',
+    desc:'Cria nova seção com chamada de autor e bloco de citação direta com recuo 4 cm.',
+    code:'\\section{Referencial Teórico}\nSegundo \\citeonline{silva2025}, a padronização científica garante reprodutibilidade.\n\\begin{citacao}\nA normalização documental segundo a ABNT organiza a comunicação acadêmica com rigor e clareza metodológica.\n\\end{citacao}'
+  }
+];
+$('#btnHelpLatex').onclick=function(){
+  var html=
+    '<div class="hlp-tabs">'+
+      '<button type="button" class="hlp-tab on" data-lxh-tab="guia">📘 Fluxo &amp; Importação</button>'+
+      '<button type="button" class="hlp-tab" data-lxh-tab="atalhos">⌨️ Atalhos &amp; Padrões</button>'+
+      '<button type="button" class="hlp-tab" data-lxh-tab="modelos">∑ Modelos LaTeX Prontos</button>'+
+    '</div>'+
+    '<div id="lxhPaneGuia" style="display:flex;flex-direction:column;gap:8px;">'+
+      '<div class="hlp-item"><b>∑ Equações ABNT &amp; 📄 Documento .tex</b>Alterne no topo entre o editor visual de equações (com numeração à direita) e o editor completo abnTeX2 com prévia em folha A4.</div>'+
+      '<div class="hlp-item"><b>✨ Novo &amp; 📂 Importar</b>Limpe a área atual ou importe arquivos .tex, .docx, .txt, .md e .html convertidos automaticamente para LaTeX ABNT.</div>'+
+      '<div class="hlp-item"><b>📊 Puxar Tabela &amp; Envios</b>Converta a última tabela da Planilha Pro direto para Booktabs e envie equações em alta resolução (3x PNG) para Word ABNT, Slides ou TCC.</div>'+
+    '</div>'+
+    '<div id="lxhPaneAtalhos" style="display:none;flex-direction:column;gap:8px;">'+
+      '<div class="hlp-item"><b>Classes abnTeX2 e article</b>Na aba Documento .tex, alterne entre abntex2 (padrão ABNT brasileiro) e article, ajustando fonte 12pt ou 10pt em 1 clique.</div>'+
+      '<div class="hlp-item"><b>Paleta de Símbolos Rápidos</b>Clique nos botões de fração, somatório, integral, letras gregas e matrizes para inserir código LaTeX sem memorizar sintaxe.</div>'+
+      '<div class="hlp-item"><b>F11 / Esc</b>Ativa ou desativa o Modo Foco (botão verde no Hub SILA quando ativo) e fecha diálogos abertos.</div>'+
+    '</div>'+
+    '<div id="lxhPaneModelos" style="display:none;flex-direction:column;gap:8px;">'+
+      '<span style="font-size:11.5px;color:var(--dim);">Modelos testados no editor. Copie ou aplique direto na aba correspondente:</span>'+
+      LATEX_HELP_MODELS.map(function(m,idx){
+        return '<div class="hlp-item">'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">'+
+            '<div><b>'+esc(m.name)+'</b><span>'+esc(m.desc)+'</span></div>'+
+            '<div style="display:flex;gap:5px;">'+
+              '<button type="button" class="btn sm" data-lxh-copy="'+idx+'">📋 Copiar</button>'+
+              '<button type="button" class="btn sm gr" data-lxh-apply="'+idx+'">⚡ Aplicar</button>'+
+            '</div>'+
+          '</div>'+
+          '<pre class="hlp-code">'+esc(m.code)+'</pre>'+
+        '</div>';
+      }).join('')+
+    '</div>';
+  openDlg('❓ Ajuda & Modelos · LaTeX ABNT',html,'<button type="button" class="btn sm" data-x>Fechar</button>',true);
+  $$('[data-lxh-tab]',$('#dlgB')).forEach(function(tb){
+    tb.onclick=function(){
+      var t=tb.getAttribute('data-lxh-tab');
+      $$('[data-lxh-tab]',$('#dlgB')).forEach(function(x){x.classList.toggle('on',x===tb);});
+      $('#lxhPaneGuia').style.display=t==='guia'?'flex':'none';
+      $('#lxhPaneAtalhos').style.display=t==='atalhos'?'flex':'none';
+      $('#lxhPaneModelos').style.display=t==='modelos'?'flex':'none';
+    };
+  });
+  $$('[data-lxh-copy]',$('#dlgB')).forEach(function(btn){
+    btn.onclick=function(){
+      var item=LATEX_HELP_MODELS[parseInt(btn.getAttribute('data-lxh-copy'),10)];
+      if(!item)return;
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(item.code).catch(function(){});
+      toast('Modelo "'+item.name+'" copiado!','ok');
+    };
+  });
+  $$('[data-lxh-apply]',$('#dlgB')).forEach(function(btn){
+    btn.onclick=function(){
+      var item=LATEX_HELP_MODELS[parseInt(btn.getAttribute('data-lxh-apply'),10)];
+      if(!item)return;
+      if(item.mode==='equacoes'){
+        state.eq.tex=item.code;$('#eqTexInput').value=item.code;
+        renderEquationPreview();saveState();switchModTab('equacoes');
+      }else{
+        var cur=String($('#docTexInput').value||'');
+        var next=cur.indexOf('\\end{document}')>=0?cur.replace('\\end{document}',item.code+'\n\n\\end{document}'):(cur+'\n\n'+item.code);
+        state.doc.tex=next;$('#docTexInput').value=next;
+        renderDocumentPreview();saveState();switchModTab('doc');
+      }
+      closeDlg();
+      toast('Modelo "'+item.name+'" aplicado!','ok');
+    };
+  });
+};
+
+/* Initial render + wait for MathJax readiness */
+setMode(appMode,true);
+syncEqInputs();syncDocInputs();
+renderPresets();renderPalette();renderSavedEqs();
+switchModTab(state.activeMod||'equacoes');
+(function waitMj(tries){
+  if(window.MathJax&&typeof window.MathJax.tex2svg==='function'){
+    renderEquationPreview();renderDocumentPreview();return;
+  }
+  if(tries<40)setTimeout(function(){waitMj(tries+1);},150);
+})(0);
+})();
+</script>
+</body>
+</html>

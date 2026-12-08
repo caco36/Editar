@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.5; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; border-bottom: 1px solid #000; padding-bottom: 5px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .checklist { background-color: #f8fafc; border: 1px solid #cbd5e1; padding: 15px; margin-top: 40px; border-radius: 5px; }
+        .checklist h4 { margin-top: 0; color: #0f172a; text-transform: uppercase; }
+        .checklist-item { display: flex; align-items: center; margin-bottom: 8px; font-size: 11pt; }
+        .checklist-item input { margin-right: 10px; transform: scale(1.2); }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_objetivo_e_visao.html">Capítulo 1</a> |
+            <a href="02_funcionamento_frontend.html">Capítulo 2</a> |
+            <a href="03_funcionamento_motor.html">Capítulo 3</a> |
+            <a href="04_funcionamento_agentes_ia.html">Capítulo 4</a> |
+            <a href="05_erros_e_correcoes.html">Capítulo 5</a> |
+            <a href="06_adendos_e_prompts.html">Capítulo 6</a>
+        </div>
+
+        <h1>CAPÍTULO 1: OBJETIVO, PERSPECTIVAS E VISÃO ESTRATÉGICA</h1>
+
+        <h2>1.1 O OBJETIVO CENTRAL DO APLICATIVO</h2>
+        <p>O Editor Alfa (Genesis Pro) é uma aplicação web projetada para automatizar, estruturar e redigir trabalhos acadêmicos (TCCs, monografias, artigos) utilizando Inteligência Artificial avançada. O objetivo central é reduzir drasticamente o tempo e o esforço técnico exigidos na formatação ABNT e na pesquisa bibliográfica, entregando um documento coeso, estruturado e pronto para ajustes finais. O sistema atua como um "co-autor fantasma" e um revisor implacável, garantindo rigor científico através de múltiplos agentes especializados.</p>
+
+        <h2>1.2 PERSPECTIVA DO USUÁRIO (ALUNO)</h2>
+        <p>Sob a ótica do aluno, o sistema deve ser uma "caixa mágica" de extrema facilidade. O usuário atual, majoritariamente acessando via smartphone (93%), busca uma solução rápida para a ansiedade da página em branco. A jornada ideal exige o mínimo de inputs: informar a disciplina, aceitar ou digitar um tema, definir o tamanho do trabalho e aguardar. O aluno espera transparência durante o processo (saber o que a IA está fazendo) e controle no final (poder editar, adicionar páginas e exportar para Word/PDF). A interface deve guiá-lo passo a passo, sem sobrecarregá-lo com opções complexas de formatação.</p>
+
+        <h2>1.3 PERSPECTIVA DO NEGÓCIO (MONETIZAÇÃO)</h2>
+        <p>Do ponto de vista comercial, o aplicativo é uma máquina de conversão baseada na demonstração de valor. O modelo de negócio é o "Pay-per-use" (pagamento por criação). A estratégia central reside no "Paywall": o sistema gera a estrutura (Sumário) gratuitamente, provando sua capacidade. Neste exato momento, o fluxo é interrompido. O pagamento (processado via WordPress/WooCommerce) torna-se o gatilho obrigatório para liberar o processamento pesado da IA (redação e pesquisa de citações). O negócio depende de limitar o escopo de edição gratuita pós-geração para evitar abusos de consumo de tokens da API do Google, vendendo "pacotes de edição" ou limitando as interações da IA na fase de revisão.</p>
+
+        <h2>1.4 PERSPECTIVA DO SISTEMA (A VISÃO DA IA E MINHA VISÃO)</h2>
+        <p>Como Inteligência Artificial analisando a arquitetura, vejo um sistema de enorme potencial, mas que atualmente opera de forma monolítica e frágil no lado do cliente (Frontend). A minha visão para o futuro do sistema é a separação estrita de responsabilidades: o Frontend (React) deve ser apenas uma "casca" burra e responsiva (Mobile-First) que exibe informações. Todo o "cérebro" (os agentes de IA, a validação de pagamentos, a proteção da chave da API do Google e a persistência de dados) deve ser migrado para um Backend seguro (Node.js). O sistema deve evoluir de um gerador de texto síncrono para um orquestrador assíncrono, onde filas de processamento garantem que o trabalho do aluno nunca seja perdido por uma falha de internet.</p>
+
+        <div class="checklist">
+            <h4>CHECKLIST DO CAPÍTULO 1</h4>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Definição clara do objetivo do software documentada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Perspectiva do Aluno (Mobile, facilidade) mapeada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Perspectiva de Negócio (Paywall, WordPress) mapeada.</div>
+            <div class="checklist-item"><input type="checkbox" checked disabled> Visão arquitetural futura (Frontend vs Backend) estabelecida.</div>
+        </div>
+    </div>
+</body>
+</html>

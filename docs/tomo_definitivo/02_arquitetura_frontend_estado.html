@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tomo Definitivo - Capítulo 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12pt; line-height: 1.6; text-align: justify; background-color: #e2e8f0; margin: 0; padding: 20px; }
+        .page { background-color: #ffffff; width: 210mm; min-height: 297mm; margin: 0 auto; padding: 30mm 20mm 20mm 30mm; box-shadow: 0 4px 8px rgba(0,0,0,0.1); box-sizing: border-box; }
+        h1 { font-size: 16pt; text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24pt; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        h2 { font-size: 14pt; font-weight: bold; margin-top: 24pt; color: #334155; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        h3 { font-size: 12pt; font-weight: bold; margin-top: 18pt; color: #475569; }
+        p { text-indent: 1.25cm; margin-bottom: 12pt; margin-top: 0; }
+        .nav { text-align: center; margin-bottom: 20px; font-weight: bold; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+        .nav a { margin: 0 10px; color: #2563eb; text-decoration: none; }
+        .nav a:hover { text-decoration: underline; }
+        .code-block { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 5px; font-family: 'Courier New', monospace; font-size: 10pt; overflow-x: auto; margin-bottom: 15px; }
+        .highlight { color: #3b82f6; font-weight: bold; }
+        .comment { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="nav">
+            <a href="00_sumario_mestre.html">Sumário</a> |
+            <a href="01_visao_geral_e_jornadas.html">Anterior: Cap. 1</a> |
+            <a href="03_motor_academico_profundo.html">Próximo: Cap. 3</a>
+        </div>
+
+        <h1>CAPÍTULO 2: ARQUITETURA FRONTEND E GERENCIAMENTO DE ESTADO</h1>
+
+        <h2>2.1 O MONOLITO INDEX.TSX</h2>
+        <p>A arquitetura atual do frontend é fortemente centralizada no arquivo <code>src/index.tsx</code>. Este arquivo atua como um "Deus" (God Object), gerenciando simultaneamente o estado da aplicação, a manipulação direta do DOM, a navegação entre telas e as chamadas para os serviços de Inteligência Artificial.</p>
+        <p>A aplicação não utiliza frameworks de roteamento (como React Router). A navegação é feita ocultando e exibindo seções HTML (<code>display: none</code> vs <code>display: flex</code>) com base no estado atual.</p>
+
+        <h2>2.2 GERENCIAMENTO DE ESTADO (STATE)</h2>
+        <p>O estado da aplicação é mantido em um objeto JavaScript simples dentro da classe principal. Este estado armazena todas as escolhas do usuário durante a jornada:</p>
+        <div class="code-block">
+this.state = {
+    course: '',
+    theme: '',
+    pages: 15,
+    sumario: '',
+    structureValidated: false <span class="comment">// Trava de segurança crítica</span>
+};
+        </div>
+        <p>A variável <code>structureValidated</code> é o pilar de segurança do fluxo. Ela impede que o usuário pule a etapa de aprovação do sumário e tente gerar o texto final diretamente. Se essa variável for <code>false</code>, o botão de geração de conteúdo final fica bloqueado.</p>
+
+        <h2>2.3 PERSISTÊNCIA VOLÁTIL (LOCALSTORAGE)</h2>
+        <p>Como o sistema não possui um banco de dados real (Backend), toda a persistência de dados é feita no navegador do usuário utilizando a API <code>localStorage</code>. A função <code>saveState()</code> converte o objeto de estado em uma string JSON e o salva no navegador.</p>
+        <div class="code-block">
+saveState() {
+    localStorage.setItem('genesis_state', JSON.stringify(this.state));
+}
+        </div>
+        <p><strong>Vulnerabilidade Crítica:</strong> Se o usuário limpar o cache do navegador, acessar por uma aba anônima, ou trocar de dispositivo (do celular para o computador), todo o progresso do TCC será permanentemente perdido. O <code>localStorage</code> é volátil e isolado por dispositivo/navegador.</p>
+
+        <h2>2.4 MANIPULAÇÃO DO DOM E RISCO DE XSS</h2>
+        <p>A renderização de conteúdo gerado pela IA é feita através da injeção direta de strings HTML no DOM usando a propriedade <code>innerHTML</code>.</p>
+        <div class="code-block">
+<span class="comment">// Exemplo de injeção direta no index.tsx</span>
+this.els.preview.innerHTML = `&lt;div class="ws-a4"&gt;${AcademicEngine.renderTOC(this.state.sumario, this.state.pages)}&lt;/div&gt;`;
+        </div>
+        <p><strong>Vulnerabilidade Crítica (XSS):</strong> O uso de <code>innerHTML</code> sem sanitização prévia abre portas para ataques de Cross-Site Scripting (XSS). Se a IA for manipulada (via Prompt Injection) para gerar uma tag <code>&lt;script&gt;</code> maliciosa, esse script será executado no navegador do usuário assim que o sumário for renderizado.</p>
+
+        <h2>2.5 EVENT LISTENERS E FLUXO DE TELAS</h2>
+        <p>O arquivo <code>index.tsx</code> mapeia todos os botões da interface no método <code>bindEvents()</code>. Cada botão dispara uma transição de tela e, frequentemente, uma chamada assíncrona para os agentes de IA. Por exemplo, o botão "Gerar Ideias" invoca o <code>GenesisAI.suggest()</code>, aguarda a resposta (exibindo um loading spinner) e então injeta as sugestões no DOM.</p>
+    </div>
+</body>
+</html>

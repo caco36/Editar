@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Técnico do Sistema</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #000; padding: 20px; background: #fff; }
+        h2 { text-align: center; font-weight: bold; margin-bottom: 20px; }
+        h3 { font-weight: bold; margin-top: 20px; margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; text-align: left; font-size: 10pt; margin-bottom: 20px; }
+        th, td { padding: 8px; border: 1px solid #000; }
+        th { background-color: #d9e2f3; }
+        .explanation-row { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+  <h2>RELATÓRIO TÉCNICO DO SISTEMA</h2>
+  
+  <h3>1. Fluxo de Interação do Usuário (User Journey)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Etapa</th>
+        <th>Interface</th>
+        <th>Ação do Usuário</th>
+        <th>Resultado no Sistema</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Entrada</strong></td>
+        <td>Home View</td>
+        <td>Preenche "Curso" e "Tema"</td>
+        <td>Define o escopo acadêmico do projeto.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>1. Entrada de Dados</strong><br>
+          <strong>Ação do Usuário:</strong> Na tela inicial (Home), o usuário preenche os campos "Curso" e "Tema".<br>
+          <strong>Resultado no Sistema:</strong> O sistema define o escopo acadêmico do projeto.<br>
+          <strong>Explicação Detalhada:</strong> O usuário digita os dados fundamentais do trabalho. O campo "Curso" serve para orientar a Inteligência Artificial sobre o jargão, o nível de profundidade e a linguagem técnica exigida. O campo "Tema" define o assunto central da pesquisa. O sistema captura esses dados em tempo real. Se o usuário alterar qualquer um desses campos depois de já ter gerado algo, o sistema imediatamente reseta as validações de segurança, obrigando o usuário a gerar e auditar uma nova estrutura para garantir que as mudanças sejam validadas.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2. Configuração</strong></td>
+        <td>Home View</td>
+        <td>Ajusta o Slider de Páginas (1-120)</td>
+        <td>Define a volumetria (P) para o cálculo de proporcionalidade.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>2. Configuração de Volumetria</strong><br>
+          <strong>Ação do Usuário:</strong> O usuário ajusta o controle deslizante (Slider) de páginas, escolhendo um valor entre 1 e 120. (Na próxima atualização será inserido na aba configurações um sistema que definirá o intervalo, caso tenha algum critério de restrição por combos promocionais - o sistema deve prever possibilidades de escolhas).<br>
+          <strong>Resultado no Sistema:</strong> O sistema define a volumetria (P) que será usada para os cálculos de proporcionalidade.<br>
+          <strong>Explicação Detalhada:</strong> O usuário interage com o slider para definir o tamanho desejado do trabalho. Ao mover o controle, o sistema atualiza a variável de páginas internamente e a interface reage mostrando uma estimativa de quantos caracteres serão gerados no total. (Este sistema tem que ser corrigido, pois a contagem de caracteres esta sendo calculada errada). Esse valor de páginas é a base matemática que o Motor Acadêmico usará mais tarde para calcular exatamente quantas páginas a Introdução, o Desenvolvimento e a Conclusão deverão ter, mantendo o equilíbrio do documento. (Na verdade o número de páginas é calculado a partir do cálculo proporcional das partes de P, após ter sido definido o número de páginas).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>3. Execução</strong></td>
+        <td>Home View</td>
+        <td>Clica em "GERAR ESTRUTURA"</td>
+        <td>Inicia a pipeline de agentes (Geração -> Auditoria -> Scan).</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>3. Execução da Geração</strong><br>
+          <strong>Ação do Usuário:</strong> O usuário clica no botão principal "GERAR ESTRUTURA".<br>
+          <strong>Resultado no Sistema:</strong> O sistema inicia a pipeline de agentes (Geração -> Auditoria -> Scan).<br>
+          <strong>Explicação Detalhada:</strong> Este é o gatilho central do sistema. Ao clicar, o botão é desativado para evitar cliques duplos e muda de cor e texto para indicar o progresso. O sistema inicia uma orquestração em três fases automáticas:<br>
+          - Primeiro, chama o agente GenesisAI para criar o esqueleto do sumário com base no curso e tema (o botão fica verde).<br>
+          - Segundo, envia esse sumário recém-criado para o FiscalAgent, que vai analisar a estrutura contra regras acadêmicas e listas de temas proibidos (o botão fica amarelo).<br>
+          - Terceiro, aciona o SearchAgent para verificar na base de dados se existem fontes bibliográficas reais para sustentar os tópicos que foram gerados (o botão fica azul).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>4. Validação</strong></td>
+        <td>Home View</td>
+        <td>Observa o Feedback da Auditoria</td>
+        <td>Se aprovado, o botão libera o acesso ao Editor (Step 2).</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>4. Validação e Feedback</strong><br>
+          <strong>Ação do Usuário:</strong> O usuário observa o painel de feedback da auditoria na tela.<br>
+          <strong>Resultado no Sistema:</strong> Se a estrutura for aprovada, o botão principal é liberado para avançar para o Editor.<br>
+          <strong>Explicação Detalhada:</strong> Após a execução dos agentes, o sistema exibe um painel de status. Se o FiscalAgent reprovar a estrutura (por exemplo, se o tema for imoral, ilegal ou fora do escopo acadêmico), a caixa de aviso fica vermelha, exibe o motivo da reprovação e o fluxo do usuário é travado ali mesmo. Se a estrutura for aprovada, a caixa fica verde, exibe a nota (Score) da auditoria e uma trava de segurança interna é liberada. O botão principal volta a ficar clicável, mas agora sua função muda: ao clicar, ele leva o usuário para a próxima tela (o Editor).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>5. Escrita</strong></td>
+        <td>Editor View</td>
+        <td>Seleciona capítulos na barra lateral</td>
+        <td>O sistema gera o conteúdo textual via Orchestrator.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>5. Escrita do Conteúdo</strong><br>
+          <strong>Ação do Usuário:</strong> Já na tela do Editor, o usuário seleciona os capítulos na barra lateral esquerda.<br>
+          <strong>Resultado no Sistema:</strong> O sistema gera o conteúdo textual embasado para o capítulo selecionado.<br>
+          <strong>Explicação Detalhada:</strong> O usuário entra no ambiente de edição, onde a barra lateral exibe os capítulos que foram aprovados na etapa anterior. Ao clicar em um capítulo específico, o sistema aciona o Orchestrator (o maestro do sistema). O Orchestrator pede ao SearchAgent para buscar citações reais na base de dados e entrega essas referências ao WritingAgent (o agente redator). O redator escreve o texto acadêmico usando essas fontes, e o conteúdo final aparece na área de edição central. O usuário pode então ler e fazer os ajustes manuais que desejar no texto.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>6. Finalização</strong></td>
+        <td>Editor View</td>
+        <td>Visualiza o Preview A4</td>
+        <td>O usuário revisa a formatação e clica em "Imprimir/Exportar".</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>6. Finalização e Exportação</strong><br>
+          <strong>Ação do Usuário:</strong> O usuário visualiza a simulação da folha A4 na coluna da direita e clica em "Imprimir".<br>
+          <strong>Resultado no Sistema:</strong> O sistema prepara o documento para impressão ou exportação em PDF.<br>
+          <strong>Explicação Detalhada:</strong> Enquanto edita, o usuário acompanha o resultado final na coluna da direita, que simula uma folha A4 real com toda a formatação ABNT aplicada (margens, fontes, espaçamentos). Ele pode usar controles de zoom para revisar os detalhes. Quando o trabalho estiver concluído, o usuário clica no botão de imprimir. O sistema aciona a função de impressão nativa do navegador, que utiliza regras de estilo específicas para ocultar todos os menus, botões e barras laterais, gerando um documento limpo, paginado e pronto para ser salvo como PDF ou impresso em papel.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>2. Responsabilidades dos Agentes (Agentes de IA)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Agente</th>
+        <th>Função Principal</th>
+        <th>Responsabilidade Técnica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>GenesisAI</strong></td>
+        <td>Arquiteto de Estrutura</td>
+        <td>Gera o sumário hierárquico bruto respeitando o curso e o tema.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>1. GenesisAI</strong><br>
+          <strong>Ação do Agente:</strong> Atua como o cérebro inicial do sistema, recebendo os inputs de "Curso" e "Tema".<br>
+          <strong>Resultado no Sistema:</strong> Cria um esqueleto lógico e hierárquico do trabalho acadêmico (o sumário).<br>
+          <strong>Explicação Detalhada:</strong> Utiliza a API do Gemini para gerar a estrutura. Ele é responsável por garantir que a estrutura faça sentido para a área de estudo solicitada, dividindo o conteúdo em Introdução, Desenvolvimento (com capítulos e subcapítulos) e Conclusão.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>FiscalAgent</strong></td>
+        <td>Auditor Acadêmico</td>
+        <td>Analisa o sumário contra blacklists, padrões linguísticos e relevância acadêmica.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>2. FiscalAgent</strong><br>
+          <strong>Ação do Agente:</strong> Intercepta e analisa o sumário gerado pelo GenesisAI.<br>
+          <strong>Resultado no Sistema:</strong> Aprova ou reprova a estrutura, bloqueando ou liberando o avanço do usuário.<br>
+          <strong>Explicação Detalhada:</strong> Atua como uma barreira de segurança e qualidade. Ele verifica se o tema fere políticas (temas imorais, ilegais, etc.), se a linguagem está adequada ao rigor acadêmico e se a estrutura proposta realmente responde ao tema. Se encontrar problemas, ele reprova a geração e bloqueia o avanço do usuário.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>SearchAgent</strong></td>
+        <td>Bibliotecário (RAG)</td>
+        <td>Escaneia fontes bibliográficas reais para validar se os tópicos possuem embasamento.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>3. SearchAgent</strong><br>
+          <strong>Ação do Agente:</strong> Busca ativamente citações, artigos e referências verídicas na base de dados (RAG).<br>
+          <strong>Resultado no Sistema:</strong> Fornece embasamento real para os tópicos gerados e para a redação do texto.<br>
+          <strong>Explicação Detalhada:</strong> É o responsável por conectar a IA ao mundo real. Ele atua em dois momentos: primeiro, após a auditoria, fazendo uma varredura rápida para garantir que os tópicos gerados possuem literatura disponível. Segundo, durante a fase de escrita, ele busca referências para entregar ao redator, garantindo que o texto não seja inventado (alucinação).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>WritingAgent</strong></td>
+        <td>Redator Técnico</td>
+        <td>Escreve o conteúdo das seções usando citações fornecidas pelo SearchAgent.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>4. WritingAgent</strong><br>
+          <strong>Ação do Agente:</strong> Redige o conteúdo acadêmico em torno das citações fornecidas.<br>
+          <strong>Resultado no Sistema:</strong> Gera o texto final da seção, formatado e com tom de voz científico.<br>
+          <strong>Explicação Detalhada:</strong> É o motor de redação do sistema. Quando o usuário clica em um capítulo no Editor, este agente entra em ação. Ele não "inventa" texto do zero; ele recebe as referências bibliográficas reais coletadas pelo SearchAgent e redige o conteúdo acadêmico, garantindo coesão, coerência, formatação ABNT e rigor científico.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Orchestrator</strong></td>
+        <td>Maestro de Fluxo</td>
+        <td>Coordena a comunicação entre SearchAgent e WritingAgent durante a escrita.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>5. Orchestrator</strong><br>
+          <strong>Ação do Agente:</strong> Coordena as chamadas e o fluxo de dados entre os agentes.<br>
+          <strong>Resultado no Sistema:</strong> Garante que a interface do usuário receba o texto final perfeitamente montado.<br>
+          <strong>Explicação Detalhada:</strong> Não gera conteúdo diretamente, mas é a peça central que faz os outros agentes trabalharem juntos de forma sincronizada. Quando o usuário pede para escrever um capítulo, o Orchestrator primeiro chama o SearchAgent para buscar as fontes. Após receber as fontes, ele as empacota e envia para o WritingAgent redigir o texto. Ele gerencia o tempo, os erros e o fluxo de dados entre as partes.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3. Motor de Cálculos (Academic Engine)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Função</th>
+        <th>Variável Base</th>
+        <th>Lógica de Cálculo</th>
+        <th>Objetivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Volumetria</strong></td>
+        <td>P (Páginas)</td>
+        <td>P = Math.max(1, Math.min(120, pages))</td>
+        <td>Garante que o cálculo opere no limite de 1 a 120 páginas.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>1. Volumetria</strong><br>
+          <strong>Ação do Sistema:</strong> Recebe o valor de páginas escolhido pelo usuário no slider.<br>
+          <strong>Resultado no Sistema:</strong> Define a variável P, que será a base para todos os cálculos de distribuição de conteúdo.<br>
+          <strong>Explicação Detalhada:</strong> O AcademicEngine aplica uma trava matemática (Math.max e Math.min) para garantir que, independentemente do que venha da interface, o sistema sempre trabalhe com um número de páginas entre 1 e 120. Isso previne erros de cálculo caso valores inválidos sejam injetados.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Proporção Intro</strong></td>
+        <td>P</td>
+        <td>8.5% de P (Arredondado para cima)</td>
+        <td>Define o peso da Introdução no trabalho.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>2. Proporção Intro</strong><br>
+          <strong>Ação do Sistema:</strong> Calcula o tamanho da introdução com base no total de páginas (P).<br>
+          <strong>Resultado no Sistema:</strong> Reserva um número específico de páginas exclusivamente para a introdução.<br>
+          <strong>Explicação Detalhada:</strong> O sistema aplica uma regra acadêmica onde a introdução deve ocupar cerca de 8.5% do trabalho total. O valor é arredondado para cima (Math.ceil) para garantir que a introdução nunca fique com zero páginas, mesmo em trabalhos muito curtos.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Proporção Conc</strong></td>
+        <td>P - Intro</td>
+        <td>7% do restante (Arredondado para cima)</td>
+        <td>Define o peso da Conclusão no trabalho.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>3. Proporção Conc</strong><br>
+          <strong>Ação do Sistema:</strong> Calcula o tamanho da conclusão com base nas páginas restantes.<br>
+          <strong>Resultado no Sistema:</strong> Reserva um número específico de páginas exclusivamente para a conclusão.<br>
+          <strong>Explicação Detalhada:</strong> Após subtrair as páginas da introdução do total (P), o sistema calcula 7% do valor restante para a conclusão. Novamente, o valor é arredondado para cima para garantir um espaço mínimo adequado para o fechamento do trabalho.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Repaginação</strong></td>
+        <td>Budget</td>
+        <td>incrementPerItem = pageBudget / totalItems</td>
+        <td>Distribui os tópicos de forma milimétrica no desenvolvimento.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>4. Repaginação</strong><br>
+          <strong>Ação do Sistema:</strong> Calcula o espaço disponível para o desenvolvimento e divide pelo número de tópicos.<br>
+          <strong>Resultado no Sistema:</strong> Atribui uma numeração de página precisa para cada capítulo e subcapítulo.<br>
+          <strong>Explicação Detalhada:</strong> O sistema pega as páginas que sobraram (P - Intro - Conc), que formam o "Budget" (orçamento) do desenvolvimento. Ele divide esse orçamento pelo número total de tópicos gerados pelo GenesisAI. O resultado (incrementPerItem) é o avanço exato de página por tópico, garantindo que o conteúdo caiba perfeitamente no espaço definido pelo usuário, sem estourar o limite.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Anti-Gêmeos</strong></td>
+        <td>Seed</td>
+        <td>variation = seed(titulo) % 2</td>
+        <td>Quebra a simetria visual usando um hash do título do capítulo.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>5. Anti-Gêmeos</strong><br>
+          <strong>Ação do Sistema:</strong> Aplica uma variação matemática baseada no título do tópico.<br>
+          <strong>Resultado no Sistema:</strong> Cria pequenas variações no tamanho dos tópicos para evitar que todos pareçam idênticos.<br>
+          <strong>Explicação Detalhada:</strong> Para evitar que o sumário pareça "robótico" (ex: todos os tópicos avançando exatamente 1 página), o sistema gera um "seed" (semente) a partir do texto do título do capítulo. Esse seed gera uma variação pseudoaleatória (mas determinística) que adiciona ou subtrai pequenas frações de página, criando um sumário com aspecto mais orgânico e humano.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4. Interface: Botões e Inputs (UI Controls)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Componente ID</th>
+        <th>Tipo</th>
+        <th>Função</th>
+        <th>Comportamento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>course-field</strong></td>
+        <td>Input Text</td>
+        <td>Captura o Curso</td>
+        <td>Reseta a validação se alterado.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>1. course-field</strong><br>
+          <strong>Ação do Usuário:</strong> Digita o nome do curso no campo de texto.<br>
+          <strong>Resultado no Sistema:</strong> Atualiza o estado global e invalida estruturas geradas anteriormente.<br>
+          <strong>Explicação Detalhada:</strong> Este input captura a área de estudo. O evento oninput garante que a cada letra digitada, o sistema atualize a variável interna. Se o usuário alterar este campo após já ter gerado um sumário, as flags sumarioReady e structureValidated são resetadas para false, forçando uma nova geração e auditoria.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>theme-field</strong></td>
+        <td>Input Text</td>
+        <td>Captura o Tema</td>
+        <td>Reseta a validação se alterado.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>2. theme-field</strong><br>
+          <strong>Ação do Usuário:</strong> Digita o tema do trabalho no campo de texto.<br>
+          <strong>Resultado no Sistema:</strong> Atualiza o estado global e invalida estruturas geradas anteriormente.<br>
+          <strong>Explicação Detalhada:</strong> Funciona de forma idêntica ao course-field. Captura o assunto central e, se alterado, reseta as validações de segurança para garantir que o novo tema passe pelo FiscalAgent.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>page-slider</strong></td>
+        <td>Input Range</td>
+        <td>Define Páginas (1-120)</td>
+        <td>Atualiza o contador visual de caracteres (C).</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>3. page-slider</strong><br>
+          <strong>Ação do Usuário:</strong> Move o controle deslizante para escolher o número de páginas.<br>
+          <strong>Resultado no Sistema:</strong> Atualiza a variável de páginas e o display de estimativa de caracteres.<br>
+          <strong>Explicação Detalhada:</strong> Este controle permite ao usuário definir o tamanho do trabalho. Ao ser movido, ele dispara atualizações na interface para mostrar a estimativa de volume de texto. (Nota: Conforme apontado, a lógica de cálculo de caracteres baseada neste slider precisa ser corrigida no código).
+        </td>
+      </tr>
+      <tr>
+        <td><strong>btn-gen-sumario</strong></td>
+        <td>Button</td>
+        <td>Gatilho Principal</td>
+        <td>Muda de cor (Verde -> Amarelo -> Azul) conforme a etapa.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>4. btn-gen-sumario</strong><br>
+          <strong>Ação do Usuário:</strong> Clica no botão para iniciar o processo.<br>
+          <strong>Resultado no Sistema:</strong> Dispara a orquestração dos agentes (Genesis, Fiscal, Search).<br>
+          <strong>Explicação Detalhada:</strong> É o botão de ação principal da tela inicial. Ele possui gerenciamento de estado visual: fica verde durante a geração, amarelo durante a auditoria e azul durante o scan bibliográfico. Ele é desabilitado durante o processo para evitar múltiplas chamadas simultâneas.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>audit-feedback-box</strong></td>
+        <td>Container</td>
+        <td>Painel de Status</td>
+        <td>Exibe o Score e o parecer (Deferido/Indeferido) do Fiscal.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>5. audit-feedback-box</strong><br>
+          <strong>Ação do Sistema:</strong> Exibe o resultado da análise do FiscalAgent.<br>
+          <strong>Resultado no Sistema:</strong> Fornece feedback visual (verde ou vermelho) e textual ao usuário.<br>
+          <strong>Explicação Detalhada:</strong> Este container (div) é atualizado dinamicamente pelo sistema após a auditoria. Ele injeta HTML com ícones, cores de fundo (verde para sucesso, vermelho para erro) e a mensagem detalhada do FiscalAgent, informando ao usuário se o tema foi aceito ou rejeitado.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>btn-nav-editor</strong></td>
+        <td>Button</td>
+        <td>Navegação</td>
+        <td>Alterna para a visualização do Editor de Texto.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="4">
+          <strong>6. btn-nav-editor</strong><br>
+          <strong>Ação do Usuário:</strong> Clica no botão para acessar o editor.<br>
+          <strong>Resultado no Sistema:</strong> Oculta a tela inicial e exibe a interface do editor.<br>
+          <strong>Explicação Detalhada:</strong> Este botão executa a função switchView('step2'). Ele só funciona se a estrutura tiver sido gerada e validada (structureValidated == true). Ao ser clicado, ele altera o display CSS das views, escondendo a Home e mostrando o Editor.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5. Integrações e APIs</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Serviço</th>
+        <th>Protocolo</th>
+        <th>Uso no Sistema</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gemini API</strong></td>
+        <td>@google/genai</td>
+        <td>Motor de inferência para todos os agentes (Genesis, Fiscal, Writing).</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>1. Gemini API</strong><br>
+          <strong>Ação do Sistema:</strong> Envia prompts e recebe respostas do modelo de linguagem.<br>
+          <strong>Resultado no Sistema:</strong> Gera o conteúdo inteligente (sumário, auditoria, texto).<br>
+          <strong>Explicação Detalhada:</strong> É o "cérebro" do sistema. Todos os agentes de IA (Genesis, Fiscal, Writing) utilizam esta API para processar linguagem natural. O sistema constrói prompts específicos para cada agente e envia para a API, que retorna o texto formatado ou a análise solicitada.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Search API</strong></td>
+        <td>Custom RAG</td>
+        <td>Busca de referências bibliográficas para o SearchAgent.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>2. Search API</strong><br>
+          <strong>Ação do Sistema:</strong> Consulta uma base de dados externa em busca de literatura.<br>
+          <strong>Resultado no Sistema:</strong> Retorna citações e referências reais para embasar o texto.<br>
+          <strong>Explicação Detalhada:</strong> Esta é a integração que permite o RAG (Retrieval-Augmented Generation). O SearchAgent usa esta API para buscar informações verídicas que serão usadas pelo WritingAgent, evitando que a IA invente dados.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Storage Service</strong></td>
+        <td>LocalStorage</td>
+        <td>Persistência dos projetos e configurações do usuário no navegador.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>3. Storage Service</strong><br>
+          <strong>Ação do Sistema:</strong> Salva e carrega dados no navegador do usuário.<br>
+          <strong>Resultado no Sistema:</strong> Permite que o usuário feche a página e não perca o trabalho.<br>
+          <strong>Explicação Detalhada:</strong> Utiliza a API nativa do navegador (localStorage) para salvar o estado do projeto (curso, tema, páginas, sumário, texto gerado). Quando a página é recarregada, o Storage Service recupera esses dados e restaura a interface para o ponto onde o usuário parou.
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Print API</strong></td>
+        <td>Window.print</td>
+        <td>Gera o PDF final respeitando o CSS de mídia @media print.</td>
+      </tr>
+      <tr class="explanation-row">
+        <td colspan="3">
+          <strong>4. Print API</strong><br>
+          <strong>Ação do Usuário:</strong> Clica no botão de imprimir/exportar.<br>
+          <strong>Resultado no Sistema:</strong> Abre a caixa de diálogo de impressão do sistema operacional.<br>
+          <strong>Explicação Detalhada:</strong> Utiliza a função nativa window.print() do JavaScript. A "mágica" acontece no CSS, onde as regras @media print garantem que apenas a área do documento (simulando a folha A4) seja impressa, ocultando botões, barras laterais e menus, resultando em um PDF limpo e formatado.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>

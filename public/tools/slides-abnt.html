@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides TCC &amp; Defesa ABNT — Letra Alfa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<style>
+:root{
+  --n900:#070D18;--n850:#0A1120;--n800:#0D1626;--n750:#111E33;--n700:#16263F;--n600:#1D3050;--n500:#274063;
+  --line:#22354F;--line2:#1A2A42;
+  --amber:#F59E0B;--amber6:#D97706;--amber7:#B45309;
+  --blue:#3B82F6;--blue6:#2563EB;--emerald:#10B981;--emerald7:#047857;
+  --violet:#8B5CF6;--violet7:#6D28D9;--red:#EF4444;--red7:#B91C1C;
+  --ok:#6EE7B7;--warn:#FCD34D;--info:#93C5FD;--dan:#FCA5A5;
+  --txt:#E8EFF9;--dim:#9FB0C7;--mute:#7E92AD;
+  --surface:var(--n750);--chrome:var(--n800);
+  --sh2:0 8px 24px -6px rgba(0,0,0,.55);--sh3:0 24px 60px -12px rgba(0,0,0,.72);
+  --ff:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+html[data-theme="light"]{
+  --n900:#E8EDF5;--n850:#EDF1F8;--n800:#F3F5F9;--n750:#FFFFFF;--n700:#E7EDF6;--n600:#D6DFEC;--n500:#C2CFE2;
+  --line:#CBD6E6;--line2:#DFE7F2;--txt:#101E36;--dim:#3F5372;--mute:#5A6B85;
+  --surface:#FFFFFF;--chrome:#F3F5F9;
+  --ok:#047857;--warn:#B45309;--info:#1D4ED8;--dan:#B91C1C;
+  --sh2:0 8px 24px -8px rgba(20,40,80,.18);--sh3:0 24px 60px -14px rgba(20,40,80,.26);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--ff);background:var(--n900);color:var(--txt);font-size:13px;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:1px;border-radius:5px}
+*{scrollbar-width:thin;scrollbar-color:var(--amber6) var(--n850)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--n850)}
+::-webkit-scrollbar-thumb{background:var(--amber6);border-radius:8px}
+
+#app{display:flex;flex-direction:column;height:100vh}
+
+/* Top Bar */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;
+  background:linear-gradient(90deg,var(--n900),var(--n800) 50%,var(--n750));
+  border-bottom:1px solid var(--line);position:relative;flex-wrap:wrap;
+}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,var(--violet),var(--blue6),var(--amber),var(--emerald))}
+.brand{display:flex;align-items:center;gap:8px;padding-right:10px;border-right:1px solid var(--line);flex-shrink:0}
+.brand-badge{
+  width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:13px;
+  background:linear-gradient(135deg,var(--violet7),var(--blue6));color:#fff;
+}
+.brand b{font-size:12.5px;color:var(--warn);display:block;line-height:1.1;white-space:nowrap}
+.brand small{font-size:10px;color:var(--mute);display:block;white-space:nowrap}
+body.is-embedded .brand{display:none!important}
+
+/* Visible Mode Switch: Uso Avulso vs Integrado ao Editor Alfa */
+.mode-switch{
+  display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:8px;
+  background:var(--n850);border:1px solid var(--line);flex-shrink:0;
+}
+.mode-opt{
+  height:26px;padding:0 10px;border-radius:6px;font-size:11px;font-weight:700;color:var(--dim);
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:.15s;
+}
+.mode-opt:hover{color:var(--txt);background:var(--n700)}
+.mode-opt.on[data-mode="standalone"]{background:linear-gradient(135deg,var(--blue6),#1d4ed8);color:#fff}
+.mode-opt.on[data-mode="integrated"]{background:linear-gradient(135deg,var(--amber6),var(--amber7));color:#fff}
+
+.top-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.btn{
+  height:30px;padding:0 11px;border-radius:7px;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:var(--n700);color:var(--txt);
+  transition:.15s;white-space:nowrap;flex-shrink:0;
+}
+.btn:hover{background:var(--n600);border-color:var(--n500)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.acc{background:linear-gradient(180deg,var(--amber6),var(--amber7));border-color:var(--amber7);color:#fff}
+.btn.acc:hover{filter:brightness(1.08)}
+.btn.gr{background:linear-gradient(180deg,var(--emerald),var(--emerald7));border-color:var(--emerald7);color:#fff}
+.btn.gr:hover{filter:brightness(1.08)}
+.btn.bl{background:linear-gradient(180deg,var(--blue),var(--blue6));border-color:var(--blue6);color:#fff}
+.btn.bl:hover{filter:brightness(1.08)}
+.btn.vi{background:linear-gradient(180deg,var(--violet),var(--violet7));border-color:var(--violet7);color:#fff}
+.btn.vi:hover{filter:brightness(1.08)}
+.btn.dgr{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:var(--dan)}
+.btn.dgr:hover{background:var(--red7);color:#fff}
+.btn.sm{height:28px;min-height:28px;padding:0 9px;font-size:11px}
+.btn-focus-alfa{
+  height:30px;padding:0 13px;border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#2563eb;color:#fff;border:none;
+  box-shadow:0 3px 10px rgba(37,99,235,.38);white-space:nowrap;flex-shrink:0;transition:.15s;
+}
+.btn-focus-alfa:hover{background:#1d4ed8;transform:translateY(-1px)}
+body.focus .topbar,body.focus .rail,body.focus .inspector,body.focus .stage-subbar{display:none!important}
+body.focus .stage-canvas-area{background:#070d18;padding:36px 28px}
+body.focus .slide-frame{max-width:1040px}
+.fexit{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1250;display:none;
+  background:#0d1626;border:1px solid #2563eb;border-radius:20px;padding:6px 16px;
+  font-size:11.5px;font-weight:700;color:#93c5fd;box-shadow:0 10px 26px rgba(0,0,0,.55);cursor:pointer;
+}
+.fexit:hover{background:#1d4ed8;color:#fff}
+body.focus .fexit{display:inline-flex;align-items:center;gap:6px}
+
+/* Main 3-Column Studio */
+.studio{flex:1;display:flex;min-height:0;overflow:hidden}
+
+/* Left Slide Rail */
+.rail{
+  width:252px;flex:0 0 252px;background:var(--surface);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;
+}
+.rail-head{
+  flex:0 0 auto;padding:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px;
+}
+.rail-head-row{display:flex;gap:5px}
+.rail-head-row .btn{flex:1}
+.rail-list{
+  flex:1;min-height:0;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.rail-list>*{flex-shrink:0}
+.thumb-card{
+  background:var(--n850);border:1px solid var(--line);border-radius:8px;padding:7px;cursor:pointer;
+  transition:.14s;display:flex;flex-direction:column;gap:5px;text-align:left;width:100%;
+}
+.thumb-card:hover{border-color:var(--amber);background:var(--n700)}
+.thumb-card.on{border-color:var(--amber);background:rgba(245,158,11,.12);box-shadow:0 0 0 1px rgba(245,158,11,.35)}
+.thumb-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.thumb-top b{font-family:var(--mono);color:var(--warn)}
+.thumb-title{font-size:11.5px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb-preview{
+  height:56px;border-radius:5px;padding:6px 8px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:9px;
+}
+
+/* Center Stage */
+.stage-wrap{
+  flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--n900);
+}
+.stage-subbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 16px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim);
+}
+.stage-subbar-info{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.stage-subbar-info strong{color:var(--txt)}
+.stage-canvas-area{
+  flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(circle at 25% 15%,rgba(139,92,246,.08),transparent 45%),var(--n900);
+}
+
+/* 16:9 Slide Frame */
+.slide-frame{
+  width:100%;max-width:880px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+  box-shadow:var(--sh3);position:relative;display:flex;flex-direction:column;padding:6% 6.5%;
+  font-family:"Plus Jakarta Sans",sans-serif;user-select:none;transition:background .2s ease,color .2s ease;
+}
+.slide-frame.theme-alfa-navy{background:linear-gradient(145deg,#071122,#0f2242);color:#f8fafc;--s-acc:#f59e0b;--s-sub:#cbd5e1;--s-card:rgba(255,255,255,.07);--s-line:rgba(255,255,255,.16)}
+.slide-frame.theme-clean-white{background:#ffffff;color:#0f172a;--s-acc:#1d4ed8;--s-sub:#475569;--s-card:#f8fafc;--s-line:#cbd5e1}
+.slide-frame.theme-emerald-science{background:linear-gradient(145deg,#042019,#0a362c);color:#ecfdf5;--s-acc:#34d399;--s-sub:#a7f3d0;--s-card:rgba(255,255,255,.07);--s-line:rgba(167,243,208,.22)}
+.slide-frame.theme-slate-tech{background:linear-gradient(145deg,#0f172a,#1e293b);color:#f1f5f9;--s-acc:#38bdf8;--s-sub:#94a3b8;--s-card:rgba(255,255,255,.06);--s-line:rgba(148,163,184,.24)}
+.slide-frame.theme-bordeaux-law{background:linear-gradient(145deg,#240812,#3b1020);color:#fdf2f4;--s-acc:#fbbf24;--s-sub:#fecdd3;--s-card:rgba(255,255,255,.07);--s-line:rgba(254,205,211,.2)}
+
+.sf-topbar{position:absolute;top:0;left:0;right:0;height:6px;background:var(--s-acc)}
+.sf-kicker{font-size:clamp(10px,1.2vw,13px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--s-acc);margin-bottom:8px}
+.sf-title{font-size:clamp(18px,2.7vw,32px);font-weight:800;line-height:1.18;margin-bottom:10px;text-wrap:balance}
+.sf-sub{font-size:clamp(12px,1.4vw,17px);color:var(--s-sub);line-height:1.45;margin-bottom:14px}
+.sf-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.sf-cover{align-items:center;text-align:center;justify-content:center}
+.sf-cover .sf-title{font-size:clamp(20px,3vw,36px);max-width:90%}
+.sf-cover-meta{margin-top:16px;font-size:clamp(11px,1.2vw,14px);color:var(--s-sub);line-height:1.6}
+.sf-bullets{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.3vw,14px)}
+.sf-bullets li{
+  display:flex;align-items:flex-start;gap:10px;font-size:clamp(12px,1.5vw,18px);line-height:1.4;
+}
+.sf-bullets li::before{
+  content:"";width:8px;height:8px;border-radius:2px;background:var(--s-acc);margin-top:.45em;flex-shrink:0;
+}
+.sf-twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:100%;align-items:stretch}
+.sf-col{
+  background:var(--s-card);border:1px solid var(--s-line);border-radius:8px;padding:16px;
+  display:flex;flex-direction:column;gap:8px;justify-content:flex-start;
+}
+.sf-col-h{font-size:clamp(13px,1.45vw,17px);font-weight:800;color:var(--s-acc);padding-bottom:6px;border-bottom:1px solid var(--s-line)}
+.sf-quote{
+  background:var(--s-card);border:1px solid var(--s-line);border-radius:10px;padding:24px 28px;
+  font-size:clamp(14px,1.8vw,22px);line-height:1.5;font-style:italic;
+}
+.sf-quote-auth{margin-top:14px;font-style:normal;font-weight:700;font-size:clamp(11px,1.2vw,15px);color:var(--s-acc);text-align:right}
+.sf-media-box{
+  flex:1;min-height:0;background:#fff;color:#0f172a;border-radius:8px;padding:14px;overflow:auto;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--s-line);
+}
+.sf-media-box img{max-width:100%;max-height:100%;object-fit:contain}
+.sf-media-box table{width:100%;border-collapse:collapse;font-size:11px;color:#0f172a}
+.sf-media-box th,.sf-media-box td{border-bottom:1px solid #cbd5e1;padding:5px 7px;text-align:center}
+.sf-media-box thead th{border-top:2px solid #000;border-bottom:1.5px solid #000;font-weight:700}
+.sf-footer{
+  margin-top:auto;padding-top:10px;border-top:1px solid var(--s-line);display:flex;justify-content:space-between;align-items:center;
+  font-size:clamp(9px,1vw,11.5px);color:var(--s-sub);font-variant-numeric:tabular-nums;gap:12px;
+}
+
+/* Right Inspector */
+.inspector{
+  width:324px;flex:0 0 324px;background:var(--surface);border-left:1px solid var(--line);
+  padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:11px;
+}
+.inspector>*{flex-shrink:0}
+.sb-sec{
+  font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);
+  padding-bottom:4px;border-bottom:1px solid var(--line);margin-top:2px;
+}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:10px;text-transform:uppercase;color:var(--mute);font-weight:700;letter-spacing:.04em}
+.fg input,.fg select,.fg textarea{
+  background:var(--n850);border:1px solid var(--line);border-radius:6px;padding:7px 9px;color:var(--txt);font-size:12px;outline:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--amber)}
+.fg textarea{min-height:94px;resize:vertical;line-height:1.45}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.row-act{display:flex;gap:5px;flex-wrap:wrap}
+.row-act .btn{flex:1}
+.chip-btn{
+  padding:7px 6px;background:var(--n850);border:1px solid var(--line);border-radius:7px;color:var(--dim);
+  font-size:11px;font-weight:700;text-align:center;transition:.14s;cursor:pointer;white-space:nowrap;
+}
+.chip-btn:hover{border-color:var(--amber);color:var(--txt)}
+.chip-btn.on{background:rgba(245,158,11,.18);border-color:var(--amber);color:var(--warn)}
+.info-box{
+  padding:9px 10px;border-radius:7px;font-size:11.5px;line-height:1.45;
+  border:1px solid var(--line);background:var(--n800);color:var(--dim);
+}
+
+/* Presenter Fullscreen Overlay */
+.presenter{
+  position:fixed;inset:0;z-index:1100;background:#040812;display:none;flex-direction:column;
+}
+.presenter.on{display:flex}
+.pres-top{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;
+  background:rgba(13,22,38,.94);border-bottom:1px solid var(--line);flex-wrap:wrap;
+}
+.pres-timer{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  font-size:14px;font-weight:700;color:var(--ok);background:var(--n850);border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px;
+}
+.pres-timer.warn{color:var(--warn);border-color:var(--amber)}
+.pres-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:20px;gap:16px}
+.pres-slide-host{flex:1;height:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+.pres-slide-host .slide-frame{max-width:1180px;max-height:100%;width:min(100%,calc((100vh - 140px) * 16 / 9))}
+.pres-notes{
+  width:300px;flex:0 0 300px;height:100%;background:var(--n800);border:1px solid var(--line);border-radius:10px;
+  padding:14px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;
+}
+.pres-notes.hide{display:none}
+.pres-notes h4{font-size:11px;text-transform:uppercase;color:var(--warn);letter-spacing:.05em}
+.pres-notes p{font-size:13px;line-height:1.55;color:var(--txt);white-space:pre-wrap}
+
+/* Modal & Toast */
+.scrim{
+  position:fixed;inset:0;z-index:1200;background:rgba(4,9,20,.74);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.scrim.on{display:flex}
+.dlg{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh3);overflow:hidden}
+.dlg.wide{max-width:740px}
+.hlp-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;flex-wrap:wrap}
+.hlp-tab{padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--n850);color:var(--dim);font-size:11.5px;font-weight:700;cursor:pointer}
+.hlp-tab.on{background:var(--blue6);border-color:var(--blue6);color:#fff}
+.hlp-item{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--n850);font-size:12px;line-height:1.45;color:var(--dim)}
+.hlp-item b{color:var(--txt);display:block;margin-bottom:2px}
+.dlg-h{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:800;color:var(--warn)}
+.dlg-b{padding:14px 16px;display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto}
+.dlg-f{padding:10px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:var(--n800)}
+
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1400;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{
+  pointer-events:auto;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:9px;
+  background:var(--n800);border:1px solid var(--line);color:var(--txt);box-shadow:var(--sh2);font-size:12px;font-weight:600;
+}
+.toast.ok{border-color:rgba(16,185,129,.55);color:var(--ok)}
+.toast.warn{border-color:rgba(245,158,11,.55);color:var(--warn)}
+.toast.info{border-color:rgba(59,130,246,.55);color:var(--info)}
+
+@media(max-width:1080px){
+  .rail{width:210px;flex:0 0 210px}
+  .inspector{width:280px;flex:0 0 280px}
+}
+@media(max-width:860px){
+  .studio{flex-direction:column;overflow-y:auto}
+  .rail,.inspector{width:100%;flex:0 0 auto;border:none;border-bottom:1px solid var(--line)}
+  .rail-list{max-height:180px}
+}
+</style>
+<script src="/tools/pdf-reader.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SL</div>
+      <div>
+        <b>SLIDES TCC · BANCA</b>
+        <small>Apresentação 16:9 · 0 tokens</small>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Modo de uso da ferramenta">
+      <button type="button" class="mode-opt on" data-mode="standalone" title="Trabalhar de forma independente sem alterar o projeto do Editor Alfa">🔓 Uso Avulso</button>
+      <button type="button" class="mode-opt" data-mode="integrated" title="Conectar ao TCC atual do Editor Alfa e trocar conteúdo diretamente">🔗 Integrado ao Alfa</button>
+    </div>
+
+    <div class="top-group" id="modeActionsGroup">
+      <button type="button" class="btn sm bl" id="btnNewDeck" title="Criar nova apresentação do zero">✨ Novo</button>
+      <button type="button" class="btn sm" id="btnImportFile" title="Importar trabalho (.pdf, .docx, .txt, .md, .html) para gerar slides">📂 Importar</button>
+      <input type="file" id="slImportFile" accept=".pdf,.docx,.txt,.md,.html,.htm" hidden>
+      <button type="button" class="btn sm" id="btnModels" title="Carregar roteiro pronto">📚 Roteiros</button>
+      <button type="button" class="btn sm acc" id="btnImportAlfa" style="display:none" title="Montar slides a partir do TCC atual do Editor Alfa (0 tokens)">📥 TCC Alfa</button>
+      <button type="button" class="btn sm gr" id="btnPullPlanilha" title="Inserir último gráfico ou tabela gerada na Planilha Pro">📊 Puxar Planilha</button>
+      <button type="button" class="btn sm bl" id="btnPushAlfa" style="display:none" title="Enviar roteiro e notas dos slides para o Editor Alfa">⇄ Enviar → Alfa</button>
+    </div>
+
+    <div class="top-right">
+      <button type="button" class="btn sm" id="btnHelpSlides" title="Guia Rápido dos Slides ABNT">❓ Ajuda</button>
+      <button type="button" class="btn sm" id="btnTheme" title="Alternar tema da interface">◐ Tema</button>
+      <button type="button" class="btn sm vi" id="btnPresent" title="Iniciar apresentação em tela cheia (F5)">▶ Apresentar</button>
+      <button type="button" class="btn sm acc" id="btnExpPptx" title="Exportar PowerPoint editável (.pptx)">💾 PPTX</button>
+      <button type="button" class="btn sm" id="btnExpPdf" title="Exportar slides 16:9 em PDF">📄 PDF</button>
+      <button type="button" class="btn sm" id="btnExpHtml" title="Baixar apresentação HTML offline portátil">🌐 HTML</button>
+      <a class="btn sm" id="btnPopout" href="/tools/slides-abnt.html" target="_blank" rel="noopener noreferrer" title="Abrir em aba separada como aplicativo avulso">↗ Aba Avulsa</a>
+      <button type="button" class="btn-focus-alfa" id="btnFocus" title="Modo Foco (F11)">⛶ Focar</button>
+    </div>
+  </header>
+  <button type="button" class="fexit" id="fexit">Modo Foco · F11 ou Esc para sair</button>
+
+  <div class="studio">
+    <!-- ESQUERDA: LISTA DE SLIDES -->
+    <aside class="rail" aria-label="Roteiro de Slides">
+      <div class="rail-head">
+        <div class="rail-head-row">
+          <button type="button" class="btn sm bl" id="btnAddSlide">+ Slide</button>
+          <button type="button" class="btn sm" id="btnDupSlide">⧉ Duplicar</button>
+          <button type="button" class="btn sm dgr" id="btnDelSlide">🗑</button>
+        </div>
+        <div class="rail-head-row">
+          <button type="button" class="btn sm" id="btnMoveUp">↑ Subir</button>
+          <button type="button" class="btn sm" id="btnMoveDown">↓ Descer</button>
+        </div>
+      </div>
+      <div class="rail-list" id="slideRail"></div>
+    </aside>
+
+    <!-- CENTRO: PALCO 16:9 -->
+    <main class="stage-wrap">
+      <div class="stage-subbar">
+        <div class="stage-subbar-info">
+          <strong id="stageDeckTitle">Defesa de TCC</strong>
+          <span>·</span>
+          <span id="stageSlideCounter">Slide 01 / 01</span>
+          <span>·</span>
+          <span id="stageModeLabel">Modo Avulso (independente)</span>
+        </div>
+        <div class="row-act">
+          <button type="button" class="btn sm" id="btnPrevStage">← Anterior</button>
+          <button type="button" class="btn sm" id="btnNextStage">Próximo →</button>
+        </div>
+      </div>
+
+      <div class="stage-canvas-area">
+        <div class="slide-frame theme-alfa-navy" id="stageSlide"></div>
+      </div>
+    </main>
+
+    <!-- DIREITA: EDITOR DO SLIDE -->
+    <aside class="inspector" aria-label="Propriedades do Slide">
+      <div class="sb-sec">🎨 Visual da Apresentação</div>
+      <div class="fg">
+        <label>Tema dos Slides (16:9)</label>
+        <select id="selDeckTheme">
+          <option value="alfa-navy">Azul-Marinho &amp; Dourado (Banca)</option>
+          <option value="clean-white">Branco Acadêmico (Projetor)</option>
+          <option value="emerald-science">Verde Ciência &amp; Saúde</option>
+          <option value="slate-tech">Grafite Engenharia &amp; TI</option>
+          <option value="bordeaux-law">Bordô Clássico Direito</option>
+        </select>
+      </div>
+      <div class="fg"><label>Rodapé / Instituição</label><input id="inpFooter" value="Defesa de TCC · Padrão ABNT"></div>
+
+      <div class="sb-sec">🧩 Estrutura deste Slide</div>
+      <div class="fg">
+        <label>Layout do Slide</label>
+        <select id="selLayout">
+          <option value="cover">Capa da Defesa</option>
+          <option value="agenda">Roteiro / Sumário</option>
+          <option value="bullets">Tópicos Objetivos</option>
+          <option value="twocol">Duas Colunas Comparativas</option>
+          <option value="quote">Citação Destaque ABNT</option>
+          <option value="media">Gráfico / Tabela (Planilha Pro)</option>
+          <option value="thanks">Agradecimentos &amp; Banca</option>
+        </select>
+      </div>
+      <div class="fg"><label>Rótulo / Capítulo</label><input id="inpKicker" placeholder="Ex: 1. Introdução"></div>
+      <div class="fg"><label>Título do Slide</label><input id="inpTitle" placeholder="Título claro e objetivo"></div>
+      <div class="fg"><label>Subtítulo / Metadados</label><input id="inpSub" placeholder="Autor, curso ou frase síntese"></div>
+
+      <div class="fg" id="wrapBody1">
+        <label id="lblBody1">Tópicos (1 por linha)</label>
+        <textarea id="inpBody" placeholder="Escreva até 5 tópicos curtos"></textarea>
+      </div>
+      <div class="fg" id="wrapBody2" style="display:none">
+        <label>Coluna Direita (1 tópico por linha)</label>
+        <textarea id="inpBody2" placeholder="Itens da segunda coluna"></textarea>
+      </div>
+
+      <div id="wrapMediaActions" style="display:none;flex-direction:column;gap:6px">
+        <button type="button" class="btn sm gr" id="btnAttachPlanilha">📊 Anexar Último Gráfico/Tabela da Planilha Pro</button>
+        <div class="info-box" id="mediaStatus">Nenhum elemento visual anexado neste slide ainda.</div>
+      </div>
+
+      <div class="sb-sec">🎙️ Notas do Apresentador</div>
+      <div class="fg">
+        <label>Fala sugerida para a banca (não aparece nos slides)</label>
+        <textarea id="inpNotes" placeholder="Lembretes de fala e argumentos para defender este slide..."></textarea>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- MODO APRESENTAÇÃO 16:9 -->
+<div class="presenter" id="presenter" aria-hidden="true">
+  <div class="pres-top">
+    <div class="top-group">
+      <button type="button" class="btn sm" id="presPrev">← Anterior</button>
+      <button type="button" class="btn sm" id="presNext">Próximo →</button>
+      <span id="presCounter" style="font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:700;color:var(--warn)">01 / 01</span>
+    </div>
+    <div class="top-group">
+      <div class="pres-timer" id="presTimer">00:00 / 15:00</div>
+      <button type="button" class="btn sm gr" id="presTimerToggle">⏸ Pausar</button>
+      <button type="button" class="btn sm" id="presTimerReset">↺ Zerar</button>
+      <button type="button" class="btn sm" id="presToggleNotes">🎙️ Notas</button>
+      <button type="button" class="btn sm dgr" id="presExit">✕ Sair (Esc)</button>
+    </div>
+  </div>
+  <div class="pres-main">
+    <div class="pres-slide-host" id="presHost"></div>
+    <aside class="pres-notes" id="presNotesBox">
+      <h4>Notas do Apresentador</h4>
+      <p id="presNotesTxt">Sem notas para este slide.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="scrim" id="scrim">
+  <div class="dlg" role="dialog" aria-modal="true">
+    <div class="dlg-h"><span id="dlgT">Roteiros</span><button type="button" class="btn sm" id="dlgClose">✕</button></div>
+    <div class="dlg-b" id="dlgB"></div>
+    <div class="dlg-f" id="dlgF"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var QS=new URLSearchParams(location.search);
+var IS_EMBED=window.self!==window.top||QS.get('embed')==='1';
+var IS_DEMO_LOCKED=QS.get('demo')==='1';
+if(IS_EMBED)document.body.classList.add('is-embedded');
+else $('#btnPopout').style.display='none';
+
+var LS_DECK_STANDALONE='alfa_slides_standalone_v1';
+var LS_DECK_INTEGRATED='alfa_slides_integrated_v1';
+var LS_MODE='alfa_slides_mode_v1';
+
+var silaChannel=null,planilhaChannel=null;
+try{
+  if(typeof BroadcastChannel!=='undefined'){
+    silaChannel=new BroadcastChannel('editor-alfa-sila');
+    planilhaChannel=new BroadcastChannel('editor-alfa-planilha');
+  }
+}catch(e){}
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toast(msg,tone){
+  var wrap=$('#toasts');if(!wrap)return;
+  var el=document.createElement('div');
+  el.className='toast '+(tone||'info');
+  el.textContent=msg;
+  wrap.appendChild(el);
+  setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},3600);
+}
+function openDlg(title,bodyHtml,footHtml,isWide){
+  var box=$('.dlg',$('#scrim'));if(box)box.classList.toggle('wide',Boolean(isWide));
+  $('#dlgT').textContent=title;$('#dlgB').innerHTML=bodyHtml;
+  $('#dlgF').innerHTML=footHtml||'<button type="button" class="btn sm" data-x>Fechar</button>';
+  $$('[data-x]',$('#dlgF')).forEach(function(b){b.onclick=closeDlg;});
+  $('#scrim').classList.add('on');
+}
+function closeDlg(){$('#scrim').classList.remove('on');}
+$('#dlgClose').onclick=closeDlg;
+$('#scrim').addEventListener('mousedown',function(e){if(e.target===this)closeDlg();});
+
+function downloadBlob(name,content,mime){
+  var b=new Blob([content],{type:mime}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=name;a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+function printHtmlViaHiddenFrame(htmlDoc){
+  var old=document.getElementById('alfa-slides-print-frame');
+  if(old&&old.parentNode)old.parentNode.removeChild(old);
+  var fr=document.createElement('iframe');fr.id='alfa-slides-print-frame';
+  fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+  document.body.appendChild(fr);
+  var doc=fr.contentDocument||fr.contentWindow.document;
+  doc.open();doc.write(htmlDoc);doc.close();
+  setTimeout(function(){try{fr.contentWindow.focus();fr.contentWindow.print();}catch(e){window.print();}},350);
+}
+
+var DECK_PRESETS={
+  tcc:{
+    name:'Defesa de TCC Completa (10 slides)',
+    footer:'Defesa de Trabalho de Conclusão de Curso · ABNT',
+    slides:[
+      {layout:'cover',kicker:'Trabalho de Conclusão de Curso',title:'Título do Seu Estudo Acadêmico',sub:'Autor(a): Nome do Discente · Orientador(a): Prof. Dr. Orientador',body:'Instituição de Ensino Superior\nCurso de Graduação · 2026',notes:'Cumprimente os membros da banca e apresente o tema central em até 40 segundos.'},
+      {layout:'agenda',kicker:'Roteiro da Apresentação',title:'Estrutura da Defesa',sub:'Principais etapas que serão apresentadas',body:'Contextualização e Problema de Pesquisa\nObjetivos Geral e Específicos\nFundamentação Teórica\nPercurso Metodológico\nResultados e Discussão\nConsiderações Finais e Referências',notes:'Explique rapidamente a sequência lógica da exposição.'},
+      {layout:'bullets',kicker:'1. Contextualização',title:'Problema de Pesquisa e Justificativa',sub:'Por que este estudo é relevante?',body:'Cenário atual identificado na literatura e na prática\nLacuna observada que motivou a investigação\nQuestão norteadora: Como o fenômeno impacta os resultados?\nRelevância acadêmica, social e profissional do trabalho',notes:'Enfatize o problema central com clareza; a banca avalia a coerência entre problema e objetivos.'},
+      {layout:'twocol',kicker:'2. Propósito do Estudo',title:'Objetivos da Pesquisa',sub:'Direcionamento metodológico da investigação',body:'Objetivo Geral\nAnalisar os fatores determinantes e impactos do objeto estudado no contexto delimitado.',body2:'Objetivos Específicos\n• Mapear o estado da arte na literatura recente\n• Identificar variáveis críticas e indicadores\n• Comparar evidências empíricas e propor recomendações',notes:'Leia o objetivo geral fielmente ao texto entregue à banca.'},
+      {layout:'quote',kicker:'3. Fundamentação Teórica',title:'Base Conceitual Norteadora',sub:'Principais autores que sustentam a análise',body:'A construção científica exige diálogo rigoroso entre evidências empíricas e referenciais teóricos consolidados, garantindo precisão metodológica.',body2:'SOBRENOME DO AUTOR, 2024, p. 42',notes:'Conecte o autor principal diretamente ao problema do seu trabalho.'},
+      {layout:'twocol',kicker:'4. Metodologia',title:'Delineamento Metodológico',sub:'Como os dados foram coletados e analisados',body:'Classificação da Pesquisa\n• Abordagem: Qualitativa / Quantitativa\n• Natureza: Aplicada / Exploratória\n• Procedimento: Estudo de campo e revisão ABNT',body2:'Instrumentos e Amostra\n• Critérios de inclusão e recorte temporal\n• Instrumentos validados e tratamento ético\n• Tabulação e análise estatística descritiva',notes:'Detalhe com segurança o tamanho da amostra e os critérios de análise.'},
+      {layout:'bullets',kicker:'5. Resultados e Discussão',title:'Principais Achados da Investigação',sub:'Síntese das evidências obtidas',body:'Primeiro achado relevante em convergência com a teoria\nSegundo indicador de destaque observado nos dados\nLimitações identificadas durante a coleta de campo\nImplicações práticas para a área de atuação',notes:'Evite ler números excessivos em texto corrido; use o próximo slide para gráficos/tabelas.'},
+      {layout:'media',kicker:'5.1 Evidência Empírica',title:'Resultados Quantitativos em Destaque',sub:'Use "Puxar da Planilha" para exibir aqui seu gráfico ou tabela ABNT',body:'Fonte: Elaborada pelo autor (2026).',mediaHtml:'',mediaImg:'',notes:'Comente as tendências principais do gráfico ou tabela apresentada.'},
+      {layout:'bullets',kicker:'6. Conclusão',title:'Considerações Finais',sub:'Resposta ao problema e trabalhos futuros',body:'Os objetivos propostos foram integralmente atingidos\nConfirmação parcial/total das hipóteses levantadas\nContribuição original do estudo para a área\nSugestões para pesquisas futuras e desdobramentos',notes:'Feche reforçando a principal contribuição do trabalho.'},
+      {layout:'thanks',kicker:'Encerramento',title:'Obrigado pela Atenção!',sub:'À disposição para arguição da Banca Examinadora',body:'Contato: aluno@instituicao.edu.br\nReferências principais citadas conforme ABNT NBR 6023',notes:'Agradeça novamente à banca e anote todas as considerações.'}
+    ]
+  },
+  qualificacao:{
+    name:'Projeto / Qualificação (7 slides)',
+    footer:'Exame de Qualificação · Editor Alfa',
+    slides:[
+      {layout:'cover',kicker:'Projeto de Pesquisa · Qualificação',title:'Título Provisório da Pesquisa',sub:'Mestrando(a) / Graduando(a) · Orientador(a)',body:'Programa / Curso · 2026',notes:''},
+      {layout:'bullets',kicker:'Delimitação',title:'Tema, Problema e Hipóteses',sub:'Recorte da pesquisa',body:'Contextualização inicial do objeto\nPergunta de partida\nHipóteses norteadoras do estudo',notes:''},
+      {layout:'twocol',kicker:'Objetivos',title:'Objetivo Geral e Específicos',sub:'Escopo previsto',body:'Geral\nInvestigar e sistematizar os elementos centrais do tema.',body2:'Específicos\n• Revisar literatura de 2020 a 2026\n• Aplicar instrumento piloto\n• Validar modelo analítico',notes:''},
+      {layout:'bullets',kicker:'Referencial',title:'Eixos Teóricos Principais',sub:'Autores e conceitos-chave',body:'Eixo 1: Fundamentos históricos e conceituais\nEixo 2: Estado da arte contemporâneo\nEixo 3: Convergências e lacunas',notes:''},
+      {layout:'twocol',kicker:'Método & Cronograma',title:'Metodologia e Etapas Futuras',sub:'Execução planejada',body:'Método\n• Levantamento documental\n• Coleta em campo e análise estatística',body2:'Cronograma\n• Meses 1–2: Coleta\n• Meses 3–4: Tabulação\n• Mês 5: Redação final',notes:''},
+      {layout:'bullets',kicker:'Resultados Esperados',title:'Impacto e Contribuições Previstas',sub:'O que se espera entregar na defesa final',body:'Sistematização inédita de indicadores\nSubsídios práticos para profissionais da área',notes:''},
+      {layout:'thanks',kicker:'Qualificação',title:'Contribuições da Banca',sub:'Aberto às sugestões de aprimoramento',body:'Agradeço antecipadamente pelas recomendações.',notes:''}
+    ]
+  },
+  seminario:{
+    name:'Seminário / Artigo Científico (6 slides)',
+    footer:'Seminário Acadêmico · ABNT',
+    slides:[
+      {layout:'cover',kicker:'Seminário Acadêmico',title:'Análise Crítica do Artigo / Estudo',sub:'Apresentador(a) · Disciplina',body:'Instituição · 2026',notes:''},
+      {layout:'bullets',kicker:'Introdução',title:'Objetivo e Problema do Estudo',sub:'Ponto de partida dos autores',body:'Relevância do tema no cenário científico\nQuestão investigada no artigo',notes:''},
+      {layout:'bullets',kicker:'Metodologia',title:'Como o Estudo Foi Conduzido',sub:'Desenho experimental / documental',body:'Tipo de amostra e variáveis\nTécnicas de análise empregadas',notes:''},
+      {layout:'media',kicker:'Dados',title:'Tabela / Gráfico de Resultados',sub:'Anexe da Planilha Pro se desejar',body:'Fonte: Dados da pesquisa.',mediaHtml:'',mediaImg:'',notes:''},
+      {layout:'bullets',kicker:'Conclusão',title:'Principais Conclusões e Crítica',sub:'Pontos fortes e limitações',body:'Avanços comprovados pelo artigo\nLimitações metodológicas e perspectivas',notes:''},
+      {layout:'thanks',kicker:'Debate',title:'Obrigado! Perguntas?',sub:'Espaço para discussão com a turma',body:'Referência completa em ABNT NBR 6023',notes:''}
+    ]
+  },
+  livre:{
+    name:'Apresentação Livre Executiva (5 slides)',
+    footer:'Apresentação Letra Alfa',
+    slides:[
+      {layout:'cover',kicker:'Apresentação',title:'Título da Apresentação',sub:'Subtítulo ou responsável',body:'2026',notes:''},
+      {layout:'bullets',kicker:'Contexto',title:'Cenário Atual e Desafios',sub:'Visão geral',body:'Ponto principal 1\nPonto principal 2\nPonto principal 3',notes:''},
+      {layout:'twocol',kicker:'Proposta',title:'Solução e Benefícios',sub:'Comparativo estratégico',body:'Antes\n• Processo manual e fragmentado\n• Alto tempo operacional',body2:'Depois\n• Fluxo padronizado\n• Ganho de produtividade',notes:''},
+      {layout:'media',kicker:'Indicadores',title:'Métricas e Resultados',sub:'Visualização de dados',body:'Fonte: Elaboração própria (2026).',mediaHtml:'',mediaImg:'',notes:''},
+      {layout:'thanks',kicker:'Fechamento',title:'Próximos Passos',sub:'Obrigado pela atenção',body:'Contato disponível para dúvidas',notes:''}
+    ]
+  }
+};
+
+var appMode=(function(){try{var m=localStorage.getItem(LS_MODE);if(m==='integrated'||m==='standalone')return m;}catch(e){}return IS_EMBED?'integrated':'standalone';})();
+var deck={theme:'alfa-navy',footer:'Defesa de Trabalho de Conclusão de Curso · ABNT',slides:JSON.parse(JSON.stringify(DECK_PRESETS.tcc.slides))};
+var curIdx=0;
+var presIdx=0,presTimerSec=0,presTimerGoal=900,presTimerRunning=false,presTimerId=null;
+
+function storageKey(){return appMode==='integrated'?LS_DECK_INTEGRATED:LS_DECK_STANDALONE;}
+function saveDeck(){
+  try{localStorage.setItem(storageKey(),JSON.stringify(deck));}catch(e){}
+  emitState();
+}
+function loadDeckForMode(){
+  try{
+    var raw=localStorage.getItem(storageKey());
+    if(raw){
+      var d=JSON.parse(raw);
+      if(d&&Array.isArray(d.slides)&&d.slides.length){deck=d;curIdx=Math.min(curIdx,deck.slides.length-1);return;}
+    }
+  }catch(e){}
+  deck={theme:'alfa-navy',footer:DECK_PRESETS.tcc.footer,slides:JSON.parse(JSON.stringify(DECK_PRESETS.tcc.slides))};
+  curIdx=0;
+}
+
+function setMode(mode,silent){
+  appMode=(mode==='integrated')?'integrated':'standalone';
+  try{localStorage.setItem(LS_MODE,appMode);}catch(e){}
+  $$('.mode-opt').forEach(function(b){b.classList.toggle('on',b.dataset.mode===appMode);});
+  var isInt=appMode==='integrated';
+  $('#btnImportAlfa').style.display=isInt?'inline-flex':'none';
+  $('#btnPushAlfa').style.display=isInt?'inline-flex':'none';
+  $('#stageModeLabel').textContent=isInt?'Integrado ao Editor Alfa':'Uso Avulso (independente)';
+  loadDeckForMode();
+  renderAll();
+  if(!silent)toast(isInt?'Modo Integrado ao Editor Alfa ativo!':'Modo Avulso ativo: seus slides ficam independentes do TCC.','info');
+  emitState();
+}
+$$('.mode-opt').forEach(function(b){b.onclick=function(){setMode(b.dataset.mode,false);};});
+
+$('#btnTheme').onclick=function(){
+  var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem('alfa_slides_ui_theme',next);}catch(e){}
+};
+try{var tUi=localStorage.getItem('alfa_slides_ui_theme');if(tUi==='light'||tUi==='dark')document.documentElement.setAttribute('data-theme',tUi);}catch(e){}
+
+function renderSlideHtml(s,idx,total){
+  var numStr=String(idx+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+  var lines=String(s.body||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  var lines2=String(s.body2||'').split('\n').map(function(x){return x.trim();}).filter(Boolean);
+  var bodyHtml='';
+
+  if(s.layout==='cover'||s.layout==='thanks'){
+    bodyHtml='<div class="sf-body sf-cover">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h1 class="sf-title">'+esc(s.title||'Sem título')+'</h1>'
+      +(s.sub?'<p class="sf-sub">'+esc(s.sub)+'</p>':'')
+      +(lines.length?'<div class="sf-cover-meta">'+lines.map(esc).join('<br>')+'</div>':'')
+      +'</div>';
+  }else if(s.layout==='twocol'){
+    var h1=lines[0]||'Bloco 1',b1=lines.slice(1);
+    var h2=lines2[0]||'Bloco 2',b2=lines2.slice(1);
+    bodyHtml='<div class="sf-body">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h2 class="sf-title">'+esc(s.title)+'</h2>'
+      +(s.sub?'<p class="sf-sub">'+esc(s.sub)+'</p>':'')
+      +'<div class="sf-twocol">'
+        +'<div class="sf-col"><div class="sf-col-h">'+esc(h1)+'</div><ul class="sf-bullets">'+b1.map(function(x){return '<li>'+esc(x.replace(/^[•\-*]\s*/,''))+'</li>';}).join('')+'</ul></div>'
+        +'<div class="sf-col"><div class="sf-col-h">'+esc(h2)+'</div><ul class="sf-bullets">'+b2.map(function(x){return '<li>'+esc(x.replace(/^[•\-*]\s*/,''))+'</li>';}).join('')+'</ul></div>'
+      +'</div></div>';
+  }else if(s.layout==='quote'){
+    bodyHtml='<div class="sf-body">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h2 class="sf-title">'+esc(s.title)+'</h2>'
+      +'<div class="sf-quote">“'+esc(s.body||'Insira a citação acadêmica...')+'”'
+        +(s.body2?'<div class="sf-quote-auth">— '+esc(s.body2)+'</div>':'')
+      +'</div></div>';
+  }else if(s.layout==='media'){
+    var mediaContent='';
+    if(s.mediaImg){
+      mediaContent='<img src="'+s.mediaImg+'" alt="'+esc(s.title)+'">';
+    }else if(s.mediaHtml){
+      mediaContent=s.mediaHtml;
+    }else{
+      mediaContent='<div style="text-align:center;color:#475569;font-size:13px;">Clique em <strong>📊 Puxar da Planilha</strong> para exibir aqui seu gráfico 3x ou tabela ABNT.</div>';
+    }
+    bodyHtml='<div class="sf-body">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h2 class="sf-title">'+esc(s.title)+'</h2>'
+      +(s.sub?'<p class="sf-sub" style="margin-bottom:8px;">'+esc(s.sub)+'</p>':'')
+      +'<div class="sf-media-box">'+mediaContent+'</div>'
+      +(s.body?'<div style="font-size:11px;font-style:italic;color:var(--s-sub);">'+esc(s.body)+'</div>':'')
+      +'</div>';
+  }else if(s.layout==='agenda'){
+    bodyHtml='<div class="sf-body">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h2 class="sf-title">'+esc(s.title)+'</h2>'
+      +(s.sub?'<p class="sf-sub">'+esc(s.sub)+'</p>':'')
+      +'<ul class="sf-bullets">'
+      +lines.map(function(x,i){return '<li><strong>0'+(i+1)+'.</strong>&nbsp;'+esc(x.replace(/^\d+[\.\)]\s*/,''))+'</li>';}).join('')
+      +'</ul></div>';
+  }else{
+    bodyHtml='<div class="sf-body">'
+      +(s.kicker?'<div class="sf-kicker">'+esc(s.kicker)+'</div>':'')
+      +'<h2 class="sf-title">'+esc(s.title)+'</h2>'
+      +(s.sub?'<p class="sf-sub">'+esc(s.sub)+'</p>':'')
+      +'<ul class="sf-bullets">'
+      +lines.map(function(x){return '<li>'+esc(x.replace(/^[•\-*]\s*/,''))+'</li>';}).join('')
+      +'</ul></div>';
+  }
+
+  return '<div class="sf-topbar"></div>'+bodyHtml
+    +'<div class="sf-footer"><span>'+esc(deck.footer)+'</span><span>'+numStr+'</span></div>';
+}
+
+function renderRail(){
+  var rail=$('#slideRail');
+  rail.innerHTML=deck.slides.map(function(s,i){
+    var n=String(i+1).padStart(2,'0');
+    return '<button type="button" class="thumb-card '+(i===curIdx?'on':'')+'" data-idx="'+i+'">'
+      +'<div class="thumb-top"><b>'+n+'</b><span>'+esc(s.layout)+'</span></div>'
+      +'<div class="thumb-title">'+esc(s.title||'Slide sem título')+'</div>'
+      +'<div class="thumb-preview theme-'+esc(deck.theme)+'">'
+        +'<div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+esc(s.title)+'</div>'
+        +'<div style="opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+esc(s.kicker||s.sub||'')+'</div>'
+      +'</div></button>';
+  }).join('');
+  $$('[data-idx]',rail).forEach(function(btn){
+    btn.onclick=function(){curIdx=parseInt(btn.dataset.idx,10)||0;renderAll();};
+  });
+}
+
+function renderStage(){
+  var s=deck.slides[curIdx]||deck.slides[0];
+  var frame=$('#stageSlide');
+  frame.className='slide-frame theme-'+deck.theme;
+  frame.innerHTML=renderSlideHtml(s,curIdx,deck.slides.length);
+  $('#stageDeckTitle').textContent=(deck.slides[0]&&deck.slides[0].title)||'Apresentação';
+  $('#stageSlideCounter').textContent='Slide '+String(curIdx+1).padStart(2,'0')+' / '+String(deck.slides.length).padStart(2,'0');
+}
+
+function renderInspector(){
+  var s=deck.slides[curIdx]||deck.slides[0];
+  $('#selDeckTheme').value=deck.theme;
+  $('#inpFooter').value=deck.footer||'';
+  $('#selLayout').value=s.layout||'bullets';
+  $('#inpKicker').value=s.kicker||'';
+  $('#inpTitle').value=s.title||'';
+  $('#inpSub').value=s.sub||'';
+  $('#inpBody').value=s.body||'';
+  $('#inpBody2').value=s.body2||'';
+  $('#inpNotes').value=s.notes||'';
+
+  var isTwo=s.layout==='twocol',isQuote=s.layout==='quote',isMedia=s.layout==='media';
+  $('#wrapBody2').style.display=(isTwo||isQuote)?'flex':'none';
+  $('#wrapMediaActions').style.display=isMedia?'flex':'none';
+  $('#lblBody1').textContent=isQuote?'Texto da Citação':isMedia?'Fonte / Legenda (ABNT)':isTwo?'Coluna Esquerda (1ª linha = título)':'Tópicos (1 por linha)';
+  $('#wrapBody2 label').textContent=isQuote?'Autor e Ano (ex: SILVA, 2025, p. 18)':'Coluna Direita (1ª linha = título)';
+  $('#mediaStatus').textContent=s.mediaImg?'Gráfico em alta resolução anexado a este slide.':s.mediaHtml?'Tabela ABNT anexada a este slide.':'Nenhum elemento visual anexado neste slide ainda.';
+}
+
+function renderAll(){
+  if(!deck.slides.length)deck.slides=[{layout:'cover',kicker:'Apresentação',title:'Novo Slide',sub:'',body:'',notes:''}];
+  if(curIdx>=deck.slides.length)curIdx=deck.slides.length-1;
+  renderRail();renderStage();renderInspector();
+  if($('#presenter').classList.contains('on'))renderPresenterSlide();
+  emitState();
+}
+
+/* Inspector bindings */
+$('#selDeckTheme').onchange=function(){deck.theme=this.value;saveDeck();renderAll();};
+$('#inpFooter').oninput=function(){deck.footer=this.value;saveDeck();renderStage();};
+$('#selLayout').onchange=function(){deck.slides[curIdx].layout=this.value;saveDeck();renderAll();};
+$('#inpKicker').oninput=function(){deck.slides[curIdx].kicker=this.value;saveDeck();renderStage();renderRail();};
+$('#inpTitle').oninput=function(){deck.slides[curIdx].title=this.value;saveDeck();renderStage();renderRail();};
+$('#inpSub').oninput=function(){deck.slides[curIdx].sub=this.value;saveDeck();renderStage();};
+$('#inpBody').oninput=function(){deck.slides[curIdx].body=this.value;saveDeck();renderStage();};
+$('#inpBody2').oninput=function(){deck.slides[curIdx].body2=this.value;saveDeck();renderStage();};
+$('#inpNotes').oninput=function(){deck.slides[curIdx].notes=this.value;saveDeck();};
+
+/* Slide Management */
+$('#btnPrevStage').onclick=function(){if(curIdx>0){curIdx--;renderAll();}};
+$('#btnNextStage').onclick=function(){if(curIdx<deck.slides.length-1){curIdx++;renderAll();}};
+$('#btnAddSlide').onclick=function(){
+  openDlg('Adicionar Novo Slide',
+    '<div class="grid-2">'
+      +'<button type="button" class="chip-btn" data-new-lay="bullets">📝 Tópicos</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="twocol">⚖️ Duas Colunas</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="media">📊 Gráfico / Tabela</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="quote">💬 Citação ABNT</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="agenda">📋 Roteiro</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="cover">🎓 Capa</button>'
+      +'<button type="button" class="chip-btn" data-new-lay="thanks">🙏 Encerramento</button>'
+    +'</div>');
+  $$('[data-new-lay]',$('#dlgB')).forEach(function(b){
+    b.onclick=function(){
+      var lay=b.dataset.newLay;
+      var novo={layout:lay,kicker:'Novo Tópico',title:'Título do Slide',sub:'Subtítulo explicativo',body:'Primeiro ponto principal\nSegundo ponto relevante\nTerceiro ponto de análise',body2:lay==='twocol'?'Segunda Coluna\nItem A\nItem B':lay==='quote'?'AUTOR, 2026':'',notes:''};
+      deck.slides.splice(curIdx+1,0,novo);
+      curIdx++;closeDlg();saveDeck();renderAll();toast('Novo slide adicionado!','ok');
+    };
+  });
+};
+$('#btnDupSlide').onclick=function(){
+  var copy=JSON.parse(JSON.stringify(deck.slides[curIdx]));
+  copy.title=(copy.title||'Slide')+' (Cópia)';
+  deck.slides.splice(curIdx+1,0,copy);curIdx++;saveDeck();renderAll();toast('Slide duplicado!','ok');
+};
+$('#btnDelSlide').onclick=function(){
+  if(deck.slides.length<=1){toast('A apresentação precisa ter pelo menos 1 slide.','warn');return;}
+  deck.slides.splice(curIdx,1);if(curIdx>=deck.slides.length)curIdx=deck.slides.length-1;
+  saveDeck();renderAll();toast('Slide removido.','info');
+};
+$('#btnMoveUp').onclick=function(){
+  if(curIdx<=0)return;
+  var tmp=deck.slides[curIdx-1];deck.slides[curIdx-1]=deck.slides[curIdx];deck.slides[curIdx]=tmp;
+  curIdx--;saveDeck();renderAll();
+};
+$('#btnMoveDown').onclick=function(){
+  if(curIdx>=deck.slides.length-1)return;
+  var tmp=deck.slides[curIdx+1];deck.slides[curIdx+1]=deck.slides[curIdx];deck.slides[curIdx]=tmp;
+  curIdx++;saveDeck();renderAll();
+};
+
+$('#btnModels').onclick=function(){
+  var keys=Object.keys(DECK_PRESETS);
+  openDlg('Escolher Roteiro Pronto (0 tokens)',keys.map(function(k){
+    var p=DECK_PRESETS[k];
+    return '<button type="button" class="btn sm" style="justify-content:flex-start;height:36px;" data-preset="'+k+'">📚 '+esc(p.name)+'</button>';
+  }).join(''));
+  $$('[data-preset]',$('#dlgB')).forEach(function(b){
+    b.onclick=function(){
+      var p=DECK_PRESETS[b.dataset.preset];if(!p)return;
+      deck.footer=p.footer;deck.slides=JSON.parse(JSON.stringify(p.slides));curIdx=0;
+      closeDlg();saveDeck();renderAll();toast('Roteiro "'+p.name+'" carregado!','ok');
+    };
+  });
+};
+
+/* Pull Chart / Table from Planilha Pro */
+function attachFromPlanilhaPayload(rawObj){
+  if(!rawObj||!rawObj.dados){toast('Nenhum gráfico ou tabela recente encontrado na Planilha Pro. Gere um gráfico/tabela lá primeiro.','warn');return;}
+  var d=rawObj.dados;
+  var targetSlide={
+    layout:'media',
+    kicker:'Dados Acadêmicos',
+    title:d.title||'Resultados em Destaque',
+    sub:d.note||'',
+    body:d.source||'Fonte: Elaborada pelo autor na Planilha Pro (2026).',
+    mediaImg:d.imgDataUrl||'',
+    mediaHtml:(!d.imgDataUrl&&d.html)?d.html:'',
+    notes:'Apresente os valores centrais desta visualização e relacione-os à hipótese da pesquisa.'
+  };
+  if(deck.slides[curIdx]&&deck.slides[curIdx].layout==='media'){
+    deck.slides[curIdx]=Object.assign({},deck.slides[curIdx],targetSlide);
+  }else{
+    deck.slides.splice(curIdx+1,0,targetSlide);curIdx++;
+  }
+  saveDeck();renderAll();
+  toast('Elemento da Planilha Pro inserido no slide!','ok');
+}
+function pullLatestFromPlanilha(){
+  try{
+    var raw=localStorage.getItem('alfa_planilha_last_export');
+    if(raw){attachFromPlanilhaPayload(JSON.parse(raw));return;}
+  }catch(e){}
+  toast('Gere e clique em "Enviar" na Planilha Pro ou crie uma tabela/gráfico lá primeiro.','warn');
+}
+$('#btnPullPlanilha').onclick=pullLatestFromPlanilha;
+$('#btnAttachPlanilha').onclick=pullLatestFromPlanilha;
+
+/* Editor Alfa Integration (0 tokens) */
+function importAlfaSnapshot(snap){
+  if(!snap){toast('Nenhum projeto ativo encontrado no Editor Alfa ainda.','warn');return;}
+  var title=snap.title||'Trabalho de Conclusão de Curso';
+  var subtitle=snap.subtitle||'Pesquisa Acadêmica ABNT';
+  var author=snap.author||'Pesquisador(a) Letra Alfa';
+  var inst=snap.institution||'Instituição de Ensino Superior';
+  var course=snap.course||'Curso de Graduação';
+  var cityYear=(snap.city||'Cidade')+' · '+(snap.year||new Date().getFullYear());
+  var advisor=snap.advisor||'Orientador(a)';
+  var chapters=Array.isArray(snap.chapters)?snap.chapters:[];
+
+  var built=[];
+  built.push({
+    layout:'cover',kicker:course,title:title,
+    sub:subtitle,body:inst+'\nAutor(a): '+author+'\nOrientação: '+advisor+'\n'+cityYear,
+    notes:'Slide de abertura importado automaticamente do seu TCC no Editor Alfa.'
+  });
+  built.push({
+    layout:'agenda',kicker:'Roteiro da Apresentação',title:'Estrutura do Trabalho',
+    sub:'Capítulos contemplados na defesa',
+    body:chapters.slice(0,6).map(function(c){return c.heading;}).join('\n')||'1 INTRODUÇÃO\n2 DESENVOLVIMENTO\n3 CONCLUSÃO',
+    notes:'Apresente a organização do seu sumário.'
+  });
+
+  chapters.forEach(function(ch){
+    var h=String(ch.heading||'');
+    if(/^refer[eê]ncias/i.test(h))return;
+    var paras=String(ch.text||'').split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    var bullets=paras.slice(0,4).map(function(p){
+      var sent=p.split(/(?<=[.!?])\s+/)[0]||p;
+      return sent.length>150?sent.slice(0,147)+'...':sent;
+    });
+    if(!bullets.length)bullets=['Principais pontos teóricos e analíticos de '+h];
+    built.push({
+      layout:'bullets',kicker:course,title:h,
+      sub:paras.length?('Síntese automática de '+paras.length+' parágrafo(s) · 0 tokens'):'Seção importada do Editor Alfa',
+      body:bullets.join('\n'),
+      notes:paras.join('\n\n')
+    });
+  });
+
+  var refChap=chapters.find(function(c){return /^refer[eê]ncias/i.test(c.heading||'');});
+  built.push({
+    layout:'thanks',kicker:'Considerações Finais',title:'Obrigado pela Atenção!',
+    sub:'Aberto para arguição da Banca Examinadora',
+    body:refChap&&refChap.text?('Principais Referências:\n'+refChap.text.split(/\n+/).slice(0,3).join('\n')):('Autor(a): '+author+'\n'+inst),
+    notes:'Agradeça aos avaliadores e consulte as referências completas se questionado.'
+  });
+
+  deck.footer=inst+' · '+author;
+  deck.slides=built;curIdx=0;
+  saveDeck();renderAll();
+  toast(built.length+' slides gerados a partir do seu TCC (0 tokens)!','ok');
+}
+
+function requestAlfaSnapshot(){
+  if(appMode!=='integrated')setMode('integrated',true);
+  var requested=false;
+  if(window.parent&&window.parent!==window){
+    try{window.parent.postMessage({source:'slides-abnt',type:'REQUEST_ALFA_SNAPSHOT'},window.location.origin);requested=true;}catch(e){}
+  }
+  if(silaChannel){try{silaChannel.postMessage({type:'REQUEST_ALFA_SNAPSHOT'});requested=true;}catch(e){}}
+  try{
+    var cached=localStorage.getItem('alfa_sila_project_snapshot');
+    if(cached&&!requested){importAlfaSnapshot(JSON.parse(cached));return;}
+  }catch(e){}
+  setTimeout(function(){
+    try{
+      var raw=localStorage.getItem('alfa_sila_project_snapshot');
+      if(raw)importAlfaSnapshot(JSON.parse(raw));
+      else toast('Abra um trabalho no Editor Alfa para importar o sumário automaticamente.','warn');
+    }catch(e){}
+  },140);
+}
+$('#btnImportAlfa').onclick=requestAlfaSnapshot;
+
+function pushNotesToAlfa(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: alterações não são gravadas no projeto real.','warn');return;}
+  if(appMode!=='integrated'){toast('Ative o modo "Integrado ao Alfa" no topo para enviar ao TCC.','warn');return;}
+  var summary='ROTEIRO DE SLIDES (DEFESA DE TCC)\n'+deck.slides.map(function(s,i){
+    return 'Slide '+(i+1)+' — '+s.title+(s.notes?('\nNotas: '+s.notes):'');
+  }).join('\n\n');
+  var payload={title:(deck.slides[0]&&deck.slides[0].title)||'Roteiro de Slides',plainSummary:summary};
+  if(silaChannel){try{silaChannel.postMessage({type:'SLIDES_TO_ALFA',payload:payload});}catch(e){}}
+  if(window.parent&&window.parent!==window){
+    try{window.parent.postMessage({source:'slides-abnt',type:'SLIDES_TO_ALFA',payload:payload},window.location.origin);}catch(e){}
+  }
+  toast('Roteiro dos slides enviado para o Editor Alfa!','ok');
+}
+$('#btnPushAlfa').onclick=pushNotesToAlfa;
+
+/* Presenter Mode */
+function fmtClock(sec){
+  var m=Math.floor(sec/60),s=sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function updatePresTimerUi(){
+  var el=$('#presTimer');
+  el.textContent=fmtClock(presTimerSec)+' / '+fmtClock(presTimerGoal);
+  el.classList.toggle('warn',presTimerGoal-presTimerSec<=120);
+}
+function startTimer(){
+  if(presTimerId)clearInterval(presTimerId);
+  presTimerRunning=true;$('#presTimerToggle').textContent='⏸ Pausar';
+  presTimerId=setInterval(function(){if(presTimerRunning){presTimerSec++;updatePresTimerUi();}},1000);
+}
+function stopTimer(){if(presTimerId){clearInterval(presTimerId);presTimerId=null;}presTimerRunning=false;}
+function renderPresenterSlide(){
+  var s=deck.slides[presIdx]||deck.slides[0];
+  $('#presHost').innerHTML='<div class="slide-frame theme-'+esc(deck.theme)+'">'+renderSlideHtml(s,presIdx,deck.slides.length)+'</div>';
+  $('#presCounter').textContent=String(presIdx+1).padStart(2,'0')+' / '+String(deck.slides.length).padStart(2,'0');
+  $('#presNotesTxt').textContent=s.notes||'Sem notas cadastradas para este slide.';
+}
+function enterPresentation(){
+  presIdx=curIdx;presTimerSec=0;updatePresTimerUi();
+  $('#presenter').classList.add('on');$('#presenter').setAttribute('aria-hidden','false');
+  renderPresenterSlide();startTimer();
+  try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}catch(e){}
+}
+function exitPresentation(){
+  stopTimer();
+  $('#presenter').classList.remove('on');$('#presenter').setAttribute('aria-hidden','true');
+  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});}catch(e){}
+}
+$('#btnPresent').onclick=enterPresentation;
+$('#presExit').onclick=exitPresentation;
+$('#presPrev').onclick=function(){if(presIdx>0){presIdx--;renderPresenterSlide();}};
+$('#presNext').onclick=function(){if(presIdx<deck.slides.length-1){presIdx++;renderPresenterSlide();}};
+$('#presTimerToggle').onclick=function(){presTimerRunning=!presTimerRunning;this.textContent=presTimerRunning?'⏸ Pausar':'▶ Continuar';};
+$('#presTimerReset').onclick=function(){presTimerSec=0;updatePresTimerUi();};
+$('#presToggleNotes').onclick=function(){$('#presNotesBox').classList.toggle('hide');};
+document.addEventListener('keydown',function(e){
+  if($('#presenter').classList.contains('on')){
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();if(presIdx<deck.slides.length-1){presIdx++;renderPresenterSlide();}}
+    else if(e.key==='ArrowLeft'){e.preventDefault();if(presIdx>0){presIdx--;renderPresenterSlide();}}
+    else if(e.key==='Escape'){exitPresentation();}
+  }else if(e.key==='F5'){e.preventDefault();enterPresentation();}
+  else if(e.key==='F11'){e.preventDefault();setFocus(!isFocus);}
+  else if(e.key==='Escape'&&isFocus){setFocus(false);}
+});
+
+/* Exports: PPTX, PDF 16:9, Portable HTML */
+var THEME_COLORS={
+  'alfa-navy':{bg:'0A192F',fg:'F8FAFC',acc:'F59E0B',sub:'CBD5E1',card:'132748'},
+  'clean-white':{bg:'FFFFFF',fg:'0F172A',acc:'1D4ED8',sub:'475569',card:'F1F5F9'},
+  'emerald-science':{bg:'042019',fg:'ECFDF5',acc:'34D399',sub:'A7F3D0',card:'0C382E'},
+  'slate-tech':{bg:'0F172A',fg:'F1F5F9',acc:'38BDF8',sub:'94A3B8',card:'1E293B'},
+  'bordeaux-law':{bg:'240812',fg:'FDF2F4',acc:'FBBF24',sub:'FECDD3',card:'3B1020'}
+};
+
+$('#btnExpPptx').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada. Faça login para baixar .pptx.','warn');return;}
+  if(typeof window.PptxGenJS==='undefined'){toast('Biblioteca PPTX carregando ou indisponível offline. Use PDF ou HTML portátil.','warn');return;}
+  try{
+    var pptx=new window.PptxGenJS();
+    pptx.layout='LAYOUT_16x9';
+    var pal=THEME_COLORS[deck.theme]||THEME_COLORS['alfa-navy'];
+    deck.slides.forEach(function(s,idx){
+      var sl=pptx.addSlide();
+      sl.background={color:pal.bg};
+      sl.addShape(pptx.ShapeType.rect,{x:0,y:0,w:10,h:0.08,fill:{color:pal.acc}});
+      if(s.notes)sl.addNotes(s.notes);
+
+      if(s.layout==='cover'||s.layout==='thanks'){
+        sl.addText(s.kicker||'',{x:0.7,y:1.1,w:8.6,h:0.4,align:'center',fontSize:13,bold:true,color:pal.acc});
+        sl.addText(s.title||'',{x:0.7,y:1.65,w:8.6,h:1.4,align:'center',fontSize:28,bold:true,color:pal.fg});
+        if(s.sub)sl.addText(s.sub,{x:0.9,y:3.1,w:8.2,h:0.6,align:'center',fontSize:15,color:pal.sub});
+        if(s.body)sl.addText(s.body,{x:1.0,y:3.9,w:8.0,h:1.0,align:'center',fontSize:13,color:pal.sub});
+      }else if(s.layout==='twocol'){
+        sl.addText(s.kicker||'',{x:0.6,y:0.35,w:8.8,h:0.3,fontSize:11,bold:true,color:pal.acc});
+        sl.addText(s.title||'',{x:0.6,y:0.68,w:8.8,h:0.55,fontSize:22,bold:true,color:pal.fg});
+        var l1=String(s.body||'').split('\n').filter(Boolean),l2=String(s.body2||'').split('\n').filter(Boolean);
+        sl.addShape(pptx.ShapeType.roundRect,{x:0.6,y:1.5,w:4.25,h:3.45,fill:{color:pal.card}});
+        sl.addText(l1[0]||'Bloco 1',{x:0.8,y:1.65,w:3.85,h:0.4,fontSize:15,bold:true,color:pal.acc});
+        sl.addText(l1.slice(1).join('\n'),{x:0.8,y:2.1,w:3.85,h:2.65,fontSize:13,color:pal.fg,valign:'top'});
+        sl.addShape(pptx.ShapeType.roundRect,{x:5.15,y:1.5,w:4.25,h:3.45,fill:{color:pal.card}});
+        sl.addText(l2[0]||'Bloco 2',{x:5.35,y:1.65,w:3.85,h:0.4,fontSize:15,bold:true,color:pal.acc});
+        sl.addText(l2.slice(1).join('\n'),{x:5.35,y:2.1,w:3.85,h:2.65,fontSize:13,color:pal.fg,valign:'top'});
+      }else if(s.layout==='quote'){
+        sl.addText(s.kicker||'',{x:0.6,y:0.35,w:8.8,h:0.3,fontSize:11,bold:true,color:pal.acc});
+        sl.addText(s.title||'',{x:0.6,y:0.68,w:8.8,h:0.55,fontSize:22,bold:true,color:pal.fg});
+        sl.addShape(pptx.ShapeType.roundRect,{x:0.8,y:1.65,w:8.4,h:2.7,fill:{color:pal.card}});
+        sl.addText('“'+(s.body||'')+'”',{x:1.1,y:1.95,w:7.8,h:1.8,fontSize:18,italic:true,color:pal.fg});
+        if(s.body2)sl.addText('— '+s.body2,{x:1.1,y:3.85,w:7.8,h:0.35,align:'right',fontSize:13,bold:true,color:pal.acc});
+      }else if(s.layout==='media'){
+        sl.addText(s.kicker||'',{x:0.6,y:0.3,w:8.8,h:0.3,fontSize:11,bold:true,color:pal.acc});
+        sl.addText(s.title||'',{x:0.6,y:0.62,w:8.8,h:0.5,fontSize:20,bold:true,color:pal.fg});
+        if(s.mediaImg){
+          sl.addImage({data:s.mediaImg,x:1.0,y:1.3,w:8.0,h:3.6,sizing:{type:'contain',w:8.0,h:3.6}});
+        }else if(s.mediaHtml){
+          var tmp=document.createElement('div');tmp.innerHTML=s.mediaHtml;
+          var rows=$$('tr',tmp).map(function(tr){return $$('th,td',tr).map(function(c){return c.textContent.trim();});});
+          if(rows.length)sl.addTable(rows,{x:0.7,y:1.4,w:8.6,fontSize:11,color:'0F172A',fill:{color:'FFFFFF'}});
+        }else{
+          sl.addText('Anexe um gráfico ou tabela da Planilha Pro.',{x:1.0,y:2.5,w:8.0,h:0.6,align:'center',fontSize:14,color:pal.sub});
+        }
+        if(s.body)sl.addText(s.body,{x:0.6,y:4.98,w:8.8,h:0.28,fontSize:10,italic:true,color:pal.sub});
+      }else{
+        sl.addText(s.kicker||'',{x:0.6,y:0.35,w:8.8,h:0.3,fontSize:11,bold:true,color:pal.acc});
+        sl.addText(s.title||'',{x:0.6,y:0.68,w:8.8,h:0.55,fontSize:22,bold:true,color:pal.fg});
+        if(s.sub)sl.addText(s.sub,{x:0.6,y:1.25,w:8.8,h:0.35,fontSize:13,color:pal.sub});
+        var bullets=String(s.body||'').split('\n').filter(Boolean).map(function(b){return {text:b.replace(/^[•\-*]\s*/,''),options:{bullet:true,breakLine:true}};});
+        if(bullets.length)sl.addText(bullets,{x:0.7,y:1.7,w:8.6,h:3.3,fontSize:15,color:pal.fg,valign:'top',lineSpacingMultiple:1.35});
+      }
+      sl.addText((deck.footer||'')+'   |   '+String(idx+1).padStart(2,'0')+'/'+String(deck.slides.length).padStart(2,'0'),{x:0.6,y:5.25,w:8.8,h:0.28,fontSize:9,color:pal.sub,align:'right'});
+    });
+    pptx.writeFile({fileName:'apresentacao-tcc-abnt.pptx'}).then(function(){
+      toast('Arquivo .PPTX editável baixado!','ok');
+    });
+  }catch(err){toast('Erro ao gerar PPTX: '+err.message,'warn');}
+};
+
+function buildStandaloneExportDoc(autoPrint){
+  var styles=document.querySelector('style').textContent;
+  var slidesHtml=deck.slides.map(function(s,i){
+    return '<div class="slide-frame theme-'+esc(deck.theme)+'" style="width:100%;max-width:none;page-break-after:always;">'+renderSlideHtml(s,i,deck.slides.length)+'</div>';
+  }).join('');
+  if(autoPrint){
+    return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>@page{size:landscape;margin:8mm}'+styles+'body{background:#fff;overflow:visible;height:auto}.slide-frame{box-shadow:none;border-radius:0;margin-bottom:10mm}</style></head><body>'+slidesHtml+'</body></html>';
+  }
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>'+esc((deck.slides[0]&&deck.slides[0].title)||'Apresentação')+'</title><style>'+styles+'body{background:#040812;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}.nav-bar{position:fixed;bottom:16px;display:flex;gap:10px;background:#0D1626;padding:8px 14px;border-radius:10px;border:1px solid #22354F;z-index:99}.slide-wrap{width:min(94vw,1120px)}.slide-wrap .slide-frame{display:none}.slide-wrap .slide-frame.show{display:flex}</style></head><body><div class="slide-wrap" id="sw">'+slidesHtml+'</div><div class="nav-bar"><button class="btn sm" onclick="go(-1)">← Anterior</button><span id="cnt" style="color:#FCD34D;font-weight:700;padding:4px 8px"></span><button class="btn sm" onclick="go(1)">Próximo →</button></div><'+'script>var i=0,all=document.querySelectorAll("#sw .slide-frame");function show(){all.forEach(function(e,k){e.classList.toggle("show",k===i);});document.getElementById("cnt").textContent=(i+1)+" / "+all.length;}function go(d){i=Math.max(0,Math.min(all.length-1,i+d));show();}document.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key===" ")go(1);if(e.key==="ArrowLeft")go(-1);});show();<'+'/script></body></html>';
+}
+$('#btnExpPdf').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  printHtmlViaHiddenFrame(buildStandaloneExportDoc(true));
+};
+$('#btnExpHtml').onclick=function(){
+  if(IS_DEMO_LOCKED){toast('Modo Exemplo: exportação bloqueada.','warn');return;}
+  downloadBlob('apresentacao-tcc-offline.html',buildStandaloneExportDoc(false),'text/html;charset=utf-8');
+  toast('Apresentação HTML offline baixada!','ok');
+};
+
+/* SILA Messages Bridge */
+var isFocus=false;
+function setFocus(v){
+  isFocus=Boolean(v);
+  document.body.classList.toggle('focus',isFocus);
+  emitState();
+}
+$('#btnFocus').onclick=function(){this.blur();setFocus(!isFocus);};
+$('#fexit').onclick=function(){setFocus(false);};
+
+function emitState(){
+  if(!IS_EMBED||!window.parent||window.parent===window)return;
+  try{
+    window.parent.postMessage({
+      source:'slides-abnt',
+      type:'SLIDES_STATE',
+      mode:appMode,
+      count:deck.slides.length,
+      current:curIdx+1,
+      focus:isFocus
+    },window.location.origin);
+  }catch(e){}
+}
+
+if(planilhaChannel){
+  planilhaChannel.onmessage=function(ev){
+    if(!ev||!ev.data)return;
+    if((ev.data.tipo==='INSERIR_FIGURA'||ev.data.tipo==='INSERIR_TABELA')&&ev.data.dados){
+      attachFromPlanilhaPayload(ev.data);
+    }
+  };
+}
+if(silaChannel){
+  silaChannel.onmessage=function(ev){
+    if(!ev||!ev.data)return;
+    if(ev.data.type==='ALFA_TO_SLIDES'&&ev.data.payload)importAlfaSnapshot(ev.data.payload);
+  };
+}
+window.addEventListener('message',function(ev){
+  if(ev.origin!==window.location.origin)return;
+  var d=ev.data;if(!d||d.source!=='editor-alfa')return;
+  if(d.type==='ALFA_TO_SLIDES'&&d.payload)importAlfaSnapshot(d.payload);
+  else if(d.type==='SLIDES_ACTION'){
+    if(d.action==='import-alfa')requestAlfaSnapshot();
+    else if(d.action==='present')enterPresentation();
+    else if(d.action==='focus')setFocus(!isFocus);
+    else if(d.action==='pull-planilha')pullLatestFromPlanilha();
+    else if(d.action==='push-alfa')pushNotesToAlfa();
+    else if(d.action==='exp-pptx')$('#btnExpPptx').click();
+    else if(d.action==='exp-pdf')$('#btnExpPdf').click();
+    else if(d.action==='exp-html')$('#btnExpHtml').click();
+    else if(d.action==='mode-standalone')setMode('standalone',false);
+    else if(d.action==='mode-integrated')setMode('integrated',false);
+  }else if(d.type==='REQUEST_SLIDES_STATE')emitState();
+});
+
+function readSlidesDocxXml(buf){
+  var bytes=new Uint8Array(buf),view=new DataView(buf),eocd=-1;
+  for(var i=bytes.length-22;i>=Math.max(0,bytes.length-65558);i--){
+    if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0)return Promise.resolve('');
+  var cdOffset=view.getUint32(eocd+16,true),cdCount=view.getUint16(eocd+10,true),pos=cdOffset,dec=new TextDecoder('utf-8');
+  for(var n=0;n<cdCount&&pos+46<=bytes.length;n++){
+    if(view.getUint32(pos,true)!==0x02014b50)break;
+    var method=view.getUint16(pos+10,true),compSize=view.getUint32(pos+20,true);
+    var fnameLen=view.getUint16(pos+28,true),extraLen=view.getUint16(pos+30,true),cmtLen=view.getUint16(pos+32,true),lfhOff=view.getUint32(pos+42,true);
+    var fname=dec.decode(bytes.subarray(pos+46,pos+46+fnameLen));
+    pos+=46+fnameLen+extraLen+cmtLen;
+    if(fname!=='word/document.xml')continue;
+    if(lfhOff+30>bytes.length||view.getUint32(lfhOff,true)!==0x04034b50)break;
+    var lfNameLen=view.getUint16(lfhOff+26,true),lfExtraLen=view.getUint16(lfhOff+28,true);
+    var slice=bytes.subarray(lfhOff+30+lfNameLen+lfExtraLen,lfhOff+30+lfNameLen+lfExtraLen+compSize);
+    if(method===0)return Promise.resolve(dec.decode(slice));
+    if(method===8&&typeof DecompressionStream!=='undefined'){
+      return new Response(new Blob([slice]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    }
+  }
+  return Promise.resolve('');
+}
+function buildSlidesFromRawText(rawText,fileTitle){
+  var txt=String(rawText||'').trim();
+  if(!txt)return [];
+  var blocks=[];
+  if(/<\s*(html|body|h1|h2|p|li)\b/i.test(txt)){
+    var doc=new DOMParser().parseFromString(txt,'text/html');
+    Array.prototype.slice.call(doc.body.querySelectorAll('h1,h2,h3,p,li')).forEach(function(el){
+      var t=(el.textContent||'').replace(/\s+/g,' ').trim();
+      if(!t)return;
+      blocks.push({isHead:/^H[123]$/.test(el.tagName),text:t});
+    });
+  }else if(/<w:document|<w:body/i.test(txt)){
+    var xdoc=new DOMParser().parseFromString(txt,'application/xml');
+    Array.prototype.slice.call(xdoc.getElementsByTagNameNS('*','p')).forEach(function(p){
+      var ts=Array.prototype.slice.call(p.getElementsByTagNameNS('*','t'));
+      var t=ts.map(function(x){return x.textContent||'';}).join('').trim();
+      if(!t)return;
+      var st=p.getElementsByTagNameNS('*','pStyle')[0];
+      var sv=st?(st.getAttribute('w:val')||st.getAttribute('val')||''):'';
+      var isH=/heading|título|titulo/i.test(sv)||/^\d+(\.\d+)?\s+/.test(t);
+      blocks.push({isHead:isH,text:t});
+    });
+  }else{
+    txt.split(/\r?\n/).forEach(function(line){
+      var t=line.trim();if(!t)return;
+      var isH=/^#{1,3}\s+/.test(t)||/^\d+(\.\d+)?\s+[A-ZÁÀÂÃÉÈÊÍÏÓÔÕÖÚÇ]/.test(t);
+      blocks.push({isHead:isH,text:t.replace(/^#{1,3}\s+/,'')});
+    });
+  }
+  if(!blocks.length)return [];
+  var slides=[{
+    layout:'cover',
+    kicker:'Apresentação Importada',
+    title:fileTitle||(blocks[0].isHead?blocks[0].text:'Trabalho Acadêmico'),
+    sub:'Estrutura gerada automaticamente do documento',
+    body:'Editor Alfa · Slides ABNT',
+    notes:''
+  }];
+  var curSec=null;
+  blocks.forEach(function(b){
+    if(b.isHead||!curSec){
+      if(curSec)slides.push(curSec);
+      curSec={layout:'bullets',kicker:'Seção',title:b.isHead?b.text:'Pontos Principais',sub:'',body:b.isHead?'':b.text,notes:''};
+    }else{
+      var existing=curSec.body?curSec.body.split('\n'):[];
+      if(existing.length>=5){
+        slides.push(curSec);
+        curSec={layout:'bullets',kicker:'Continuação',title:curSec.title,sub:'',body:b.text,notes:''};
+      }else{
+        curSec.body=(curSec.body?curSec.body+'\n':'')+b.text;
+      }
+    }
+  });
+  if(curSec)slides.push(curSec);
+  return slides;
+}
+$('#btnNewDeck').onclick=function(){
+  openDlg('Nova Apresentação',
+    '<p style="font-size:12.5px;color:var(--dim);line-height:1.5">Escolha como deseja iniciar um novo deck de slides:</p>'+
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">'+
+      '<button type="button" class="btn bl" id="dlgBlankDeck">📄 Começar Apresentação em Branco (Capa + 1 Slide)</button>'+
+      '<button type="button" class="btn acc" id="dlgTccDeck">🎓 Carregar Estrutura Padrão Defesa TCC (10 slides)</button>'+
+    '</div>'
+  );
+  $('#dlgBlankDeck').onclick=function(){
+    deck={theme:deck.theme||'alfa-navy',footer:'Apresentação · Padrão ABNT',slides:[
+      {layout:'cover',kicker:'Apresentação Acadêmica',title:'Título do Trabalho',sub:'Autor(a) · Instituição',body:'2026',notes:''},
+      {layout:'bullets',kicker:'1. Introdução',title:'Contextualização e Objetivo',sub:'',body:'Tópico 1\nTópico 2\nTópico 3',notes:''}
+    ]};
+    curIdx=0;closeDlg();saveDeck();renderAll();toast('Nova apresentação em branco criada!','ok');
+  };
+  $('#dlgTccDeck').onclick=function(){
+    deck={theme:deck.theme||'alfa-navy',footer:DECK_PRESETS.tcc.footer,slides:JSON.parse(JSON.stringify(DECK_PRESETS.tcc.slides))};
+    curIdx=0;closeDlg();saveDeck();renderAll();toast('Roteiro Defesa TCC carregado!','ok');
+  };
+};
+$('#btnImportFile').onclick=function(){
+  openDlg('Importar Trabalho para Slides',
+    '<div style="display:flex;flex-direction:column;gap:8px;">'+
+      '<button type="button" class="btn bl" id="dlgSlPick">📂 Escolher Arquivo (.pdf, .docx, .txt, .md, .html)</button>'+
+      '<label style="font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;">Ou cole o texto/capítulos abaixo:</label>'+
+      '<textarea id="dlgSlPaste" style="min-height:120px;background:var(--n850);border:1px solid var(--line);border-radius:6px;padding:8px;color:var(--txt);font-size:12px;" placeholder="# 1. Introdução\nTexto ou tópicos do capítulo...\n# 2. Metodologia\nEtapas da pesquisa..."></textarea>'+
+    '</div>',
+    '<button type="button" class="btn sm" data-x>Cancelar</button><button type="button" class="btn sm gr" id="dlgSlRun">Gerar Slides</button>'
+  );
+  $('#dlgSlPick').onclick=function(){$('#slImportFile').click();};
+  $('#dlgSlRun').onclick=function(){
+    var sl=buildSlidesFromRawText($('#dlgSlPaste').value,'Apresentação Importada');
+    if(!sl.length){toast('Cole texto ou tópicos para gerar slides.','warn');return;}
+    deck.slides=sl;curIdx=0;closeDlg();saveDeck();renderAll();
+    toast(sl.length+' slides gerados a partir do conteúdo!','ok');
+  };
+};
+$('#slImportFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var title=String(f.name||'').replace(/\.[^.]+$/,'');
+  var lower=String(f.name||'').toLowerCase();
+  if(lower.endsWith('.pdf')){
+    if(!window.AlfaPdfReader||typeof window.AlfaPdfReader.extractPdf!=='function'){
+      toast('Leitor de PDF indisponível neste navegador.','warn');this.value='';return;
+    }
+    toast('Lendo arquivo PDF localmente (0 tokens)...','info');
+    var pr=new FileReader();
+    pr.onload=function(){
+      window.AlfaPdfReader.extractPdf(pr.result).then(function(res){
+        var txt=res&&res.fullText?res.fullText:'';
+        var sl=txt?buildSlidesFromRawText(txt,title):[];
+        if(!sl.length){toast('O PDF não possui texto selecionável para gerar slides.','warn');return;}
+        deck.slides=sl;curIdx=0;closeDlg();saveDeck();renderAll();
+        toast(sl.length+' slides gerados do PDF '+f.name+'!','ok');
+      }).catch(function(err){
+        toast('Erro ao ler PDF: '+(err&&err.message?err.message:'arquivo inválido'),'warn');
+      });
+    };
+    pr.readAsArrayBuffer(f);
+  }else if(lower.endsWith('.docx')){
+    var br=new FileReader();
+    br.onload=function(){
+      readSlidesDocxXml(br.result).then(function(xml){
+        var sl=xml?buildSlidesFromRawText(xml,title):[];
+        if(!sl.length){toast('Não foi possível extrair tópicos do .docx.','warn');return;}
+        deck.slides=sl;curIdx=0;closeDlg();saveDeck();renderAll();
+        toast(sl.length+' slides gerados do arquivo '+f.name+'!','ok');
+      }).catch(function(){toast('Erro ao ler .docx.','warn');});
+    };
+    br.readAsArrayBuffer(f);
+  }else{
+    var rd=new FileReader();
+    rd.onload=function(){
+      var sl=buildSlidesFromRawText(rd.result,title);
+      if(!sl.length){toast('Nenhum texto encontrado no arquivo.','warn');return;}
+      deck.slides=sl;curIdx=0;closeDlg();saveDeck();renderAll();
+      toast(sl.length+' slides gerados do arquivo '+f.name+'!','ok');
+    };
+    rd.readAsText(f,'UTF-8');
+  }
+  this.value='';
+});
+
+$('#btnHelpSlides').onclick=function(){
+  var presetKeys=Object.keys(DECK_PRESETS);
+  var html=
+    '<div class="hlp-tabs">'+
+      '<button type="button" class="hlp-tab on" data-slh-tab="fluxo">📘 Fluxo &amp; Importação</button>'+
+      '<button type="button" class="hlp-tab" data-slh-tab="atalhos">⌨️ Atalhos &amp; Banca (F5)</button>'+
+      '<button type="button" class="hlp-tab" data-slh-tab="roteiros">🎯 Roteiros Prontos</button>'+
+    '</div>'+
+    '<div id="slhPaneFluxo" style="display:flex;flex-direction:column;gap:8px;">'+
+      '<div class="hlp-item"><b>✨ Novo &amp; 📂 Importar</b>Comece do zero, carregue o roteiro Defesa TCC (10 slides) ou importe arquivos .docx, .txt, .md e .html convertidos em slides automaticamente.</div>'+
+      '<div class="hlp-item"><b>🔗 Integrado ao Alfa vs 🔓 Uso Avulso</b>No modo Integrado, use "📥 TCC Alfa" para montar slides do sumário atual ou "⇄ Enviar → Alfa" para devolver o roteiro para o capítulo.</div>'+
+      '<div class="hlp-item"><b>📊 Puxar Planilha</b>Insira no slide ativo o último gráfico em 3x ou tabela ABNT gerada na Planilha Pro sem perder qualidade.</div>'+
+      '<div class="hlp-item"><b>💾 PPTX, 📄 PDF e 🌐 HTML</b>Exporte em PowerPoint editável (.pptx), PDF 16:9 ou apresentação HTML única portátil que roda offline.</div>'+
+    '</div>'+
+    '<div id="slhPaneAtalhos" style="display:none;flex-direction:column;gap:8px;">'+
+      '<div class="hlp-item"><b>F5 ou ▶ Apresentar</b>Abre o modo apresentação em tela cheia com cronômetro regressivo de banca e painel lateral com suas Notas do Apresentador.</div>'+
+      '<div class="hlp-item"><b>Setas ← / → ou Espaço (durante apresentação)</b>Avança e retrocede os slides suavemente; clique em N para mostrar/ocultar suas anotações.</div>'+
+      '<div class="hlp-item"><b>F11 / Esc</b>Ativa ou desativa o Modo Foco (botão verde no Hub SILA quando ativo) ou fecha janelas abertas.</div>'+
+    '</div>'+
+    '<div id="slhPaneRoteiros" style="display:none;flex-direction:column;gap:8px;">'+
+      '<span style="font-size:11.5px;color:var(--dim);">Carregue uma estrutura pronta com 1 clique (0 tokens):</span>'+
+      presetKeys.map(function(k){
+        var p=DECK_PRESETS[k];
+        return '<div class="hlp-item" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">'+
+          '<div><b>'+esc(p.name)+'</b><span>'+p.slides.length+' slide(s) estruturados</span></div>'+
+          '<button type="button" class="btn sm gr" data-slh-preset="'+esc(k)+'">▶ Carregar</button>'+
+        '</div>';
+      }).join('')+
+    '</div>';
+  openDlg('❓ Ajuda & Roteiros · Slides ABNT',html,'<button type="button" class="btn sm" data-x>Fechar</button>',true);
+  $$('[data-slh-tab]',$('#dlgB')).forEach(function(tb){
+    tb.onclick=function(){
+      var t=tb.getAttribute('data-slh-tab');
+      $$('[data-slh-tab]',$('#dlgB')).forEach(function(x){x.classList.toggle('on',x===tb);});
+      $('#slhPaneFluxo').style.display=t==='fluxo'?'flex':'none';
+      $('#slhPaneAtalhos').style.display=t==='atalhos'?'flex':'none';
+      $('#slhPaneRoteiros').style.display=t==='roteiros'?'flex':'none';
+    };
+  });
+  $$('[data-slh-preset]',$('#dlgB')).forEach(function(b){
+    b.onclick=function(){
+      var p=DECK_PRESETS[b.getAttribute('data-slh-preset')];if(!p)return;
+      deck={theme:deck.theme||'alfa-navy',footer:p.footer,slides:JSON.parse(JSON.stringify(p.slides))};
+      curIdx=0;closeDlg();saveDeck();renderAll();toast('Roteiro "'+p.name+'" carregado!','ok');
+    };
+  });
+};
+
+setMode(appMode,true);
+})();
+</script>
+</body>
+</html>

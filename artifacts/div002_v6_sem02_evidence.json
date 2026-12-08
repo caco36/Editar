@@ -1,0 +1,756 @@
+{
+  "schemaVersion": "div002-v6",
+  "metadados": {
+    "artifactPath": "artifacts/div002_v6_sem02_evidence.json",
+    "mode": "sem02",
+    "status": "passed",
+    "startedAt": "2026-10-30T01:33:03.146Z",
+    "finishedAt": "2026-10-30T01:33:51.564Z",
+    "realAiCallsTotal": 2,
+    "strictModelOnly": "gemini-3-flash-preview",
+    "maxProviderAttemptsBudget": 4,
+    "backendRequestsTotal": 2,
+    "providerAttemptsTotal": 2,
+    "providerAttemptsBreakdown": {
+      "success": 2,
+      "emptyResponse": 0,
+      "error": 0
+    },
+    "blockedRequestsDueToBudget": 0,
+    "error": null
+  },
+  "etapas": [
+    {
+      "stage": "SEM-02",
+      "status": "passed",
+      "startedAt": "2026-10-30T01:33:03.148Z",
+      "finishedAt": "2026-10-30T01:33:51.564Z",
+      "metadados": {
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "backendRequestsStage": 2,
+        "providerAttemptsStage": 2,
+        "opcoesFinais": [
+          {
+            "id": "OPT-01",
+            "titulo": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+            "descricaoVariacao": "Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.",
+            "enfoqueVariacao": "Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.",
+            "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+            "objetivoGeral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+            "objetivosEspecificos": [
+              "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+              "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+              "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-02",
+            "titulo": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+            "descricaoVariacao": "Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.",
+            "enfoqueVariacao": "Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.",
+            "problema": "Quais estratégias de mediação são indicadas pela literatura para lidar com dificuldades de leitura?",
+            "objetivoGeral": "Sistematizar estratégias pedagógicas de mediação voltadas ao ensino da leitura na alfabetização.",
+            "objetivosEspecificos": [
+              "Caracterizar o processo de aquisição da leitura nos anos iniciais",
+              "Levantar métodos de mediação da leitura presentes na literatura científica",
+              "Relacionar estratégias didáticas ao suporte necessário para superar entraves de leitura"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-03",
+            "titulo": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+            "descricaoVariacao": "Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.",
+            "enfoqueVariacao": "Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.",
+            "problema": "De que forma as diretrizes da BNCC orientam a mediação docente para superar entraves na leitura?",
+            "objetivoGeral": "Investigar a mediação docente na alfabetização à luz das competências de leitura da BNCC.",
+            "objetivosEspecificos": [
+              "Expor os marcos da BNCC para a alfabetização nos anos iniciais",
+              "Analisar o conceito de mediação proposto no documento curricular nacional",
+              "Discutir a aplicação das diretrizes frente às dificuldades de leitura dos estudantes"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-04",
+            "titulo": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+            "descricaoVariacao": "Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.",
+            "enfoqueVariacao": "Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.",
+            "problema": "Como a mediação voltada ao letramento contribui para o desenvolvimento da leitura na escola pública?",
+            "objetivoGeral": "Compreender a importância da mediação docente no processo de letramento e alfabetização inicial.",
+            "objetivosEspecificos": [
+              "Diferenciar alfabetização e letramento na perspectiva teórica contemporânea",
+              "Descrever a mediação docente em contextos de letramento social",
+              "Avaliar o impacto dessas práticas na superação de dificuldades de leitura"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-05",
+            "titulo": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+            "descricaoVariacao": "Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.",
+            "enfoqueVariacao": "Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.",
+            "problema": "Qual a relação entre a formação docente e a eficácia da mediação frente às dificuldades de leitura?",
+            "objetivoGeral": "Discutir a influência da formação docente nas práticas de mediação da leitura nos anos iniciais.",
+            "objetivosEspecificos": [
+              "Revisar a literatura sobre formação docente para a alfabetização",
+              "Analisar os saberes necessários para a mediação efetiva da leitura",
+              "Refletir sobre os desafios formativos para lidar com dificuldades escolares de leitura"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-06",
+            "titulo": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+            "descricaoVariacao": "Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.",
+            "enfoqueVariacao": "Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.",
+            "problema": "De que modo o uso da literatura infantil auxilia a mediação docente na alfabetização pública?",
+            "objetivoGeral": "Analisar o papel da literatura infantil como ferramenta de mediação docente na alfabetização.",
+            "objetivosEspecificos": [
+              "Apresentar a função da literatura no desenvolvimento da leitura inicial",
+              "Identificar formas de mediação docente com textos literários na escola pública",
+              "Verificar como a literatura ajuda a superar dificuldades de compreensão leitora"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-07",
+            "titulo": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+            "descricaoVariacao": "Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.",
+            "enfoqueVariacao": "Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.",
+            "problema": "Como a literatura pedagógica caracteriza a mediação docente para alunos com dificuldades de leitura?",
+            "objetivoGeral": "Investigar práticas de mediação docente voltadas a estudantes com dificuldades de aprendizagem na leitura.",
+            "objetivosEspecificos": [
+              "Classificar as principais dificuldades de leitura na fase de alfabetização",
+              "Descrever intervenções mediadoras sugeridas por especialistas na literatura",
+              "Discutir o papel do professor na inclusão de alunos com atraso na leitura"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-08",
+            "titulo": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+            "descricaoVariacao": "Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.",
+            "enfoqueVariacao": "Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.",
+            "problema": "Como a avaliação diagnóstica subsidia a mediação docente no enfrentamento de dificuldades de leitura?",
+            "objetivoGeral": "Analisar a articulação entre avaliação e mediação docente no processo de alfabetização.",
+            "objetivosEspecificos": [
+              "Estudar o conceito de avaliação mediadora no contexto da alfabetização",
+              "Relacionar o diagnóstico de leitura ao planejamento da mediação docente",
+              "Propor reflexões sobre o acompanhamento contínuo do aluno com dificuldade de leitura"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-09",
+            "titulo": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+            "descricaoVariacao": "Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.",
+            "enfoqueVariacao": "Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.",
+            "problema": "Como a mediação docente com recursos tecnológicos pode auxiliar no ensino da leitura inicial?",
+            "objetivoGeral": "Explorar o potencial da mediação docente mediada por tecnologias na alfabetização.",
+            "objetivosEspecificos": [
+              "Identificar recursos digitais aplicáveis ao ensino da leitura na alfabetização",
+              "Analisar a postura do professor mediador no ambiente digital de aprendizagem",
+              "Discutir os limites e possibilidades das tecnologias na superação de dificuldades"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          },
+          {
+            "id": "OPT-10",
+            "titulo": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+            "descricaoVariacao": "Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.",
+            "enfoqueVariacao": "Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.",
+            "problema": "Quais as implicações da PNA para as práticas de mediação docente da leitura na escola pública?",
+            "objetivoGeral": "Analisar as diretrizes da Política Nacional de Alfabetização (PNA) sobre a mediação da leitura.",
+            "objetivosEspecificos": [
+              "Descrever os pilares da PNA para o ensino da leitura nos anos iniciais",
+              "Confrontar a proposta da PNA com as teorias clássicas de mediação docente",
+              "Refletir sobre a aplicação dessas diretrizes no contexto da escola pública brasileira"
+            ],
+            "originBaseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+            "originThemesFingerprint": "tfp3:32f6196e:{\"v\":\"div002-v6\",\"effectiveCourse\":\"Pedagogia\",\"base\":{\"contextoAcademico\":\"Pedagogia\",\"nivelETipo\":\"TCC de Graduação (Revisão Bibliográfica)\",\"temaDelimitado\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"problemaPesquisa\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"objetivoGeral\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"objetivosEspecificos\":[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"],\"condicoesRestricoes\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"pendenciasVerificacao\":\"Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES.\"},\"records\":[{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]}",
+            "preservaElementosOriginais": false
+          }
+        ],
+        "approvedDetails": [
+          {
+            "slotFinal": 1,
+            "optionId": "OPT-01",
+            "candidateId": 0,
+            "phase": "initial_semantic",
+            "titulo": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+            "tituloAuditado": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+            "descricaoVariacao": "Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.",
+            "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+            "objetivoGeral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+            "objetivosEspecificos": [
+              "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+              "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+              "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A proposta apresenta vínculo legítimo com o Tema-E, respeita a restrição de pesquisa estritamente bibliográfica e mantém coerência interna entre o título, o problema e os objetivos propostos.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 2,
+            "optionId": "OPT-02",
+            "candidateId": 1,
+            "phase": "initial_semantic",
+            "titulo": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+            "tituloAuditado": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+            "descricaoVariacao": "Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.",
+            "problema": "Quais estratégias de mediação são indicadas pela literatura para lidar com dificuldades de leitura?",
+            "objetivoGeral": "Sistematizar estratégias pedagógicas de mediação voltadas ao ensino da leitura na alfabetização.",
+            "objetivosEspecificos": [
+              "Caracterizar o processo de aquisição da leitura nos anos iniciais",
+              "Levantar métodos de mediação da leitura presentes na literatura científica",
+              "Relacionar estratégias didáticas ao suporte necessário para superar entraves de leitura"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A opção foca na sistematização de estratégias via literatura científica, atendendo integralmente às restrições do aluno e apresentando objetivos que operacionalizam o tema com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 3,
+            "optionId": "OPT-03",
+            "candidateId": 2,
+            "phase": "initial_semantic",
+            "titulo": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+            "tituloAuditado": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+            "descricaoVariacao": "Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.",
+            "problema": "De que forma as diretrizes da BNCC orientam a mediação docente para superar entraves na leitura?",
+            "objetivoGeral": "Investigar a mediação docente na alfabetização à luz das competências de leitura da BNCC.",
+            "objetivosEspecificos": [
+              "Expor os marcos da BNCC para a alfabetização nos anos iniciais",
+              "Analisar o conceito de mediação proposto no documento curricular nacional",
+              "Discutir a aplicação das diretrizes frente às dificuldades de leitura dos estudantes"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "O recorte sobre a BNCC é pertinente ao curso de Pedagogia, mantém a natureza bibliográfica da pesquisa e apresenta estrutura metodológica coerente com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 4,
+            "optionId": "OPT-04",
+            "candidateId": 3,
+            "phase": "initial_semantic",
+            "titulo": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+            "tituloAuditado": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+            "descricaoVariacao": "Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.",
+            "problema": "Como a mediação voltada ao letramento contribui para o desenvolvimento da leitura na escola pública?",
+            "objetivoGeral": "Compreender a importância da mediação docente no processo de letramento e alfabetização inicial.",
+            "objetivosEspecificos": [
+              "Diferenciar alfabetização e letramento na perspectiva teórica contemporânea",
+              "Descrever a mediação docente em contextos de letramento social",
+              "Avaliar o impacto dessas práticas na superação de dificuldades de leitura"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A variação para a perspectiva do letramento é útil e coerente, respeita a vedação de pesquisa de campo e alinha problema e objetivos de forma lógica com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 5,
+            "optionId": "OPT-05",
+            "candidateId": 4,
+            "phase": "initial_semantic",
+            "titulo": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+            "tituloAuditado": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+            "descricaoVariacao": "Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.",
+            "problema": "Qual a relação entre a formação docente e a eficácia da mediação frente às dificuldades de leitura?",
+            "objetivoGeral": "Discutir a influência da formação docente nas práticas de mediação da leitura nos anos iniciais.",
+            "objetivosEspecificos": [
+              "Revisar a literatura sobre formação docente para a alfabetização",
+              "Analisar os saberes necessários para a mediação efetiva da leitura",
+              "Refletir sobre os desafios formativos para lidar com dificuldades escolares de leitura"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "O enfoque em formação docente é compatível com o Tema-E, propõe revisão de literatura sem prever coleta de dados empíricos e mantém clareza redacional com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 6,
+            "optionId": "OPT-06",
+            "candidateId": 5,
+            "phase": "initial_semantic",
+            "titulo": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+            "tituloAuditado": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+            "descricaoVariacao": "Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.",
+            "problema": "De que modo o uso da literatura infantil auxilia a mediação docente na alfabetização pública?",
+            "objetivoGeral": "Analisar o papel da literatura infantil como ferramenta de mediação docente na alfabetização.",
+            "objetivosEspecificos": [
+              "Apresentar a função da literatura no desenvolvimento da leitura inicial",
+              "Identificar formas de mediação docente com textos literários na escola pública",
+              "Verificar como a literatura ajuda a superar dificuldades de compreensão leitora"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A utilização da literatura infantil como recurso de mediação é um recorte válido, a proposta é estritamente bibliográfica e o conjunto metodológico é coeso com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 7,
+            "optionId": "OPT-07",
+            "candidateId": 6,
+            "phase": "initial_semantic",
+            "titulo": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+            "tituloAuditado": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+            "descricaoVariacao": "Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.",
+            "problema": "Como a literatura pedagógica caracteriza a mediação docente para alunos com dificuldades de leitura?",
+            "objetivoGeral": "Investigar práticas de mediação docente voltadas a estudantes com dificuldades de aprendizagem na leitura.",
+            "objetivosEspecificos": [
+              "Classificar as principais dificuldades de leitura na fase de alfabetização",
+              "Descrever intervenções mediadoras sugeridas por especialistas na literatura",
+              "Discutir o papel do professor na inclusão de alunos com atraso na leitura"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A proposta foca em dificuldades de aprendizagem sob a ótica da literatura pedagógica, respeitando as restrições metodológicas e mantendo a clareza com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 8,
+            "optionId": "OPT-08",
+            "candidateId": 7,
+            "phase": "initial_semantic",
+            "titulo": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+            "tituloAuditado": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+            "descricaoVariacao": "Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.",
+            "problema": "Como a avaliação diagnóstica subsidia a mediação docente no enfrentamento de dificuldades de leitura?",
+            "objetivoGeral": "Analisar a articulação entre avaliação e mediação docente no processo de alfabetização.",
+            "objetivosEspecificos": [
+              "Estudar o conceito de avaliação mediadora no contexto da alfabetização",
+              "Relacionar o diagnóstico de leitura ao planejamento da mediação docente",
+              "Propor reflexões sobre o acompanhamento contínuo do aluno com dificuldade de leitura"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "O tema da avaliação mediadora é relevante e a proposta mantém-se no plano da análise teórica e bibliográfica, com plena coerência interna e título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 9,
+            "optionId": "OPT-09",
+            "candidateId": 8,
+            "phase": "initial_semantic",
+            "titulo": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+            "tituloAuditado": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+            "descricaoVariacao": "Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.",
+            "problema": "Como a mediação docente com recursos tecnológicos pode auxiliar no ensino da leitura inicial?",
+            "objetivoGeral": "Explorar o potencial da mediação docente mediada por tecnologias na alfabetização.",
+            "objetivosEspecificos": [
+              "Identificar recursos digitais aplicáveis ao ensino da leitura na alfabetização",
+              "Analisar a postura do professor mediador no ambiente digital de aprendizagem",
+              "Discutir os limites e possibilidades das tecnologias na superação de dificuldades"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A abordagem sobre tecnologias é compatível com a pesquisa bibliográfica solicitada, sem prever intervenção, e mantém o vínculo temático com título de extensão adequada.",
+            "origin": "model"
+          },
+          {
+            "slotFinal": 10,
+            "optionId": "OPT-10",
+            "candidateId": 9,
+            "phase": "initial_semantic",
+            "titulo": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+            "tituloAuditado": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+            "descricaoVariacao": "Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.",
+            "problema": "Quais as implicações da PNA para as práticas de mediação docente da leitura na escola pública?",
+            "objetivoGeral": "Analisar as diretrizes da Política Nacional de Alfabetização (PNA) sobre a mediação da leitura.",
+            "objetivosEspecificos": [
+              "Descrever os pilares da PNA para o ensino da leitura nos anos iniciais",
+              "Confrontar a proposta da PNA com as teorias clássicas de mediação docente",
+              "Refletir sobre a aplicação dessas diretrizes no contexto da escola pública brasileira"
+            ],
+            "preservaElementosOriginais": false,
+            "motivo": "A análise das diretrizes da PNA é pertinente ao contexto acadêmico, respeita a natureza bibliográfica do trabalho e possui estrutura lógica com título de extensão adequada.",
+            "origin": "model"
+          }
+        ],
+        "rejectedDetails": [],
+        "totalAiCalls": 2,
+        "approvedCount": 10,
+        "rejectedCount": 0
+      },
+      "error": null
+    }
+  ],
+  "registrosChamadas": [
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Orientador Metodológico Acadêmico do Editor Alfa.\nA orientadora EDITHE consolidou e o aluno CONFIRMOU o seguinte conjunto inicial de pesquisa (**Tema-E**):\n\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n- Registros Confirmados da Jornada: [{\"item\":\"Contexto acadêmico\",\"textoOriginal\":\"Pedagogia\",\"propostaEdithe\":\"Pedagogia\",\"confirmadoAluno\":\"Pedagogia\",\"proposta\":\"Pedagogia\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Tema delimitado\",\"textoOriginal\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"propostaEdithe\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"confirmadoAluno\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"proposta\":\"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Problema de pesquisa\",\"textoOriginal\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"propostaEdithe\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"confirmadoAluno\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"proposta\":\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivo geral\",\"textoOriginal\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"propostaEdithe\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"confirmadoAluno\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"proposta\":\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Objetivos específicos\",\"textoOriginal\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"propostaEdithe\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"confirmadoAluno\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"proposta\":\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais; Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização; Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\",\"situacao\":\"Confirmado pelo aluno\"},{\"item\":\"Condições e restrições\",\"textoOriginal\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"propostaEdithe\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"confirmadoAluno\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"proposta\":\"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\",\"situacao\":\"Confirmado pelo aluno\"}]\n\nTAREFA ESTRITA:\nDesenvolva EXATAMENTE 10 opções de pesquisa distintas e úteis ao aluno a partir do Tema-E acima.\n\nREGRAS METODOLÓGICAS OBRIGATÓRIAS:\n1. DERIVAÇÃO A PARTIR DO TEMA-E COM VARIAÇÕES ÚTEIS DE ENFOQUE:\n   - As 10 opções devem partir do Tema-E e oferecer alternativas reais e úteis de enfoque ao aluno (ex.: recorte analítico direto do Tema-E, foco nos desafios/entraves diagnósticos, foco nas estratégias/práticas de intervenção teórica, foco em diretrizes normativas/curriculares ou institucionais aplicáveis, foco na formação/atuação profissional, articulação conceitual específica dentro do campo, etc., sempre respeitando o curso \"Pedagogia\").\n   - NÃO é exigido que todas as opções repitam literalmente os mesmos termos ou delimitadores do Tema-E; cada opção será avaliada pela compatibilidade com o contexto acadêmico, respeito às restrições do aluno e coerência interna como proposta de pesquisa.\n2. COERÊNCIA ENTRE TÍTULO, PROBLEMA E OBJETIVOS EM CADA OPÇÃO:\n   - Ajuste \"problema\", \"objetivoGeral\" e \"objetivosEspecificos\" sempre que a variação de enfoque da opção exigir, garantindo alinhamento rigoroso entre o título e os elementos metodológicos daquela opção.\n   - NÃO force mudanças artificiais quando o problema ou os objetivos originais do Tema-E continuarem genuinamente adequados a uma opção (ex.: uma opção que sistematize diretamente o recorte nuclear do Tema-E pode preservar os elementos originais se permanecerem coerentes).\n   - Em cada opção, forneça entre 3 e 4 \"objetivosEspecificos\" ordenados logicamente (verbos no infinitivo) que operacionalizem o \"objetivoGeral\" e respondam ao \"problema\" daquela opção.\n3. RESPEITO ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - Respeite integralmente o Tipo/Nível do Trabalho e as Condições e Restrições confirmadas pelo aluno (ex.: se a pesquisa for bibliográfica/documental sem campo, nenhuma opção pode propor entrevistas, questionários, observação presencial ou estudo de caso empírico; deixe explícito com naturalidade que a análise utiliza a literatura/produção científica ou documental para estudar o fenômeno, sem adjetivar artificialmente a prática estudada como \"bibliográfica\").\n4. VEDAÇÃO DE FALSAS ALTERNATIVAS POR TROCA DE ORDEM DE PALAVRAS:\n   - NÃO apresente simples trocas superficiais na ordem das mesmas palavras no título como se fossem pesquisas diferentes. Cada uma das 10 opções deve apresentar construção e enfoque próprios e distinguíveis.\n\nREGRAS FORMAIS OBRIGATÓRIAS PARA O CAMPO \"titulo\" DE CADA OPÇÃO:\n1. Formato obrigatório com dois-pontos: \"TÍTULO PRINCIPAL: subtítulo delimitado\".\n2. Tudo ANTES dos dois-pontos (:) DEVE estar em LETRAS MAIÚSCULAS.\n3. Após os dois-pontos (:), use letras minúsculas para palavras comuns, PRESERVANDO maiúsculas em siglas (ex.: BNCC, SUS, LGPD) e nomes próprios (ex.: Brasil).\n4. Comprimento total estrito (contando letras, espaços e pontuação) entre 34 e 84 caracteres — sem cortes telegráficos nem preenchimentos genéricos artificiais.\n5. Em \"descricaoVariacao\", explique de forma clara e objetiva (1 a 2 frases) qual enfoque esta opção adota a partir do Tema-E e como problema/objetivos se articulam a ele.\n",
+          "config": {
+            "temperature": 0.4,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "titulo": {
+                    "type": "STRING",
+                    "description": "TÍTULO EM MAIÚSCULO: subtítulo com siglas/nomes próprios preservados (estritamente de 34 a 84 caracteres)"
+                  },
+                  "descricaoVariacao": {
+                    "type": "STRING",
+                    "description": "Descrição clara (1 a 2 frases) do enfoque adotado nesta opção a partir do Tema-E"
+                  },
+                  "problema": {
+                    "type": "STRING",
+                    "description": "Pergunta/problema de pesquisa coerente com o enfoque desta opção"
+                  },
+                  "objetivoGeral": {
+                    "type": "STRING",
+                    "description": "Objetivo geral iniciado com verbo no infinitivo, coerente com o título e o problema desta opção"
+                  },
+                  "objetivosEspecificos": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Lista ordenada de objetivos específicos (verbos no infinitivo) coerentes com o objetivo geral e o problema desta opção"
+                  }
+                },
+                "required": [
+                  "titulo",
+                  "descricaoVariacao",
+                  "problema",
+                  "objetivoGeral",
+                  "objetivosEspecificos"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[\n  {\n    \"titulo\": \"MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública\",\n    \"descricaoVariacao\": \"Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.\",\n    \"problema\": \"Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?\",\n    \"objetivoGeral\": \"Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Definir os conceitos de mediação e alfabetização na perspectiva pedagógica\",\n      \"Identificar dificuldades de leitura recorrentes no contexto da escola pública\",\n      \"Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora\"\n    ]\n  },\n  {\n    \"titulo\": \"ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.\",\n    \"problema\": \"Quais estratégias de mediação são indicadas pela literatura para lidar com dificuldades de leitura?\",\n    \"objetivoGeral\": \"Sistematizar estratégias pedagógicas de mediação voltadas ao ensino da leitura na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Caracterizar o processo de aquisição da leitura nos anos iniciais\",\n      \"Levantar métodos de mediação da leitura presentes na literatura científica\",\n      \"Relacionar estratégias didáticas ao suporte necessário para superar entraves de leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura\",\n    \"descricaoVariacao\": \"Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.\",\n    \"problema\": \"De que forma as diretrizes da BNCC orientam a mediação docente para superar entraves na leitura?\",\n    \"objetivoGeral\": \"Investigar a mediação docente na alfabetização à luz das competências de leitura da BNCC.\",\n    \"objetivosEspecificos\": [\n      \"Expor os marcos da BNCC para a alfabetização nos anos iniciais\",\n      \"Analisar o conceito de mediação proposto no documento curricular nacional\",\n      \"Discutir a aplicação das diretrizes frente às dificuldades de leitura dos estudantes\"\n    ]\n  },\n  {\n    \"titulo\": \"LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial\",\n    \"descricaoVariacao\": \"Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.\",\n    \"problema\": \"Como a mediação voltada ao letramento contribui para o desenvolvimento da leitura na escola pública?\",\n    \"objetivoGeral\": \"Compreender a importância da mediação docente no processo de letramento e alfabetização inicial.\",\n    \"objetivosEspecificos\": [\n      \"Diferenciar alfabetização e letramento na perspectiva teórica contemporânea\",\n      \"Descrever a mediação docente em contextos de letramento social\",\n      \"Avaliar o impacto dessas práticas na superação de dificuldades de leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização\",\n    \"descricaoVariacao\": \"Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.\",\n    \"problema\": \"Qual a relação entre a formação docente e a eficácia da mediação frente às dificuldades de leitura?\",\n    \"objetivoGeral\": \"Discutir a influência da formação docente nas práticas de mediação da leitura nos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Revisar a literatura sobre formação docente para a alfabetização\",\n      \"Analisar os saberes necessários para a mediação efetiva da leitura\",\n      \"Refletir sobre os desafios formativos para lidar com dificuldades escolares de leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial\",\n    \"descricaoVariacao\": \"Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.\",\n    \"problema\": \"De que modo o uso da literatura infantil auxilia a mediação docente na alfabetização pública?\",\n    \"objetivoGeral\": \"Analisar o papel da literatura infantil como ferramenta de mediação docente na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar a função da literatura no desenvolvimento da leitura inicial\",\n      \"Identificar formas de mediação docente com textos literários na escola pública\",\n      \"Verificar como a literatura ajuda a superar dificuldades de compreensão leitora\"\n    ]\n  },\n  {\n    \"titulo\": \"DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública\",\n    \"descricaoVariacao\": \"Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.\",\n    \"problema\": \"Como a literatura pedagógica caracteriza a mediação docente para alunos com dificuldades de leitura?\",\n    \"objetivoGeral\": \"Investigar práticas de mediação docente voltadas a estudantes com dificuldades de aprendizagem na leitura.\",\n    \"objetivosEspecificos\": [\n      \"Classificar as principais dificuldades de leitura na fase de alfabetização\",\n      \"Descrever intervenções mediadoras sugeridas por especialistas na literatura\",\n      \"Discutir o papel do professor na inclusão de alunos com atraso na leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.\",\n    \"problema\": \"Como a avaliação diagnóstica subsidia a mediação docente no enfrentamento de dificuldades de leitura?\",\n    \"objetivoGeral\": \"Analisar a articulação entre avaliação e mediação docente no processo de alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Estudar o conceito de avaliação mediadora no contexto da alfabetização\",\n      \"Relacionar o diagnóstico de leitura ao planejamento da mediação docente\",\n      \"Propor reflexões sobre o acompanhamento contínuo do aluno com dificuldade de leitura\"\n    ]\n  },\n  {\n    \"titulo\": \"TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura\",\n    \"descricaoVariacao\": \"Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.\",\n    \"problema\": \"Como a mediação docente com recursos tecnológicos pode auxiliar no ensino da leitura inicial?\",\n    \"objetivoGeral\": \"Explorar o potencial da mediação docente mediada por tecnologias na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Identificar recursos digitais aplicáveis ao ensino da leitura na alfabetização\",\n      \"Analisar a postura do professor mediador no ambiente digital de aprendizagem\",\n      \"Discutir os limites e possibilidades das tecnologias na superação de dificuldades\"\n    ]\n  },\n  {\n    \"titulo\": \"POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública\",\n    \"descricaoVariacao\": \"Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.\",\n    \"problema\": \"Quais as implicações da PNA para as práticas de mediação docente da leitura na escola pública?\",\n    \"objetivoGeral\": \"Analisar as diretrizes da Política Nacional de Alfabetização (PNA) sobre a mediação da leitura.\",\n    \"objetivosEspecificos\": [\n      \"Descrever os pilares da PNA para o ensino da leitura nos anos iniciais\",\n      \"Confrontar a proposta da PNA com as teorias clássicas de mediação docente\",\n      \"Refletir sobre a aplicação dessas diretrizes no contexto da escola pública brasileira\"\n    ]\n  }\n]",
+      "resultadoProcessado": [
+        {
+          "titulo": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+          "descricaoVariacao": "Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.",
+          "problema": "Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?",
+          "objetivoGeral": "Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.",
+          "objetivosEspecificos": [
+            "Definir os conceitos de mediação e alfabetização na perspectiva pedagógica",
+            "Identificar dificuldades de leitura recorrentes no contexto da escola pública",
+            "Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora"
+          ]
+        },
+        {
+          "titulo": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+          "descricaoVariacao": "Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.",
+          "problema": "Quais estratégias de mediação são indicadas pela literatura para lidar com dificuldades de leitura?",
+          "objetivoGeral": "Sistematizar estratégias pedagógicas de mediação voltadas ao ensino da leitura na alfabetização.",
+          "objetivosEspecificos": [
+            "Caracterizar o processo de aquisição da leitura nos anos iniciais",
+            "Levantar métodos de mediação da leitura presentes na literatura científica",
+            "Relacionar estratégias didáticas ao suporte necessário para superar entraves de leitura"
+          ]
+        },
+        {
+          "titulo": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+          "descricaoVariacao": "Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.",
+          "problema": "De que forma as diretrizes da BNCC orientam a mediação docente para superar entraves na leitura?",
+          "objetivoGeral": "Investigar a mediação docente na alfabetização à luz das competências de leitura da BNCC.",
+          "objetivosEspecificos": [
+            "Expor os marcos da BNCC para a alfabetização nos anos iniciais",
+            "Analisar o conceito de mediação proposto no documento curricular nacional",
+            "Discutir a aplicação das diretrizes frente às dificuldades de leitura dos estudantes"
+          ]
+        },
+        {
+          "titulo": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+          "descricaoVariacao": "Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.",
+          "problema": "Como a mediação voltada ao letramento contribui para o desenvolvimento da leitura na escola pública?",
+          "objetivoGeral": "Compreender a importância da mediação docente no processo de letramento e alfabetização inicial.",
+          "objetivosEspecificos": [
+            "Diferenciar alfabetização e letramento na perspectiva teórica contemporânea",
+            "Descrever a mediação docente em contextos de letramento social",
+            "Avaliar o impacto dessas práticas na superação de dificuldades de leitura"
+          ]
+        },
+        {
+          "titulo": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+          "descricaoVariacao": "Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.",
+          "problema": "Qual a relação entre a formação docente e a eficácia da mediação frente às dificuldades de leitura?",
+          "objetivoGeral": "Discutir a influência da formação docente nas práticas de mediação da leitura nos anos iniciais.",
+          "objetivosEspecificos": [
+            "Revisar a literatura sobre formação docente para a alfabetização",
+            "Analisar os saberes necessários para a mediação efetiva da leitura",
+            "Refletir sobre os desafios formativos para lidar com dificuldades escolares de leitura"
+          ]
+        },
+        {
+          "titulo": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+          "descricaoVariacao": "Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.",
+          "problema": "De que modo o uso da literatura infantil auxilia a mediação docente na alfabetização pública?",
+          "objetivoGeral": "Analisar o papel da literatura infantil como ferramenta de mediação docente na alfabetização.",
+          "objetivosEspecificos": [
+            "Apresentar a função da literatura no desenvolvimento da leitura inicial",
+            "Identificar formas de mediação docente com textos literários na escola pública",
+            "Verificar como a literatura ajuda a superar dificuldades de compreensão leitora"
+          ]
+        },
+        {
+          "titulo": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+          "descricaoVariacao": "Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.",
+          "problema": "Como a literatura pedagógica caracteriza a mediação docente para alunos com dificuldades de leitura?",
+          "objetivoGeral": "Investigar práticas de mediação docente voltadas a estudantes com dificuldades de aprendizagem na leitura.",
+          "objetivosEspecificos": [
+            "Classificar as principais dificuldades de leitura na fase de alfabetização",
+            "Descrever intervenções mediadoras sugeridas por especialistas na literatura",
+            "Discutir o papel do professor na inclusão de alunos com atraso na leitura"
+          ]
+        },
+        {
+          "titulo": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+          "descricaoVariacao": "Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.",
+          "problema": "Como a avaliação diagnóstica subsidia a mediação docente no enfrentamento de dificuldades de leitura?",
+          "objetivoGeral": "Analisar a articulação entre avaliação e mediação docente no processo de alfabetização.",
+          "objetivosEspecificos": [
+            "Estudar o conceito de avaliação mediadora no contexto da alfabetização",
+            "Relacionar o diagnóstico de leitura ao planejamento da mediação docente",
+            "Propor reflexões sobre o acompanhamento contínuo do aluno com dificuldade de leitura"
+          ]
+        },
+        {
+          "titulo": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+          "descricaoVariacao": "Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.",
+          "problema": "Como a mediação docente com recursos tecnológicos pode auxiliar no ensino da leitura inicial?",
+          "objetivoGeral": "Explorar o potencial da mediação docente mediada por tecnologias na alfabetização.",
+          "objetivosEspecificos": [
+            "Identificar recursos digitais aplicáveis ao ensino da leitura na alfabetização",
+            "Analisar a postura do professor mediador no ambiente digital de aprendizagem",
+            "Discutir os limites e possibilidades das tecnologias na superação de dificuldades"
+          ]
+        },
+        {
+          "titulo": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+          "descricaoVariacao": "Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.",
+          "problema": "Quais as implicações da PNA para as práticas de mediação docente da leitura na escola pública?",
+          "objetivoGeral": "Analisar as diretrizes da Política Nacional de Alfabetização (PNA) sobre a mediação da leitura.",
+          "objetivosEspecificos": [
+            "Descrever os pilares da PNA para o ensino da leitura nos anos iniciais",
+            "Confrontar a proposta da PNA com as teorias clássicas de mediação docente",
+            "Refletir sobre a aplicação dessas diretrizes no contexto da escola pública brasileira"
+          ]
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 1,
+        "step": "generate_initial",
+        "timestamp": "2026-10-30T01:33:03.176Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 18828,
+          "finishReason": "STOP"
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "course": "Pedagogia",
+        "baseFingerprint": "fp1:67941cdb:[\"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\",\"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\",[\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]]",
+        "baseSnapshot": {
+          "contextoAcademico": "Pedagogia",
+          "nivelETipo": "TCC de Graduação (Revisão Bibliográfica)",
+          "temaDelimitado": "Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais",
+          "problemaPesquisa": "De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?",
+          "objetivoGeral": "Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.",
+          "objetivosEspecificos": [
+            "Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais",
+            "Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização",
+            "Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais"
+          ],
+          "condicoesRestricoes": "Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.",
+          "pendenciasVerificacao": "Disponibilidade de referências recentes nas bases SciELO e Portal de Periódicos CAPES."
+        },
+        "request": {
+          "model": "gemini-3-flash-preview",
+          "contents": "\nAtue como Auditor Metodológico de Opções de Pesquisa do Editor Alfa.\nSua função é avaliar cada OPÇÃO DE PESQUISA candidata desenvolvida a partir do TEMA-E consolidado pela orientadora EDITHE e confirmado pelo aluno.\n\nORIGEM PRESERVADA (TEMA-E E CONDIÇÕES CONFIRMADAS PELO ALUNO):\n- Curso / Contexto Acadêmico: \"Pedagogia\"\n- Tipo e Nível do Trabalho: \"TCC de Graduação (Revisão Bibliográfica)\"\n- Tema-E (Base Original): \"Práticas de mediação docente frente às dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais\"\n- Problema de Pesquisa Original (Tema-E): \"De que modo as práticas de mediação docente contribuem para superar dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais?\"\n- Objetivo Geral Original (Tema-E): \"Analisar como as práticas de mediação docente contribuem para a superação das dificuldades de leitura na alfabetização em escolas públicas dos anos iniciais.\"\n- Objetivos Específicos Originais (Tema-E): [\"Apresentar os referenciais teóricos sobre alfabetização e mediação docente da leitura nos anos iniciais\",\"Identificar as principais dificuldades de leitura enfrentadas por estudantes de escolas públicas na fase de alfabetização\",\"Sistematizar estratégias pedagógicas de mediação docente descritas na literatura científica para os anos iniciais\"]\n- Condições e Restrições Confirmadas pelo Aluno: \"Pesquisa estritamente bibliográfica baseada em artigos científicos e livros, sem pesquisa de campo nem aplicação de entrevistas.\"\n\nOPÇÕES DE PESQUISA CANDIDATAS PARA AUDITORIA:\n[\n  {\n    \"id\": 0,\n    \"titulo\": \"MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública\",\n    \"descricaoVariacao\": \"Foca na relação direta entre a ação intencional do professor e a mitigação de barreiras de leitura no ensino público.\",\n    \"problema\": \"Como a mediação docente pode auxiliar na superação de dificuldades de leitura em escolas públicas?\",\n    \"objetivoGeral\": \"Analisar o papel da mediação docente na superação de dificuldades de leitura nos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Definir os conceitos de mediação e alfabetização na perspectiva pedagógica\",\n      \"Identificar dificuldades de leitura recorrentes no contexto da escola pública\",\n      \"Discutir práticas mediadoras eficazes para o desenvolvimento da autonomia leitora\"\n    ]\n  },\n  {\n    \"id\": 1,\n    \"titulo\": \"ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Concentra-se na sistematização de métodos e técnicas de ensino descritos na literatura para mediar a leitura.\",\n    \"problema\": \"Quais estratégias de mediação são indicadas pela literatura para lidar com dificuldades de leitura?\",\n    \"objetivoGeral\": \"Sistematizar estratégias pedagógicas de mediação voltadas ao ensino da leitura na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Caracterizar o processo de aquisição da leitura nos anos iniciais\",\n      \"Levantar métodos de mediação da leitura presentes na literatura científica\",\n      \"Relacionar estratégias didáticas ao suporte necessário para superar entraves de leitura\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"titulo\": \"ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura\",\n    \"descricaoVariacao\": \"Analisa as práticas de mediação sob a perspectiva das diretrizes normativas da BNCC para os anos iniciais.\",\n    \"problema\": \"De que forma as diretrizes da BNCC orientam a mediação docente para superar entraves na leitura?\",\n    \"objetivoGeral\": \"Investigar a mediação docente na alfabetização à luz das competências de leitura da BNCC.\",\n    \"objetivosEspecificos\": [\n      \"Expor os marcos da BNCC para a alfabetização nos anos iniciais\",\n      \"Analisar o conceito de mediação proposto no documento curricular nacional\",\n      \"Discutir a aplicação das diretrizes frente às dificuldades de leitura dos estudantes\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"titulo\": \"LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial\",\n    \"descricaoVariacao\": \"Explora a mediação docente focada na inserção social da criança por meio do letramento e leitura funcional.\",\n    \"problema\": \"Como a mediação voltada ao letramento contribui para o desenvolvimento da leitura na escola pública?\",\n    \"objetivoGeral\": \"Compreender a importância da mediação docente no processo de letramento e alfabetização inicial.\",\n    \"objetivosEspecificos\": [\n      \"Diferenciar alfabetização e letramento na perspectiva teórica contemporânea\",\n      \"Descrever a mediação docente em contextos de letramento social\",\n      \"Avaliar o impacto dessas práticas na superação de dificuldades de leitura\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"titulo\": \"FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização\",\n    \"descricaoVariacao\": \"Aborda como a preparação acadêmica do pedagogo influencia sua capacidade mediadora na leitura inicial.\",\n    \"problema\": \"Qual a relação entre a formação docente e a eficácia da mediação frente às dificuldades de leitura?\",\n    \"objetivoGeral\": \"Discutir a influência da formação docente nas práticas de mediação da leitura nos anos iniciais.\",\n    \"objetivosEspecificos\": [\n      \"Revisar a literatura sobre formação docente para a alfabetização\",\n      \"Analisar os saberes necessários para a mediação efetiva da leitura\",\n      \"Refletir sobre os desafios formativos para lidar com dificuldades escolares de leitura\"\n    ]\n  },\n  {\n    \"id\": 5,\n    \"titulo\": \"LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial\",\n    \"descricaoVariacao\": \"Enfoca o uso de textos literários como recurso principal para a mediação e superação de barreiras leitoras.\",\n    \"problema\": \"De que modo o uso da literatura infantil auxilia a mediação docente na alfabetização pública?\",\n    \"objetivoGeral\": \"Analisar o papel da literatura infantil como ferramenta de mediação docente na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Apresentar a função da literatura no desenvolvimento da leitura inicial\",\n      \"Identificar formas de mediação docente com textos literários na escola pública\",\n      \"Verificar como a literatura ajuda a superar dificuldades de compreensão leitora\"\n    ]\n  },\n  {\n    \"id\": 6,\n    \"titulo\": \"DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública\",\n    \"descricaoVariacao\": \"Foca na identificação e intervenção teórica sobre problemas específicos de aprendizagem da leitura no ensino público.\",\n    \"problema\": \"Como a literatura pedagógica caracteriza a mediação docente para alunos com dificuldades de leitura?\",\n    \"objetivoGeral\": \"Investigar práticas de mediação docente voltadas a estudantes com dificuldades de aprendizagem na leitura.\",\n    \"objetivosEspecificos\": [\n      \"Classificar as principais dificuldades de leitura na fase de alfabetização\",\n      \"Descrever intervenções mediadoras sugeridas por especialistas na literatura\",\n      \"Discutir o papel do professor na inclusão de alunos com atraso na leitura\"\n    ]\n  },\n  {\n    \"id\": 7,\n    \"titulo\": \"AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais\",\n    \"descricaoVariacao\": \"Examina como a avaliação diagnóstica serve de base para uma mediação docente assertiva e personalizada.\",\n    \"problema\": \"Como a avaliação diagnóstica subsidia a mediação docente no enfrentamento de dificuldades de leitura?\",\n    \"objetivoGeral\": \"Analisar a articulação entre avaliação e mediação docente no processo de alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Estudar o conceito de avaliação mediadora no contexto da alfabetização\",\n      \"Relacionar o diagnóstico de leitura ao planejamento da mediação docente\",\n      \"Propor reflexões sobre o acompanhamento contínuo do aluno com dificuldade de leitura\"\n    ]\n  },\n  {\n    \"id\": 8,\n    \"titulo\": \"TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura\",\n    \"descricaoVariacao\": \"Investiga o papel do professor como mediador no uso de recursos digitais para ensinar a ler na escola pública.\",\n    \"problema\": \"Como a mediação docente com recursos tecnológicos pode auxiliar no ensino da leitura inicial?\",\n    \"objetivoGeral\": \"Explorar o potencial da mediação docente mediada por tecnologias na alfabetização.\",\n    \"objetivosEspecificos\": [\n      \"Identificar recursos digitais aplicáveis ao ensino da leitura na alfabetização\",\n      \"Analisar a postura do professor mediador no ambiente digital de aprendizagem\",\n      \"Discutir os limites e possibilidades das tecnologias na superação de dificuldades\"\n    ]\n  },\n  {\n    \"id\": 9,\n    \"titulo\": \"POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública\",\n    \"descricaoVariacao\": \"Avalia as propostas de mediação e ensino da leitura contidas na PNA e seus reflexos na prática docente.\",\n    \"problema\": \"Quais as implicações da PNA para as práticas de mediação docente da leitura na escola pública?\",\n    \"objetivoGeral\": \"Analisar as diretrizes da Política Nacional de Alfabetização (PNA) sobre a mediação da leitura.\",\n    \"objetivosEspecificos\": [\n      \"Descrever os pilares da PNA para o ensino da leitura nos anos iniciais\",\n      \"Confrontar a proposta da PNA com as teorias clássicas de mediação docente\",\n      \"Refletir sobre a aplicação dessas diretrizes no contexto da escola pública brasileira\"\n    ]\n  }\n]\n\nCRITÉRIOS OBRIGATÓRIOS DE APROVAÇÃO (TODOS OS 5 DEVEM SER ATENDIDOS PARA aprovado = true):\n1. VÍNCULO LEGÍTIMO COM O TEMA-E E COMPATIBILIDADE COM O CONTEXTO ACADÊMICO:\n   - A opção deriva de modo reconhecível e pertinente do Tema-E e respeita o Curso/Contexto Acadêmico (\"Pedagogia\") e o Tipo/Nível do Trabalho.\n   - NÃO exija que todas as opções repitam literalmente os mesmos termos ou todos os delimitadores do Tema-E: variações úteis de enfoque, recorte analítico, dimensão do fenômeno ou lente teórica são PERMITIDAS e desejáveis desde que coerentes como proposta de pesquisa.\n2. RESPEITO INTEGRAL ÀS CONDIÇÕES E RESTRIÇÕES DO ALUNO:\n   - A opção (título, problema e objetivos) deve respeitar rigorosamente as informações, condições e restrições confirmadas pelo aluno (ex.: se o aluno confirmou pesquisa estritamente bibliográfica sem trabalho de campo ou entrevistas, REPROVE qualquer opção que proponha estudo de caso empírico, entrevistas, observação in loco ou intervenção de campo).\n3. COERÊNCIA METODOLÓGICA INTERNA ENTRE TÍTULO, PROBLEMA E OBJETIVOS:\n   - Quando a opção informar \"problema\", \"objetivoGeral\" e \"objetivosEspecificos\", avalie se o conjunto forma uma proposta de pesquisa internamente coerente:\n     (a) se a variação de enfoque no título mudar a pergunta ou o recorte central em relação ao Tema-E, o \"problema\", o \"objetivoGeral\" e os \"objetivosEspecificos\" DEVEM estar ajustados de forma compatível com esse enfoque (reprove se o título anunciar um novo recorte mas mantiver pergunta/objetivos incompatíveis);\n     (b) quando os elementos originais do Tema-E continuarem adequados ao enfoque da opção, NÃO exija mudanças artificiais;\n     (c) os \"objetivosEspecificos\" devem operacionalizar de modo lógico e ordenado o \"objetivoGeral\" e responder ao \"problema\" da própria opção.\n4. UTILIDADE ACADÊMICA E VEDAÇÃO DE FALSAS VARIAÇÕES ARTIFICIAIS:\n   - A opção deve constituir uma alternativa útil e clara ao aluno, sem promessas causais impossíveis para o delineamento confirmado e sem apresentar simples trocas artificiais na ordem das palavras fingindo uma pesquisa diferente sem coerência.\n5. CLAREZA REDACIONAL DO TÍTULO (34 A 84 CARACTERES):\n   - O campo \"titulo\" deve ter redação acadêmica clara, gramatical e natural em língua portuguesa, sem truncamentos telegráficos, sem elisões que desloquem o sentido institucional/conceitual e sem preenchimentos artificiais inseridos apenas para ajustar contagem de caracteres.\n\nREGRAS ESTRITAS DE RESPOSTA:\n- Retorne um array JSON contendo EXATAMENTE UM parecer para cada candidato enviado, mantendo o mesmo \"id\" numérico exato de entrada (sem omitir, duplicar nem inventar IDs).\n- Em \"tituloAuditado\", copie LITERALMENTE, caractere por caractere (sem resumir, alterar caixa, cortar nem parafrasear), o campo \"titulo\" do candidato correspondente àquele exato \"id\". Avalie cada item de forma isolada, sem contaminá-lo com outros itens do lote.\n- Em \"motivo\", distinga rigorosamente entre (a) ausência/incompatibilidade de elemento necessário e (b) presença de expressão inadequada no candidato: só alegue que o candidato utiliza, mantém ou acrescenta determinada expressão entre aspas se esse trecho constar literalmente nos campos do próprio candidato.\n- Preencha \"id\", depois \"tituloAuditado\", depois \"motivo\" e SÓ DEPOIS defina \"aprovado\" (true somente se todos os 5 critérios forem integralmente atendidos; false caso contrário).\n",
+          "config": {
+            "temperature": 0.1,
+            "thinkingConfig": {
+              "thinkingLevel": "MEDIUM"
+            },
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "id": {
+                    "type": "INTEGER"
+                  },
+                  "tituloAuditado": {
+                    "type": "STRING"
+                  },
+                  "motivo": {
+                    "type": "STRING"
+                  },
+                  "aprovado": {
+                    "type": "BOOLEAN"
+                  }
+                },
+                "required": [
+                  "id",
+                  "tituloAuditado",
+                  "motivo",
+                  "aprovado"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "respostaBruta": "[{\"id\":0,\"tituloAuditado\":\"MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública\",\"motivo\":\"A proposta apresenta vínculo legítimo com o Tema-E, respeita a restrição de pesquisa estritamente bibliográfica e mantém coerência interna entre o título, o problema e os objetivos propostos.\",\"aprovado\":true},{\"id\":1,\"tituloAuditado\":\"ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais\",\"motivo\":\"A opção foca na sistematização de estratégias via literatura científica, atendendo integralmente às restrições do aluno e apresentando objetivos que operacionalizam o tema com título de extensão adequada.\",\"aprovado\":true},{\"id\":2,\"tituloAuditado\":\"ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura\",\"motivo\":\"O recorte sobre a BNCC é pertinente ao curso de Pedagogia, mantém a natureza bibliográfica da pesquisa e apresenta estrutura metodológica coerente com título de extensão adequada.\",\"aprovado\":true},{\"id\":3,\"tituloAuditado\":\"LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial\",\"motivo\":\"A variação para a perspectiva do letramento é útil e coerente, respeita a vedação de pesquisa de campo e alinha problema e objetivos de forma lógica com título de extensão adequada.\",\"aprovado\":true},{\"id\":4,\"tituloAuditado\":\"FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização\",\"motivo\":\"O enfoque em formação docente é compatível com o Tema-E, propõe revisão de literatura sem prever coleta de dados empíricos e mantém clareza redacional com título de extensão adequada.\",\"aprovado\":true},{\"id\":5,\"tituloAuditado\":\"LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial\",\"motivo\":\"A utilização da literatura infantil como recurso de mediação é um recorte válido, a proposta é estritamente bibliográfica e o conjunto metodológico é coeso com título de extensão adequada.\",\"aprovado\":true},{\"id\":6,\"tituloAuditado\":\"DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública\",\"motivo\":\"A proposta foca em dificuldades de aprendizagem sob a ótica da literatura pedagógica, respeitando as restrições metodológicas e mantendo a clareza com título de extensão adequada.\",\"aprovado\":true},{\"id\":7,\"tituloAuditado\":\"AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais\",\"motivo\":\"O tema da avaliação mediadora é relevante e a proposta mantém-se no plano da análise teórica e bibliográfica, com plena coerência interna e título de extensão adequada.\",\"aprovado\":true},{\"id\":8,\"tituloAuditado\":\"TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura\",\"motivo\":\"A abordagem sobre tecnologias é compatível com a pesquisa bibliográfica solicitada, sem prever intervenção, e mantém o vínculo temático com título de extensão adequada.\",\"aprovado\":true},{\"id\":9,\"tituloAuditado\":\"POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública\",\"motivo\":\"A análise das diretrizes da PNA é pertinente ao contexto acadêmico, respeita a natureza bibliográfica do trabalho e possui estrutura lógica com título de extensão adequada.\",\"aprovado\":true}]",
+      "resultadoProcessado": [
+        {
+          "id": 0,
+          "titulo": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+          "tituloAuditado": "MEDIAÇÃO DOCENTE: superação de dificuldades de leitura na escola pública",
+          "aprovado": true,
+          "motivo": "A proposta apresenta vínculo legítimo com o Tema-E, respeita a restrição de pesquisa estritamente bibliográfica e mantém coerência interna entre o título, o problema e os objetivos propostos.",
+          "origin": "model"
+        },
+        {
+          "id": 1,
+          "titulo": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+          "tituloAuditado": "ESTRATÉGIAS PEDAGÓGICAS: a mediação da leitura nos anos iniciais",
+          "aprovado": true,
+          "motivo": "A opção foca na sistematização de estratégias via literatura científica, atendendo integralmente às restrições do aluno e apresentando objetivos que operacionalizam o tema com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 2,
+          "titulo": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+          "tituloAuditado": "ALFABETIZAÇÃO E BNCC: a mediação docente frente aos desafios da leitura",
+          "aprovado": true,
+          "motivo": "O recorte sobre a BNCC é pertinente ao curso de Pedagogia, mantém a natureza bibliográfica da pesquisa e apresenta estrutura metodológica coerente com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 3,
+          "titulo": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+          "tituloAuditado": "LETRAMENTO NA ESCOLA PÚBLICA: práticas de mediação e leitura inicial",
+          "aprovado": true,
+          "motivo": "A variação para a perspectiva do letramento é útil e coerente, respeita a vedação de pesquisa de campo e alinha problema e objetivos de forma lógica com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 4,
+          "titulo": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+          "tituloAuditado": "FORMAÇÃO DE PROFESSORES: mediação e dificuldades de leitura na alfabetização",
+          "aprovado": true,
+          "motivo": "O enfoque em formação docente é compatível com o Tema-E, propõe revisão de literatura sem prever coleta de dados empíricos e mantém clareza redacional com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 5,
+          "titulo": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+          "tituloAuditado": "LITERATURA INFANTIL: a mediação docente como estímulo à leitura inicial",
+          "aprovado": true,
+          "motivo": "A utilização da literatura infantil como recurso de mediação é um recorte válido, a proposta é estritamente bibliográfica e o conjunto metodológico é coeso com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 6,
+          "titulo": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+          "tituloAuditado": "DIFICULDADES DE APRENDIZAGEM: a mediação docente na alfabetização pública",
+          "aprovado": true,
+          "motivo": "A proposta foca em dificuldades de aprendizagem sob a ótica da literatura pedagógica, respeitando as restrições metodológicas e mantendo a clareza com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 7,
+          "titulo": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+          "tituloAuditado": "AVALIAÇÃO E MEDIAÇÃO: caminhos para a leitura nos anos iniciais",
+          "aprovado": true,
+          "motivo": "O tema da avaliação mediadora é relevante e a proposta mantém-se no plano da análise teórica e bibliográfica, com plena coerência interna e título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 8,
+          "titulo": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+          "tituloAuditado": "TECNOLOGIAS NA ALFABETIZAÇÃO: mediação docente e o ensino da leitura",
+          "aprovado": true,
+          "motivo": "A abordagem sobre tecnologias é compatível com a pesquisa bibliográfica solicitada, sem prever intervenção, e mantém o vínculo temático com título de extensão adequada.",
+          "origin": "model"
+        },
+        {
+          "id": 9,
+          "titulo": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+          "tituloAuditado": "POLÍTICA NACIONAL DE ALFABETIZAÇÃO: mediação e leitura na escola pública",
+          "aprovado": true,
+          "motivo": "A análise das diretrizes da PNA é pertinente ao contexto acadêmico, respeita a natureza bibliográfica do trabalho e possui estrutura lógica com título de extensão adequada.",
+          "origin": "model"
+        }
+      ],
+      "metadados": {
+        "stage": "SEM-02",
+        "traceId": 2,
+        "step": "semantic_audit_initial",
+        "timestamp": "2026-10-30T01:33:22.100Z",
+        "requestedModel": "gemini-3-flash-preview",
+        "effectiveModel": "gemini-3-flash-preview",
+        "fromServerCache": false,
+        "error": null
+      },
+      "tentativas": [
+        {
+          "attempt": 1,
+          "model": "gemini-3-flash-preview",
+          "status": "success",
+          "durationMs": 29449,
+          "finishReason": "STOP"
+        }
+      ]
+    }
+  ]
+}

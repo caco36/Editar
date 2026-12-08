@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Construtor de Tabelas ABNT - Profissional</title>
+
+<!-- BIBLIOTECAS EXTERNAS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root {
+  --bg: #f5f7fa; --panel: #ffffff; --border: #e0e0e0; --text: #333333;
+  --accent: #f57c00; --accent-hover: #e65100; --success: #4caf50;
+  --sidebar: #fafafa; --danger: #dc3545;
+}
+[data-theme="dark"] {
+  --bg: #1a1a1a; --panel: #252525; --border: #404040; --text: #e0e0e0;
+  --sidebar: #1e1e1e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+.header { background: var(--panel); padding: 12px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.header h1 { font-size: 18px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { padding: 7px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--border); }
+.btn-danger { background: var(--danger); color: #fff; border: none; }
+.btn-danger:hover { background: #c82333; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.main { display: flex; flex: 1; overflow: hidden; }
+
+.sidebar { width: 340px; background: var(--sidebar); border-right: 1px solid var(--border); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.control-group { display: flex; flex-direction: column; gap: 5px; }
+.control-group label { font-size: 10px; text-transform: uppercase; color: #888; letter-spacing: 0.5px; font-weight: 700; }
+.control-group input, .control-group select { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 4px; font-size: 12px; outline: none; }
+.control-group input:focus, .control-group select:focus { border-color: var(--accent); }
+
+.section-title { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); margin-top: 4px; }
+
+.type-selector, .style-options { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.type-btn, .style-btn { padding: 8px 5px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; text-align: center; font-size: 10px; transition: 0.2s; }
+.type-btn:hover, .style-btn:hover { border-color: var(--accent); }
+.type-btn.active, .style-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.type-btn .icon { font-size: 16px; display: block; margin-bottom: 3px; }
+
+.templates-list { display: flex; flex-direction: column; gap: 3px; max-height: 180px; overflow-y: auto; }
+.template-item { padding: 6px 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 11px; transition: 0.2s; display: flex; align-items: center; gap: 6px; }
+.template-item:hover { border-color: var(--accent); background: var(--bg); }
+.template-item .icon { font-size: 14px; }
+
+.action-row { display: flex; gap: 5px; }
+.action-row .btn { flex: 1; justify-content: center; font-size: 11px; padding: 6px 8px; }
+
+.color-row { display: flex; gap: 5px; align-items: center; }
+.color-row input[type="color"] { width: 36px; height: 30px; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; background: var(--panel); }
+.color-row label { font-size: 11px; flex: 1; }
+
+.workspace { flex: 1; padding: 30px; overflow: auto; display: flex; justify-content: center; align-items: flex-start; background: var(--bg); }
+
+.table-wrapper { background: #fff; color: #000; padding: 40px; border-radius: 4px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); min-width: 500px; max-width: 900px; }
+
+.table-meta-top { text-align: center; font-weight: bold; font-family: Arial, sans-serif; font-size: 12pt; margin-bottom: 12px; color: #000; }
+.table-meta-bottom { text-align: left; font-family: Arial, sans-serif; font-size: 10pt; margin-top: 12px; font-style: italic; color: #333; }
+.table-meta-note { text-align: left; font-family: Arial, sans-serif; font-size: 9pt; margin-top: 6px; color: #555; }
+
+table.abnt-table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; font-size: 11pt; color: #000; table-layout: fixed; }
+table.abnt-table th, table.abnt-table td { padding: 8px 12px; text-align: center; outline: none; min-width: 80px; position: relative; }
+table.abnt-table th { font-weight: bold; }
+table.abnt-table td:focus, table.abnt-table th:focus { background: #fff8e1; outline: 2px solid var(--accent); outline-offset: -2px; }
+table.abnt-table td.active-cell, table.abnt-table th.active-cell { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Estilos de borda */
+table.style-classic th, table.style-classic td { border-left: none; border-right: none; border-bottom: 1px solid #000; }
+table.style-classic thead tr:first-child th { border-top: 2px solid #000; border-bottom: 2px solid #000; }
+table.style-classic tbody tr:last-child td { border-bottom: 2px solid #000; }
+
+table.style-grid th, table.style-grid td { border: 1px solid #000; }
+
+table.style-minimal th, table.style-minimal td { border: none; border-bottom: 1px solid #ccc; }
+table.style-minimal thead tr:first-child th { border-top: 2px solid #000; }
+table.style-minimal tbody tr:last-child td { border-bottom: 2px solid #000; }
+
+table.style-quadro th, table.style-quadro td { border: 1px solid #000; }
+
+/* Borda customizada */
+table.style-custom th, table.style-custom td { border: 1px solid var(--custom-border-color, #000); border-width: var(--custom-border-width, 1px); border-style: var(--custom-border-style, solid); }
+
+/* Célula mesclada - marca visual */
+td.merged-skip { background: #f0f0f0 !important; }
+
+/* Handle de redimensionamento */
+.resize-handle { position: absolute; right: 0; top: 0; bottom: 0; width: 5px; cursor: col-resize; z-index: 10; }
+.resize-handle:hover { background: var(--accent); }
+
+.validation-box { background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; padding: 8px; font-size: 11px; color: #856404; }
+.validation-box.error { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+.validation-box.success { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+
+.toast { position: fixed; bottom: 20px; right: 20px; background: var(--success); color: #fff; padding: 12px 24px; border-radius: 4px; font-weight: 600; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1000; }
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Construtor ABNT <span style="font-size:10px;color:#888;margin-left:8px;">PRO</span></h1>
+  <div class="header-actions">
+    <button class="btn btn-secondary" onclick="desfazer()" id="btnUndo" disabled>↶ Desfazer</button>
+    <button class="btn btn-secondary" onclick="refazer()" id="btnRedo" disabled>↷ Refazer</button>
+    <button class="btn btn-secondary" onclick="toggleTheme()">🌙 Tema</button>
+    <button class="btn btn-secondary" onclick="exportarPNG()">🖼️ PNG</button>
+    <button class="btn btn-secondary" onclick="exportarPDF()">📄 PDF</button>
+    <button class="btn btn-secondary" onclick="exportarCSV()">💾 CSV</button>
+    <button class="btn btn-primary" onclick="enviarParaEditorAlfa()">🚀 Inserir no Alfa</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="sidebar">
+    
+    <div class="section-title">📋 Metadados</div>
+    
+    <div class="control-group">
+      <label>Tipo de Elemento</label>
+      <div class="type-selector">
+        <div class="type-btn active" onclick="setTipo('tabela', this)"><span class="icon">📊</span>Tabela</div>
+        <div class="type-btn" onclick="setTipo('quadro', this)"><span class="icon">📋</span>Quadro</div>
+        <div class="type-btn" onclick="setTipo('figura', this)"><span class="icon">🖼️</span>Figura</div>
+        <div class="type-btn" onclick="setTipo('equacao', this)"><span class="icon">∑</span>Equação</div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Numeração</label>
+      <input type="text" id="metaNumber" value="Tabela 1" oninput="updatePreview()">
+    </div>
+    
+    <div class="control-group">
+      <label>Título (acima)</label>
+      <input type="text" id="metaTitle" value="Distribuição dos participantes por faixa etária" oninput="updatePreview()">
+    </div>
+
+    <div class="control-group">
+      <label>Fonte (abaixo)</label>
+      <input type="text" id="metaSource" value="Fonte: O autor (2026)." oninput="updatePreview()">
+    </div>
+
+    <div class="control-group">
+      <label>Nota de rodapé (opcional)</label>
+      <input type="text" id="metaNote" value="" placeholder="Ex: *Dados coletados em 2026" oninput="updatePreview()">
+    </div>
+
+    <div class="section-title">🎨 Estilo da Borda</div>
+    <div class="style-options">
+      <div class="style-btn active" onclick="setStyle('classic', this)">📏 Clássico<br><small>(ABNT)</small></div>
+      <div class="style-btn" onclick="setStyle('grid', this)">▦ Grade<br><small>(Excel)</small></div>
+      <div class="style-btn" onclick="setStyle('minimal', this)">— Minimalista</div>
+      <div class="style-btn" onclick="setStyle('quadro', this)">📋 Quadro</div>
+      <div class="style-btn" onclick="setStyle('booktabs', this)">📘 Booktabs<br><small>(LaTeX)</small></div>
+      <div class="style-btn" onclick="setStyle('custom', this)">⚙️ Custom</div>
+    </div>
+
+    <div class="control-group" id="customBorderControls" style="display:none;">
+      <label>Cor da borda</label>
+      <input type="color" id="customBorderColor" value="#000000" onchange="applyCustomBorder()">
+      <label>Espessura (px)</label>
+      <input type="number" id="customBorderWidth" value="1" min="0" max="5" onchange="applyCustomBorder()">
+      <label>Estilo</label>
+      <select id="customBorderStyle" onchange="applyCustomBorder()">
+        <option value="solid">Sólida</option>
+        <option value="dashed">Tracejada</option>
+        <option value="dotted">Pontilhada</option>
+        <option value="double">Dupla</option>
+      </select>
+    </div>
+
+    <div class="section-title">🎯 Célula Ativa</div>
+    <div style="font-size:11px;color:#888;margin-bottom:4px;">Clique numa célula para selecioná-la</div>
+    <div class="control-group">
+      <label>Alinhamento do texto</label>
+      <div class="action-row">
+        <button class="btn btn-secondary" onclick="setCellAlign('left')">⬅</button>
+        <button class="btn btn-secondary" onclick="setCellAlign('center')">⬌</button>
+        <button class="btn btn-secondary" onclick="setCellAlign('right')">➡</button>
+        <button class="btn btn-secondary" onclick="setCellAlign('justify')">☰</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Cor do texto</label>
+      <div class="color-row">
+        <input type="color" id="cellTextColor" value="#000000" onchange="setCellColor('color', this.value)">
+        <label>Aplicar na célula ativa</label>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Cor de fundo</label>
+      <div class="color-row">
+        <input type="color" id="cellBgColor" value="#ffffff" onchange="setCellColor('bg', this.value)">
+        <label>Aplicar na célula ativa</label>
+      </div>
+    </div>
+    <div class="control-group">
+      <label>Fonte</label>
+      <select id="cellFont" onchange="setCellFont(this.value)">
+        <option value="Arial">Arial</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Tamanho (pt)</label>
+      <input type="number" id="cellFontSize" value="11" min="6" max="24" onchange="setCellFontSize(this.value)">
+    </div>
+    <div class="action-row">
+      <button class="btn btn-secondary" onclick="toggleCellBold()"><b>N</b></button>
+      <button class="btn btn-secondary" onclick="toggleCellItalic()"><i>I</i></button>
+      <button class="btn btn-secondary" onclick="toggleCellUnderline()"><u>S</u></button>
+    </div>
+
+    <div class="section-title">🔗 Mesclagem</div>
+    <div class="action-row">
+      <button class="btn btn-secondary" onclick="mergeSelected()">🔗 Mesclar</button>
+      <button class="btn btn-secondary" onclick="unmergeSelected()">🔓 Desfazer</button>
+    </div>
+
+    <div class="section-title">➕ Estrutura</div>
+    <div class="action-row">
+      <button class="btn btn-secondary" onclick="addRow()">+ Linha</button>
+      <button class="btn btn-secondary" onclick="addCol()">+ Coluna</button>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-danger" onclick="deleteRow()">🗑 Excluir Linha</button>
+      <button class="btn btn-danger" onclick="deleteCol()">🗑 Excluir Coluna</button>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-secondary" onclick="autoPercentual()">📊 Calcular %</button>
+      <button class="btn btn-secondary" onclick="addTotalRow()">➕ Total</button>
+    </div>
+
+    <div class="section-title">📚 Templates (LaTeX)</div>
+    <div class="templates-list">
+      <div class="template-item" onclick="aplicarTemplate('perfil')"><span class="icon">👥</span>Perfil Sociodemográfico</div>
+      <div class="template-item" onclick="aplicarTemplate('frequencia')"><span class="icon">📈</span>Distribuição de Frequência</div>
+      <div class="template-item" onclick="aplicarTemplate('likert')"><span class="icon">✅</span>Escala Likert</div>
+      <div class="template-item" onclick="aplicarTemplate('cronograma')"><span class="icon">📅</span>Cronograma</div>
+      <div class="template-item" onclick="aplicarTemplate('orcamento')"><span class="icon">💰</span>Orçamento</div>
+      <div class="template-item" onclick="aplicarTemplate('cruzamento')"><span class="icon">⚖️</span>Cruzamento</div>
+      <div class="template-item" onclick="aplicarTemplate('comparacao')"><span class="icon">🔬</span>Comparação de Grupos</div>
+      <div class="template-item" onclick="aplicarTemplate('correlacao')"><span class="icon">📉</span>Correlação</div>
+      <div class="template-item" onclick="aplicarTemplate('regressao')"><span class="icon">📊</span>Regressão</div>
+      <div class="template-item" onclick="aplicarTemplate('anova')"><span class="icon">🧪</span>ANOVA</div>
+      <div class="template-item" onclick="aplicarTemplate('chi2')"><span class="icon">🎲</span>Qui-Quadrado</div>
+      <div class="template-item" onclick="aplicarTemplate('descritiva')"><span class="icon">📋</span>Estatística Descritiva</div>
+    </div>
+
+    <div class="section-title">✅ Validação ABNT</div>
+    <div id="validationBox" class="validation-box">Clique em "Validar" abaixo...</div>
+    <button class="btn btn-secondary" style="width:100%;" onclick="validarABNT()">Validar Normas ABNT</button>
+
+    <div class="section-title">⚙️ Ações</div>
+    <button class="btn btn-danger" style="width:100%;" onclick="clearTable()">🗑 Limpar Tabela</button>
+  </div>
+
+  <div class="workspace">
+    <div class="table-wrapper" id="tableWrapper">
+      <div class="table-meta-top" id="previewTitle">Tabela 1 – Distribuição dos participantes por faixa etária</div>
+      
+      <table class="abnt-table style-classic" id="mainTable">
+        <thead>
+          <tr>
+            <th contenteditable="true" data-col="1">Faixa Etária<div class="resize-handle" onmousedown="startResize(event, 1)"></div></th>
+            <th contenteditable="true" data-col="2">N<div class="resize-handle" onmousedown="startResize(event, 2)"></div></th>
+            <th contenteditable="true" data-col="3">%<div class="resize-handle" onmousedown="startResize(event, 3)"></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">18-25</td>
+            <td contenteditable="true">45</td>
+            <td contenteditable="true">30%</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">26-35</td>
+            <td contenteditable="true">60</td>
+            <td contenteditable="true">40%</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">36+</td>
+            <td contenteditable="true">45</td>
+            <td contenteditable="true">30%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="table-meta-bottom" id="previewSource">Fonte: O autor (2026).</div>
+      <div class="table-meta-note" id="previewNote" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Ação realizada!</div>
+
+<script>
+let currentStyle = 'classic';
+let currentTipo = 'tabela';
+let activeCell = null; // célula atualmente selecionada (para formatação)
+let history = [];
+let historyIdx = -1;
+let colWidths = {}; // larguras customizadas das colunas
+
+// ============ INICIALIZAÇÃO ============
+document.addEventListener('DOMContentLoaded', () => {
+  setupCellEvents();
+  saveState(); // estado inicial
+  updatePreview();
+});
+
+function setupCellEvents() {
+  const table = document.getElementById('mainTable');
+  
+  // Clique simples = seleciona célula (sem entrar em edição)
+  table.addEventListener('click', (e) => {
+    const cell = e.target.closest('td, th');
+    if (!cell) return;
+    if (e.target.classList.contains('resize-handle')) return;
+    
+    // Remove seleção anterior
+    document.querySelectorAll('.active-cell').forEach(c => c.classList.remove('active-cell'));
+    cell.classList.add('active-cell');
+    activeCell = cell;
+    
+    // Atualiza controles da sidebar com os valores da célula
+    updateCellControls(cell);
+  });
+  
+  // Duplo clique = entra em edição
+  table.addEventListener('dblclick', (e) => {
+    const cell = e.target.closest('td, th');
+    if (cell) cell.focus();
+  });
+  
+  // Ao editar, salva estado
+  table.addEventListener('input', () => {
+    debounceSave();
+  });
+}
+
+let saveTimeout;
+function debounceSave() {
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => saveState(), 500);
+}
+
+function saveState() {
+  const table = document.getElementById('mainTable');
+  const state = {
+    html: table.outerHTML,
+    meta: {
+      number: document.getElementById('metaNumber').value,
+      title: document.getElementById('metaTitle').value,
+      source: document.getElementById('metaSource').value,
+      note: document.getElementById('metaNote').value
+    },
+    style: currentStyle,
+    tipo: currentTipo,
+    colWidths: {...colWidths}
+  };
+  
+  // Remove estados futuros (se desfazemos e fazemos algo novo)
+  history = history.slice(0, historyIdx + 1);
+  history.push(state);
+  historyIdx++;
+  
+  // Limita histórico
+  if (history.length > 50) {
+    history.shift();
+    historyIdx--;
+  }
+  
+  updateUndoRedoButtons();
+}
+
+function restoreState(state) {
+  document.getElementById('mainTable').outerHTML = state.html;
+  document.getElementById('metaNumber').value = state.meta.number;
+  document.getElementById('metaTitle').value = state.meta.title;
+  document.getElementById('metaSource').value = state.meta.source;
+  document.getElementById('metaNote').value = state.meta.note;
+  currentStyle = state.style;
+  currentTipo = state.tipo;
+  colWidths = state.colWidths || {};
+  
+  // Reaplica estilo
+  document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+  const styleBtns = document.querySelectorAll('.style-btn');
+  const styleMap = { classic: 0, grid: 1, minimal: 2, quadro: 3, booktabs: 4, custom: 5 };
+  if (styleBtns[styleMap[currentStyle]]) styleBtns[styleMap[currentStyle]].classList.add('active');
+  
+  // Reaplica tipo
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  const tipoBtns = document.querySelectorAll('.type-btn');
+  const tipoMap = { tabela: 0, quadro: 1, figura: 2, equacao: 3 };
+  if (tipoBtns[tipoMap[currentTipo]]) tipoBtns[tipoMap[currentTipo]].classList.add('active');
+  
+  // Reaplica larguras de coluna
+  applyColWidths();
+  
+  // Reconfigura eventos
+  setupCellEvents();
+  updatePreview();
+  updateCellControls(null);
+}
+
+function desfazer() {
+  if (historyIdx > 0) {
+    historyIdx--;
+    restoreState(history[historyIdx]);
+    showToast('↶ Desfeito');
+  }
+}
+
+function refazer() {
+  if (historyIdx < history.length - 1) {
+    historyIdx++;
+    restoreState(history[historyIdx]);
+    showToast('↷ Refeito');
+  }
+}
+
+function updateUndoRedoButtons() {
+  document.getElementById('btnUndo').disabled = historyIdx <= 0;
+  document.getElementById('btnRedo').disabled = historyIdx >= history.length - 1;
+}
+
+// Atalhos de teclado
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.key === 'z') { e.preventDefault(); desfazer(); }
+  if (e.ctrlKey && e.key === 'y') { e.preventDefault(); refazer(); }
+});
+
+// ============ CONTROLES DE CÉLULA ============
+function updateCellControls(cell) {
+  if (!cell) {
+    document.getElementById('cellTextColor').value = '#000000';
+    document.getElementById('cellBgColor').value = '#ffffff';
+    document.getElementById('cellFont').value = 'Arial';
+    document.getElementById('cellFontSize').value = 11;
+    return;
+  }
+  
+  const style = cell.style;
+  const computed = window.getComputedStyle(cell);
+  
+  // Cor do texto
+  const color = style.color || computed.color;
+  document.getElementById('cellTextColor').value = rgbToHex(color);
+  
+  // Cor de fundo
+  const bg = style.backgroundColor || computed.backgroundColor;
+  document.getElementById('cellBgColor').value = rgbToHex(bg);
+  
+  // Fonte
+  const font = style.fontFamily || computed.fontFamily;
+  document.getElementById('cellFont').value = font.replace(/['"]/g, '').split(',')[0].trim();
+  
+  // Tamanho
+  const size = style.fontSize || computed.fontSize;
+  document.getElementById('cellFontSize').value = Math.round(parseFloat(size) * 0.75); // px para pt aprox
+}
+
+function rgbToHex(rgb) {
+  if (!rgb || rgb === 'rgba(0, 0, 0, 0)' || rgb === 'transparent') return '#ffffff';
+  if (rgb.startsWith('#')) return rgb;
+  const match = rgb.match(/\d+/g);
+  if (!match || match.length < 3) return '#000000';
+  return '#' + match.slice(0, 3).map(x => parseInt(x).toString(16).padStart(2, '0')).join('');
+}
+
+function setCellAlign(align) {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.textAlign = align;
+  saveState();
+  showToast(`Alinhamento: ${align}`);
+}
+
+function setCellColor(prop, value) {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  if (prop === 'color') activeCell.style.color = value;
+  else if (prop === 'bg') activeCell.style.backgroundColor = value;
+  saveState();
+}
+
+function setCellFont(font) {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.fontFamily = font;
+  saveState();
+}
+
+function setCellFontSize(size) {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.fontSize = size + 'pt';
+  saveState();
+}
+
+function toggleCellBold() {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.fontWeight = activeCell.style.fontWeight === 'bold' ? 'normal' : 'bold';
+  saveState();
+}
+
+function toggleCellItalic() {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.fontStyle = activeCell.style.fontStyle === 'italic' ? 'normal' : 'italic';
+  saveState();
+}
+
+function toggleCellUnderline() {
+  if (!activeCell) { showToast('⚠️ Clique numa célula primeiro'); return; }
+  activeCell.style.textDecoration = activeCell.style.textDecoration === 'underline' ? 'none' : 'underline';
+  saveState();
+}
+
+// ============ MESCLAGEM ============
+function mergeSelected() {
+  if (!activeCell) { showToast('⚠️ Clique na célula principal (canto superior esquerdo)'); return; }
+  
+  const rows = parseInt(prompt('Quantas linhas mesclar? (1 = só esta)', '1'));
+  const cols = parseInt(prompt('Quantas colunas mesclar? (1 = só esta)', '1'));
+  
+  if (isNaN(rows) || isNaN(cols) || rows < 1 || cols < 1) return;
+  
+  if (rows > 1) activeCell.rowSpan = rows;
+  if (cols > 1) activeCell.colSpan = cols;
+  
+  // Marca células "cobertas" para não aparecerem na exportação
+  markMergedCells(activeCell, rows, cols);
+  
+  saveState();
+  showToast(`🔗 Mesclado: ${rows}x${cols}`);
+}
+
+function markMergedCells(cell, rows, cols) {
+  const table = cell.closest('table');
+  const cellRow = cell.parentElement;
+  const rowIndex = Array.from(cellRow.children).indexOf(cell);
+  const allRows = Array.from(table.querySelectorAll('tr'));
+  const rowIdx = allRows.indexOf(cellRow);
+  
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (r === 0 && c === 0) continue;
+      const targetRow = allRows[rowIdx + r];
+      if (targetRow) {
+        const targetCell = targetRow.children[rowIndex + c];
+        if (targetCell) {
+          targetCell.classList.add('merged-skip');
+          targetCell.contentEditable = 'false';
+        }
+      }
+    }
+  }
+}
+
+function unmergeSelected() {
+  if (!activeCell) { showToast('⚠️ Clique na célula mesclada'); return; }
+  activeCell.rowSpan = 1;
+  activeCell.colSpan = 1;
+  
+  // Remove marca de mesclagem das células ao redor
+  document.querySelectorAll('.merged-skip').forEach(c => {
+    c.classList.remove('merged-skip');
+    c.contentEditable = 'true';
+  });
+  
+  saveState();
+  showToast('🔓 Mesclagem desfeita');
+}
+
+// ============ REDIMENSIONAR COLUNA ============
+function startResize(e, colNum) {
+  e.preventDefault();
+  e.stopPropagation();
+  
+  const th = e.target.parentElement;
+  const startX = e.clientX;
+  const startWidth = th.offsetWidth;
+  
+  const onMove = (ev) => {
+    const newWidth = startWidth + (ev.clientX - startX);
+    if (newWidth > 40) {
+      th.style.width = newWidth + 'px';
+      th.style.minWidth = newWidth + 'px';
+      colWidths[colNum] = newWidth;
+    }
+  };
+  
+  const onUp = () => {
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+    saveState();
+  };
+  
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+}
+
+function applyColWidths() {
+  Object.entries(colWidths).forEach(([col, width]) => {
+    const th = document.querySelector(`th[data-col="${col}"]`);
+    if (th) {
+      th.style.width = width + 'px';
+      th.style.minWidth = width + 'px';
+    }
+  });
+}
+
+// ============ PREVIEW E METADADOS ============
+function updatePreview() {
+  const num = document.getElementById('metaNumber').value;
+  const title = document.getElementById('metaTitle').value;
+  const source = document.getElementById('metaSource').value;
+  const note = document.getElementById('metaNote').value;
+
+  document.getElementById('previewTitle').innerText = (num && title) ? `${num} – ${title}` : title;
+  document.getElementById('previewSource').innerText = source;
+  
+  const noteEl = document.getElementById('previewNote');
+  if(note) { noteEl.innerText = `Nota: ${note}`; noteEl.style.display = 'block'; }
+  else { noteEl.style.display = 'none'; }
+}
+
+function setTipo(tipo, btn) {
+  currentTipo = tipo;
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const numInput = document.getElementById('metaNumber');
+  const prefixo = tipo === 'tabela' ? 'Tabela' : tipo === 'quadro' ? 'Quadro' : tipo === 'figura' ? 'Figura' : 'Equação';
+  const numero = numInput.value.replace(/^[^\d]*/, '') || '1';
+  numInput.value = `${prefixo} ${numero}`;
+  
+  if(tipo === 'quadro') setStyle('quadro', document.querySelectorAll('.style-btn')[3]);
+  else if(tipo === 'tabela') setStyle('classic', document.querySelectorAll('.style-btn')[0]);
+  
+  updatePreview();
+}
+
+function setStyle(style, btn) {
+  currentStyle = style;
+  const table = document.getElementById('mainTable');
+  table.className = `abnt-table style-${style}`;
+  
+  document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  // Mostra/esconde controles custom
+  document.getElementById('customBorderControls').style.display = style === 'custom' ? 'block' : 'none';
+  
+  saveState();
+}
+
+function applyCustomBorder() {
+  const table = document.getElementById('mainTable');
+  const color = document.getElementById('customBorderColor').value;
+  const width = document.getElementById('customBorderWidth').value;
+  const style = document.getElementById('customBorderStyle').value;
+  
+  table.style.setProperty('--custom-border-color', color);
+  table.style.setProperty('--custom-border-width', width + 'px');
+  table.style.setProperty('--custom-border-style', style);
+  
+  saveState();
+}
+
+// ============ ESTRUTURA ============
+function addRow() {
+  const tbody = document.querySelector('#mainTable tbody');
+  const cols = document.querySelectorAll('#mainTable thead th').length;
+  const tr = document.createElement('tr');
+  for(let i=0; i<cols; i++) {
+    const td = document.createElement('td');
+    td.contentEditable = true;
+    tr.appendChild(td);
+  }
+  tbody.appendChild(tr);
+  saveState();
+  showToast('➕ Linha adicionada');
+}
+
+function addCol() {
+  const thead = document.querySelector('#mainTable thead tr');
+  const colNum = thead.children.length + 1;
+  const th = document.createElement('th');
+  th.contentEditable = true;
+  th.dataset.col = colNum;
+  th.innerHTML = 'Nova Coluna<div class="resize-handle" onmousedown="startResize(event, '+colNum+')"></div>';
+  thead.appendChild(th);
+
+  document.querySelectorAll('#mainTable tbody tr').forEach(tr => {
+    const td = document.createElement('td');
+    td.contentEditable = true;
+    tr.appendChild(td);
+  });
+  saveState();
+  showToast('➕ Coluna adicionada');
+}
+
+function deleteRow() {
+  if (!activeCell) { showToast('⚠️ Clique numa célula da linha que quer excluir'); return; }
+  const row = activeCell.parentElement;
+  if (row.parentElement.tagName === 'THEAD') {
+    showToast('⚠️ Não é possível excluir o cabeçalho');
+    return;
+  }
+  if (confirm('Excluir esta linha?')) {
+    row.remove();
+    activeCell = null;
+    saveState();
+    showToast('🗑 Linha excluída');
+  }
+}
+
+function deleteCol() {
+  if (!activeCell) { showToast('⚠️ Clique numa célula da coluna que quer excluir'); return; }
+  const colIndex = Array.from(activeCell.parentElement.children).indexOf(activeCell);
+  const table = document.getElementById('mainTable');
+  
+  // Remove do thead
+  const ths = table.querySelectorAll('thead th');
+  if (ths[colIndex]) ths[colIndex].remove();
+  
+  // Remove de cada linha do tbody
+  table.querySelectorAll('tbody tr').forEach(tr => {
+    if (tr.children[colIndex]) tr.children[colIndex].remove();
+  });
+  
+  activeCell = null;
+  saveState();
+  showToast('🗑 Coluna excluída');
+}
+
+function clearTable() {
+  if(confirm('Limpar toda a tabela?')) {
+    document.querySelector('#mainTable tbody').innerHTML = '';
+    addRow();
+  }
+}
+
+// ============ CÁLCULOS ============
+function autoPercentual() {
+  const tbody = document.querySelector('#mainTable tbody');
+  const rows = tbody.querySelectorAll('tr');
+  const ths = document.querySelectorAll('#mainTable thead th');
+  
+  let colN = -1, colPerc = -1;
+  ths.forEach((th, i) => {
+    const txt = th.innerText.toLowerCase();
+    if(txt.includes('n') && !txt.includes('%')) colN = i;
+    if(txt.includes('%') || txt.includes('percentual')) colPerc = i;
+  });
+  
+  if(colN === -1 || colPerc === -1) {
+    alert('A tabela precisa ter uma coluna "N" e uma coluna "%" no cabeçalho.');
+    return;
+  }
+  
+  let total = 0;
+  rows.forEach(row => {
+    const cells = row.querySelectorAll('td');
+    const val = parseFloat(cells[colN]?.innerText.replace(/[^\d,.-]/g, '').replace(',', '.'));
+    if(!isNaN(val)) total += val;
+  });
+  
+  if(total === 0) { alert('Nenhum valor numérico encontrado na coluna N.'); return; }
+  
+  rows.forEach(row => {
+    const cells = row.querySelectorAll('td');
+    const val = parseFloat(cells[colN]?.innerText.replace(/[^\d,.-]/g, '').replace(',', '.'));
+    if(!isNaN(val) && cells[colPerc]) {
+      const perc = ((val / total) * 100).toFixed(1);
+      cells[colPerc].innerText = perc + '%';
+    }
+  });
+  
+  saveState();
+  showToast('✅ Percentuais calculados!');
+}
+
+function addTotalRow() {
+  const tbody = document.querySelector('#mainTable tbody');
+  const cols = document.querySelectorAll('#mainTable thead th').length;
+  const tr = document.createElement('tr');
+  
+  const tdTotal = document.createElement('td');
+  tdTotal.contentEditable = true;
+  tdTotal.innerText = 'Total';
+  tdTotal.style.fontWeight = 'bold';
+  tr.appendChild(tdTotal);
+  
+  for(let i=1; i<cols; i++) {
+    const td = document.createElement('td');
+    td.contentEditable = true;
+    td.innerText = '—';
+    tr.appendChild(td);
+  }
+  
+  tbody.appendChild(tr);
+  saveState();
+  showToast('➕ Linha "Total" adicionada');
+}
+
+// ============ TEMPLATES ============
+function aplicarTemplate(tipo) {
+  const table = document.getElementById('mainTable');
+  const numInput = document.getElementById('metaNumber');
+  const titleInput = document.getElementById('metaTitle');
+  
+  const templates = {
+    perfil: {
+      num: 'Tabela 1', title: 'Perfil sociodemográfico dos participantes',
+      headers: ['Variável', 'Categoria', 'N', '%'],
+      rows: [['Idade', '18-25 anos', '45', '30%'], ['Idade', '26-35 anos', '60', '40%'], ['Idade', '36+ anos', '45', '30%'], ['Gênero', 'Feminino', '80', '53%'], ['Gênero', 'Masculino', '70', '47%']]
+    },
+    frequencia: {
+      num: 'Tabela 2', title: 'Distribuição de frequência das respostas',
+      headers: ['Resposta', 'Frequência (N)', 'Percentual (%)', 'Percentual acumulado (%)'],
+      rows: [['Concordo totalmente', '45', '37,5', '37,5'], ['Concordo', '52', '43,3', '80,8'], ['Neutro', '12', '10,0', '90,8'], ['Discordo', '8', '6,7', '97,5'], ['Discordo totalmente', '3', '2,5', '100,0'], ['Total', '120', '100,0', '—']]
+    },
+    likert: {
+      num: 'Tabela 3', title: 'Resultados da escala Likert',
+      headers: ['Afirmativa', 'DT', 'D', 'N', 'C', 'CT', 'Média'],
+      rows: [['O curso atendeu às expectativas', '2', '5', '15', '48', '30', '4,0'], ['O conteúdo foi relevante', '1', '3', '12', '52', '32', '4,1'], ['Recomendaria o curso', '0', '2', '10', '55', '33', '4,2']]
+    },
+    cronograma: {
+      num: 'Tabela 4', title: 'Cronograma de atividades da pesquisa',
+      headers: ['Atividade', 'Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'],
+      rows: [['Revisão bibliográfica', 'X', 'X', '', '', '', ''], ['Coleta de dados', '', 'X', 'X', '', '', ''], ['Análise dos dados', '', '', 'X', 'X', '', ''], ['Redação do TCC', '', '', '', 'X', 'X', ''], ['Revisão final', '', '', '', '', 'X', 'X']]
+    },
+    orcamento: {
+      num: 'Tabela 5', title: 'Orçamento estimado da pesquisa',
+      headers: ['Item', 'Descrição', 'Qtd', 'Valor unit. (R$)', 'Total (R$)'],
+      rows: [['Material', 'Papel e impressão', '10', '15,00', '150,00'], ['Transporte', 'Deslocamento', '20', '25,00', '500,00'], ['Software', 'Licença', '1', '299,00', '299,00'], ['TOTAL', '', '', '', '949,00']]
+    },
+    cruzamento: {
+      num: 'Tabela 6', title: 'Cruzamento de variáveis',
+      headers: ['Variável A \\ Variável B', 'Grupo 1', 'Grupo 2', 'Grupo 3', 'Total'],
+      rows: [['Categoria X', '25', '30', '20', '75'], ['Categoria Y', '15', '25', '35', '75'], ['Total', '40', '55', '55', '150']]
+    },
+    comparacao: {
+      num: 'Tabela 7', title: 'Comparação entre grupos experimental e controle',
+      headers: ['Variável', 'Grupo Exp. (n=50)', 'Grupo Ctrl. (n=50)', 'p-valor'],
+      rows: [['Idade (média)', '28,5 ± 6,2', '31,2 ± 7,1', '0,045'], ['Escolaridade (anos)', '12,3 ± 2,8', '11,8 ± 3,1', '0,312'], ['Renda (R$)', '3.250 ± 1.420', '2.980 ± 1.350', '0,287']]
+    },
+    correlacao: {
+      num: 'Tabela 8', title: 'Matriz de correlação de Pearson',
+      headers: ['Variável', 'Idade', 'Escolaridade', 'Renda', 'Satisfação'],
+      rows: [['Idade', '1,00', '0,23', '0,45*', '0,12'], ['Escolaridade', '0,23', '1,00', '0,67**', '0,34'], ['Renda', '0,45*', '0,67**', '1,00', '0,56*'], ['Satisfação', '0,12', '0,34', '0,56*', '1,00']]
+    },
+    regressao: {
+      num: 'Tabela 9', title: 'Análise de regressão linear múltipla',
+      headers: ['Variável', 'β', 'EP', 't', 'p', 'IC 95%'],
+      rows: [['(Constante)', '2,34', '0,45', '5,20', '<0,001', '1,45 - 3,23'], ['Idade', '0,12', '0,03', '4,00', '<0,001', '0,06 - 0,18'], ['Escolaridade', '0,34', '0,08', '4,25', '<0,001', '0,18 - 0,50'], ['R² ajustado', '0,45', '', '', '', '']]
+    },
+    anova: {
+      num: 'Tabela 10', title: 'Análise de variância (ANOVA)',
+      headers: ['Fonte', 'SQ', 'gl', 'QM', 'F', 'p'],
+      rows: [['Entre grupos', '245,67', '2', '122,84', '8,45', '<0,001'], ['Intra grupos', '1.234,56', '87', '14,19', '', ''], ['Total', '1.480,23', '89', '', '', '']]
+    },
+    chi2: {
+      num: 'Tabela 11', title: 'Teste Qui-Quadrado de independência',
+      headers: ['Variável', 'χ²', 'gl', 'p', 'V de Cramer'],
+      rows: [['Gênero x Satisfação', '12,45', '4', '0,014', '0,28'], ['Idade x Escolaridade', '8,92', '6', '0,178', '0,21'], ['Renda x Ocupação', '23,67', '8', '0,002', '0,39']]
+    },
+    descritiva: {
+      num: 'Tabela 12', title: 'Estatística descritiva das variáveis contínuas',
+      headers: ['Variável', 'N', 'Média', 'DP', 'Mín', 'Máx', 'Mediana'],
+      rows: [['Idade', '150', '29,4', '7,2', '18', '65', '28'], ['Escolaridade', '150', '12,1', '2,9', '4', '20', '12'], ['Renda (R$)', '150', '3.120', '1.450', '800', '12.000', '2.800'], ['Satisfação', '150', '7,3', '1,8', '2', '10', '7']]
+    }
+  };
+  
+  const t = templates[tipo];
+  if(!t) return;
+  
+  numInput.value = t.num;
+  titleInput.value = t.title;
+  
+  table.innerHTML = '';
+  const thead = document.createElement('thead');
+  const trHead = document.createElement('tr');
+  t.headers.forEach((h, i) => {
+    const th = document.createElement('th');
+    th.contentEditable = true;
+    th.dataset.col = i + 1;
+    th.innerHTML = h + '<div class="resize-handle" onmousedown="startResize(event, '+(i+1)+')"></div>';
+    trHead.appendChild(th);
+  });
+  thead.appendChild(trHead);
+  table.appendChild(thead);
+  
+  const tbody = document.createElement('tbody');
+  t.rows.forEach(row => {
+    const tr = document.createElement('tr');
+    row.forEach(cell => {
+      const td = document.createElement('td');
+      td.contentEditable = true;
+      td.innerText = cell;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  
+  colWidths = {};
+  updatePreview();
+  saveState();
+  showToast(`✅ Template "${tipo}" aplicado!`);
+}
+
+// ============ VALIDAÇÃO ABNT ============
+function validarABNT() {
+  const num = document.getElementById('metaNumber').value.trim();
+  const title = document.getElementById('metaTitle').value.trim();
+  const source = document.getElementById('metaSource').value.trim();
+  const box = document.getElementById('validationBox');
+  
+  const erros = [];
+  
+  if(!num) erros.push('❌ Numeração obrigatória');
+  if(!title) erros.push('❌ Título obrigatório (NBR 14724)');
+  if(!source) erros.push('❌ Fonte obrigatória');
+  else if(!source.toLowerCase().startsWith('fonte')) erros.push('⚠️ Fonte deve começar com "Fonte:"');
+  
+  const cells = document.querySelectorAll('#mainTable td, #mainTable th');
+  let vazias = 0;
+  cells.forEach(c => { if(!c.innerText.trim() && !c.classList.contains('merged-skip')) vazias++; });
+  if(vazias > 0) erros.push(`⚠️ ${vazias} célula(s) vazia(s) - ABNT exige "—" ou "0"`);
+  
+  if(erros.length === 0) {
+    box.className = 'validation-box success';
+    box.innerHTML = '✅ Tabela conforme normas ABNT!';
+  } else {
+    box.className = 'validation-box error';
+    box.innerHTML = erros.join('<br>');
+  }
+}
+
+// ============ EXPORTAÇÕES ============
+function exportarPNG() {
+  const wrapper = document.getElementById('tableWrapper');
+  showToast('📸 Gerando imagem...');
+  
+  // Remove seleção ativa temporariamente
+  const active = document.querySelector('.active-cell');
+  if (active) active.classList.remove('active-cell');
+  
+  html2canvas(wrapper, {
+    backgroundColor: '#ffffff',
+    scale: 3,
+    useCORS: true
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = (document.getElementById('metaNumber').value || 'tabela') + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ PNG baixado!');
+    if (active) active.classList.add('active-cell');
+  }).catch(err => {
+    console.error(err);
+    alert('Erro ao gerar PNG: ' + err.message);
+  });
+}
+
+function exportarPDF() {
+  const wrapper = document.getElementById('tableWrapper');
+  const { jsPDF } = window.jspdf;
+  showToast('📄 Gerando PDF...');
+  
+  const active = document.querySelector('.active-cell');
+  if (active) active.classList.remove('active-cell');
+  
+  html2canvas(wrapper, {
+    backgroundColor: '#ffffff',
+    scale: 3,
+    useCORS: true
+  }).then(canvas => {
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const imgWidth = 190;
+    const pageHeight = 297;
+    const imgHeight = canvas.height * imgWidth / canvas.width;
+    let heightLeft = imgHeight;
+    let position = 10;
+    
+    pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+    
+    while (heightLeft >= 0) {
+      position = heightLeft - imgHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+    }
+    
+    pdf.save((document.getElementById('metaNumber').value || 'tabela') + '.pdf');
+    showToast('✅ PDF baixado!');
+    if (active) active.classList.add('active-cell');
+  }).catch(err => {
+    console.error(err);
+    alert('Erro ao gerar PDF: ' + err.message);
+  });
+}
+
+function exportarCSV() {
+  let csv = '';
+  document.querySelectorAll('#mainTable tr').forEach(tr => {
+    const cells = tr.querySelectorAll('th, td');
+    const row = [];
+    cells.forEach(c => {
+      if (!c.classList.contains('merged-skip')) {
+        row.push('"' + c.innerText.replace(/"/g, '""') + '"');
+      }
+    });
+    csv += row.join(',') + '\n';
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (document.getElementById('metaNumber').value || 'tabela') + '.csv';
+  a.click();
+  showToast('💾 CSV exportado!');
+}
+
+function enviarParaEditorAlfa() {
+  const wrapper = document.getElementById('tableWrapper');
+  const clone = wrapper.cloneNode(true);
+  
+  // Remove elementos de UI da cópia
+  clone.querySelectorAll('.resize-handle').forEach(h => h.remove());
+  clone.querySelectorAll('.active-cell').forEach(c => c.classList.remove('active-cell'));
+  clone.querySelectorAll('.merged-skip').forEach(c => c.remove());
+  
+  const html = clone.innerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  navigator.clipboard.write([new ClipboardItem({ 'text/html': blob })]).then(() => {
+    showToast('✅ Copiado! Cole no Editor Alfa com Ctrl+V');
+    localStorage.setItem('tabela_abnt_export', JSON.stringify({ html, timestamp: Date.now() }));
+  }).catch(() => alert('Erro ao copiar.'));
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.innerText = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
