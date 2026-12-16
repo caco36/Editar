@@ -13,6 +13,9 @@ export default defineConfig({
         allowedHosts: true,
     },
     plugins: [],
+    build: {
+        sourcemap: false,
+    },
     resolve: {
         alias: {
             '@': path.resolve(__dirname, '.'),

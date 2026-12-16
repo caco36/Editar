@@ -803,7 +803,7 @@ export async function createAlfaExpressApp(options?: {
         const distIndexPath = path.join(distPath, "index.html");
         const fallbackIndexPath = path.join(rootDir, "index.html");
         if (fsSync.existsSync(docsPath)) {
-            app.use("/docs", express.static(docsPath));
+            app.use("/docs", authControl.requireAdmin, express.static(docsPath));
         }
         if (fsSync.existsSync(distPath)) {
             app.use(express.static(distPath));
