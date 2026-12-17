@@ -12,7 +12,7 @@ const source=fs.readFileSync('site/index.html','utf8');
 const clean=(p)=>fs.readFileSync(p,'utf8').replace(/^import .*;\s*$/gm,'').replace(/^export \{[^\n]*\};?\s*$/gm,'').replace(/^export (?=(const|function) )/gm,'');
 const js=['site/domain.mjs','site/demo.mjs','site/pedagogico.mjs'].map(clean).join('\n;\n');
 const pwaJs=fs.readFileSync('site/pwa.mjs','utf8');
-const script='(function(){\n'+js+'\n})();\n(function(){\n'+pwaJs+'\n})();';
+const script='(function(){\n'+js+'\n})();\n(function(){\n'+pwaJs+'\n})();\n(function(){\n'+fs.readFileSync('site/help.mjs','utf8')+'\n})();';
 assert.ok(!/<\/script/i.test(script),'Sequência de fechamento em JS inline');
 fs.writeFileSync('site/index.html',source.replace('<link rel="stylesheet" href="./pedagogico.css">',()=>'<style>'+fs.readFileSync('site/pedagogico.css','utf8')+'</style>').replace('<!-- ALFA_BUNDLE -->',()=>'<script>'+script+'</script>'));
 fs.writeFileSync('site/.bundle-check.js',script);execFileSync(process.execPath,['--check','site/.bundle-check.js'],{stdio:'inherit'});fs.unlinkSync('site/.bundle-check.js');

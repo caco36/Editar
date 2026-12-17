@@ -12,3 +12,6 @@ Demonstração automática, isolada no IndexedDB (demo-v4), com data de referên
 
 ## Revisão 5
 HTML autocontido, sem dependência de MIME de módulos na inicialização; fallback de demonstração temporária se IndexedDB estiver bloqueado, explicitamente sinalizado. Verificações de interface em Chromium no build, além dos testes de domínio. Nenhum dado anterior apagado. O modo temporário não persiste ao fechar.
+
+## Revisão 6
+Central de ajuda contextual, FAQ pesquisável, 16 guias e conjuntos de slides, glossário, capturas reais geradas no Chromium e três vídeos legendados de capturas sequenciais. Documentação diferencia a operação LETRA ALFA das divergências Betha; sem homologação de equivalência. Mídia gerada no build e textos incorporados ao HTML. Vídeos não são gravações ao vivo. Base fictícia preservada.
