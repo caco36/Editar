@@ -1,0 +1,2 @@
+# LETRA ALFA PWA — validação isolada
+Versão instalável, publicada separadamente do Editor Alfa em produção. Reutiliza a estrutura pedagógica e as regras de domínio da integração anterior. IndexedDB transacional local, sem autenticação institucional ou sincronização. Não inserir dados reais de alunos. O service worker armazena somente o shell estático. Build executa verificações de sintaxe e regras de domínio e gera ícones PNG. Os 17 módulos completos e a integração institucional continuam pendentes.
