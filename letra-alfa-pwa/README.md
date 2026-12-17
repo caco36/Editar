@@ -3,3 +3,6 @@ Versão instalável, publicada separadamente do Editor Alfa em produção. Reuti
 
 ## Revisão 2
 LA-11 acompanhamento local com seleção de matrículas vigentes e revisões; LA-12 devolutivas locais com origem P/M, classificação coletiva e exceções; LA-14 relatório de frequência filtrado, CSV e impressão. Classificações são decisões provisórias, não certificadas Betha. Nenhuma publicação externa, autenticação ou sincronização habilitada. Atualização do shell offline versionada, sem apagar IndexedDB. Testes de domínio executados durante o build.
+
+## Revisão 3
+LA-13 ciclo de atividade local com destinatários explícitos, leitura independente, entrega, devolução, reenvio, conclusão e retirada com preservação. PC-05 ensaio de bloqueio e reabertura: confere frequência pelas aulas cadastradas, notas, aprovação e revisões; não substitui calendário ou fórmula homologada, nem controle de acesso. Exportação JSON integral, sem restauração automática. Novos testes de domínio executados no build. Não inserir dados reais. Nenhuma comunicação externa ou sincronização institucional.
