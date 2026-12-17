@@ -15,3 +15,6 @@ HTML autocontido, sem dependência de MIME de módulos na inicialização; fallb
 
 ## Revisão 6
 Central de ajuda contextual, FAQ pesquisável, 16 guias e conjuntos de slides, glossário, capturas reais geradas no Chromium e três vídeos legendados de capturas sequenciais. Documentação diferencia a operação LETRA ALFA das divergências Betha; sem homologação de equivalência. Mídia gerada no build e textos incorporados ao HTML. Vídeos não são gravações ao vivo. Base fictícia preservada.
+
+## Revisão 7 — Reconciliação funcional parcial
+Fontes: https://educacao.ajuda.betha.cloud/professores/Ajuda/Registrando/ e https://educacao.ajuda.betha.cloud/professores/Ajuda/Planejando/. Frequência híbrida: configuração local de turma e grupos, sigla remota, seleção coletiva de grupos presenciais, filtro, prévia acumulada recalculada antes de salvar. Planejamento: início/fim no mesmo período (restrição própria conservadora), pesquisa e filtro, cópia para turma da mesma escola em rascunho. A base nova exemplifica turma híbrida em Escola Caminhos. Base existente preservada; para habilitar híbrido, configure turma ou restaure exemplos se desejar (apaga somente demo). Não há certificação de equivalência; motivos e permissões, integração, planejamento coletivo e CHA estruturados continuam pendentes.
