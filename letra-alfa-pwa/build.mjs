@@ -7,3 +7,16 @@ const demo=createDemo();assert.equal(demo.schools.length,2);assert.equal(demo.cl
 function crc(b){let c=0xffffffff;for(const v of b){c^=v;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
 function chunk(type,data){const t=Buffer.from(type),b=Buffer.concat([t,data]),h=Buffer.alloc(4),tail=Buffer.alloc(4);h.writeUInt32BE(data.length);tail.writeUInt32BE(crc(b));return Buffer.concat([h,b,tail]);}
 for(const n of [192,512]){const hdr=Buffer.alloc(13);hdr.writeUInt32BE(n);hdr.writeUInt32BE(n,4);hdr[8]=8;hdr[9]=2;const raw=Buffer.alloc((n*3+1)*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x/n*32,Y=y/n*32,dx=Math.abs(X-16),inside=dx<=9&&Y>=5+dx*0.61&&Y<=27-dx*0.61;let c=inside?[245,158,11]:[10,25,47];if(inside&&(Math.abs(Y-16+dx*0.61)<0.42||(dx<0.35&&Y>=16)))c=[255,255,255];const offset=y*(n*3+1)+1+x*3;raw.set(c,offset);}fs.writeFileSync('site/icon-'+n+'.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',hdr),chunk('IDAT',zlib.deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));}console.log('PWA: sintaxe, regras de domínio e ícones verificados.');
+// Entrega HTML autocontida: não depende de importação de .mjs no navegador.
+const source=fs.readFileSync('site/index.html','utf8');
+const clean=(p)=>fs.readFileSync(p,'utf8').replace(/^import .*;\s*$/gm,'').replace(/^export \{[^\n]*\};?\s*$/gm,'').replace(/^export (?=(const|function) )/gm,'');
+const js=['site/domain.mjs','site/demo.mjs','site/pedagogico.mjs'].map(clean).join('\n;\n');
+const pwaJs=fs.readFileSync('site/pwa.mjs','utf8');
+const script='(function(){\n'+js+'\n})();\n(function(){\n'+pwaJs+'\n})();';
+assert.ok(!/<\/script/i.test(script),'Sequência de fechamento em JS inline');
+fs.writeFileSync('site/index.html',source.replace('<link rel="stylesheet" href="./pedagogico.css">',()=>'<style>'+fs.readFileSync('site/pedagogico.css','utf8')+'</style>').replace('<!-- ALFA_BUNDLE -->',()=>'<script>'+script+'</script>'));
+fs.writeFileSync('site/.bundle-check.js',script);execFileSync(process.execPath,['--check','site/.bundle-check.js'],{stdio:'inherit'});fs.unlinkSync('site/.bundle-check.js');
+console.log('HTML autocontido gerado e sintaxe validada.');
+
+// Dependências exclusivas do teste de navegador, não vão para o site publicado.
+execFileSync('npm',['install','--no-save','--no-package-lock','--no-audit','--no-fund','playwright-core','@sparticuz/chromium'],{stdio:'inherit',timeout:180000});execFileSync(process.execPath,['browser-test.mjs'],{stdio:'inherit',timeout:150000});

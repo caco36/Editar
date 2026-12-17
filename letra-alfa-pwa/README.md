@@ -9,3 +9,6 @@ LA-13 ciclo de atividade local com destinatários explícitos, leitura independe
 
 ## Revisão 4
 Demonstração automática, isolada no IndexedDB (demo-v4), com data de referência 15/06/2026. Base 2 escolas, 3 turmas, 32 alunos fictícios, horários, frequência, planos em vários estados, conteúdos, instrumentos, notas, observações, devolutivas e atividades. Espaço local antigo preservado na chave local. Reset somente da demonstração. Chamada por botões P/F/J/A/D/? e contadores instantâneos; notas em lote com prévia e validação atômica. Confirmação de descarte de alterações não salvas. Não usar dados reais.
+
+## Revisão 5
+HTML autocontido, sem dependência de MIME de módulos na inicialização; fallback de demonstração temporária se IndexedDB estiver bloqueado, explicitamente sinalizado. Verificações de interface em Chromium no build, além dos testes de domínio. Nenhum dado anterior apagado. O modo temporário não persiste ao fechar.
