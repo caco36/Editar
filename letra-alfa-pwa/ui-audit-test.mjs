@@ -1,0 +1,11 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const source=fs.readFileSync('site/pedagogico.mjs','utf8'),html=fs.readFileSync('site/index.html','utf8');
+const handlers=new Set([...source.matchAll(/case '([^']+)'/g)].map(m=>m[1]));
+const pages=new Set([...source.matchAll(/\['([^']+)','[^']+','(?:INÍCIO|CONFIGURANDO|PLANEJANDO|REGISTRANDO|EXECUTANDO|CONTROLE)'/g)].map(m=>m[1]));
+const controls=new Set([...source.matchAll(/(?:button|createBtn)\('[^']*','([^']+)'/g)].map(m=>m[1]).concat([...html.matchAll(/data-act="([^"]+)"/g)].map(m=>m[1]),['feedback.edit','hybrid.config','period.choose','school.add','class.add']));
+assert.equal(pages.size,16);
+for(const name of controls)assert.ok(handlers.has(name)||pages.has(name),'Controle sem destino: '+name);
+assert.match(html,/id="context-add-school"[^>]*data-act="school.add"/);
+assert.match(html,/id="context-add-class"[^>]*data-act="class.add"/);
+for(const id of ['school','class','date','workspace','dialog-save','context-add-school','context-add-class'])assert.equal([...html.matchAll(new RegExp('id="'+id+'"','g'))].length,1,'ID duplicado ou ausente: '+id);
+console.log('AUDITORIA UI V10: '+controls.size+' ações estáticas e dinâmicas identificadas com destino, 16 rotinas e identificadores de contexto conferidos. Os testes Chromium verificam os fluxos reais.');
