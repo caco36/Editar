@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {initial,apply,average,planPolicy,planTimeline} from './site/domain.mjs';
+import {initial,apply,average,planPolicy,planTimeline,planRevisionTitle} from './site/domain.mjs';
 let state=initial();
 const run=(type,data)=>{state=apply(state,{type,data,version:state.version},'auditoria-ficticia');return state;};
 const reject=(type,data,pattern)=>{const before=JSON.stringify(state);assert.throws(()=>run(type,data),pattern);assert.equal(JSON.stringify(state),before,'Comando rejeitado não pode alterar registros');};
@@ -38,3 +38,21 @@ run('class.hybrid',{id:dest,enabled:true,groups:[],remoteCode:'R'});
 run('student.add',{classId,name:'Fictício em transferência',number:'2',start:'2026-06-01'});const transfer=state.students.at(-1).id;
 run('student.transfer',{id:transfer,classId:dest,date:'2026-06-17',group:'Grupo B'});assert.equal(state.students.at(-1).group,'Grupo B');
 console.log('AUDITORIA V9: vigência de notas, política parcial, integridade referencial, cronologia, revisões, cópia e transferência aprovadas.');
+
+assert.equal(planRevisionTitle(state,id,1),'Plano vinculado');
+assert.equal(planRevisionTitle(state,id,2),'Plano revisado');
+assert.equal(planRevisionTitle(state,id,999),'Título histórico não disponível');
+reject('student.add',{classId,name:'Duplicada',number:'1',start:'2026-06-15'},/Número de matrícula/);
+run('student.add',{classId,name:'Vigência anterior',number:'1',start:'2026-06-01',end:'2026-06-10'});
+reject('student.add',{classId:dest,name:'Duplicada',number:'2',start:'2026-06-18'},/Número de matrícula/);
+run('student.add',{classId,name:'Outro aluno',number:'3',start:'2026-06-01'});
+const otherId=state.students.at(-1).id;
+run('student.add',{classId:dest,name:'Outro destino',number:'3',start:'2026-06-01',group:'Grupo A'});
+reject('student.transfer',{id:otherId,classId:dest,date:'2026-06-20'},/Número de matrícula/);
+reject('lesson.add',{classId,date:'2026-06-15',start:'10:00',end:'11:00',order:1},/ordem/);
+run('lesson.add',{classId,date:'2026-06-15',start:'10:00',end:'11:00',order:2});
+reject('instrument.add',{classId,date:'2026-06-16',title:'Repetido',abbr:'a2',type:'assessment',max:'10',weight:'1'},/Sigla/);
+run('instrument.cancel',{id:instrumentId,reason:'Ensaio'});
+reject('instrument.cancel',{id:instrumentId,reason:'Outro motivo'},/já cancelado/);
+run('instrument.add',{classId,date:'2026-06-16',title:'Substituto',abbr:'A2',type:'assessment',max:'10',weight:'1'});
+console.log('AUDITORIA V11: duplicidade por vigência, transferência atômica, ordem de aula, sigla por período, cancelamento idempotente e título histórico conferidos.');
